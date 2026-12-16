@@ -587,9 +587,12 @@ function coordQS(loc, pastDays = 0) {
 }
 const near = (a, b) => a && b && Math.abs(a.lat - b.lat) < 0.02 && Math.abs(a.lon - b.lon) < 0.02;
 
-function fromCache(loc) {
+// Prognoza păstrată pentru lipsa de semnal: pe șantier internetul cade des, așa că arătăm ultima prognoză
+// descărcată (până la STALE_MAX_H ore), cu vârsta ei, în loc de un ecran de eroare.
+const STALE_MAX_H = 72;
+function fromCache(loc, maxMin = CACHE_MIN) {
   const c = store.get("ms.cache4", null);
-  if (!c || !near(c, loc) || Date.now() - c.ts > CACHE_MIN * 60000) return false;
+  if (!c || !near(c, loc) || Date.now() - c.ts > maxMin * 60000) return false;
   Object.assign(state, { results: c.results, ens: c.ens, soil: c.soil, status: c.status, offset: c.offset, fetchedAt: c.ts });
   state.results.forEach(r => { r.model = MODELS.find(m => m.id === r.id) || r.model; });
   return true;
@@ -652,6 +655,13 @@ async function load(force) {
   await Promise.allSettled(jobs.concat(ensJobs, soilJobs));
   if (id !== state.reqId) return;
   state.results.sort((a, b) => MODELS.indexOf(a.model) - MODELS.indexOf(b.model));
+  if (!state.results.length && fromCache(loc, STALE_MAX_H * 60)) {
+    finishLoad();
+    setStatus("err", t("offlineStale", { ago: agoText(state.fetchedAt) }));
+    $("#errBox").innerHTML = `<div class="err-box">${esc(t("offlineStaleBox"))}<button type="button" id="retry">${esc(t("retry"))}</button></div>`;
+    $("#retry").onclick = () => load(true);
+    return;
+  }
   if (!state.results.length) {
     setStatus("err", t("loadFail"));
     $("#days").innerHTML = "";
@@ -662,6 +672,16 @@ async function load(force) {
   state.fetchedAt = Date.now();
   saveCache();
   finishLoad();
+}
+// „acum 3 ore”, „ieri” etc., în limba aleasă
+function agoText(ts) {
+  const min = Math.round((Date.now() - ts) / 60000);
+  try {
+    const rf = new Intl.RelativeTimeFormat(locale(), { numeric: "auto" });
+    if (min < 60) return rf.format(-Math.max(min, 1), "minute");
+    if (min < 36 * 60) return rf.format(-Math.round(min / 60), "hour");
+    return rf.format(-Math.round(min / 1440), "day");
+  } catch (e) { return new Date(ts).toLocaleString(); }
 }
 function finishLoad() {
   renderModels();
@@ -1522,26 +1542,34 @@ function applyStatic() {
 
 /* ---------- precizia verificată (accuracy.json, actualizat săptămânal de GitHub Actions) ---------- */
 const SITE = "https://vitalicmalachi-ops.github.io/meteo-santier/";
+// Precizia arătată utilizatorului: prognoza cu 1–7 zile înainte față de stațiile meteo (leadtime.json, din
+// tools/verify_leadtime.py, cu aceleași reguli ca aplicația). Înlocuiește vechiul procent din accuracy.json, care
+// verifica doar primele ore ale fiecărei rulări și ieșea mare și pentru că majoritatea perioadelor sunt fără ploaie.
 async function loadAccuracy() {
   try {
-    const r = await fetch(`${NATIVE ? SITE : ""}accuracy.json?t=${Math.floor(Date.now() / 36e5)}`, { cache: "no-cache" });
+    const r = await fetch(`${NATIVE ? SITE : ""}leadtime.json?t=${Math.floor(Date.now() / 36e5)}`, { cache: "no-cache" });
     if (!r.ok) return;
     state.acc = await r.json(); renderAccuracy();
   } catch (e) {}
 }
 function renderAccuracy() {
   const el = $("#accuracy"), a = state.acc;
-  const st = a && (a.stations || []).find(x => x.periods);
   if (!el) return;
-  if (!st) { el.hidden = true; return; }
+  const leads = a && a.leads ? ["day1", "day2", "day3", "day5", "day7"].filter(k => a.leads[k] && a.leads[k].rain) : [];
+  if (!leads.length) { el.hidden = true; return; }
   const upd = new Intl.DateTimeFormat(locale(), { day: "numeric", month: "long" }).format(new Date(a.updated));
-  const best = (st.models || [])[0];
+  const pct = v => isNum(v) ? Math.round(v * 100) + "%" : "–";
+  const dT = v => isNum(v) ? "±" + fmt(state.units.temp === "F" ? v * 9 / 5 : v, 1) + "°" : "–";
+  const rows = leads.map(k => {
+    const L = a.leads[k], tm = L.tmin && L.tmin[L.tmin.app || "p25"];
+    return `<tr><td class="num">${k.slice(3)}</td><td class="num">${pct(L.rain.pod)}</td><td class="num">${pct(L.rain.far)}</td><td class="num">${tm ? dT(tm.mae) : "–"}</td></tr>`;
+  }).join("");
   el.hidden = false;
-  el.innerHTML = `<details class="set-box acc-box"><summary>${esc(t("acc_title"))} · <span class="num">${st.pct}%</span></summary>
-    <p>${esc(t("acc_line", { d: a.days, st: st.name, ok: st.correct, n: st.periods, p: st.pct }))}</p>
-    <p>${esc(t("acc_rain", { a: st.rain_caught, b: st.rain_periods, f: st.false_alarms }))}</p>
-    ${best ? `<p>${esc(t("acc_best", { m: best.name, p: best.pct }))}</p>` : ""}
-    <p class="acc-note">${esc(t("acc_note", { thr: fmtP(a.rule.thr_mm), u: upd }))}</p></details>`;
+  el.innerHTML = `<details class="set-box acc-box"><summary>${esc(t("acc_title"))} · <span class="num">${esc(t("accL_sum", { p: Math.round(a.leads.day1.rain.pod * 100) }))}</span></summary>
+    <p>${esc(t("accL_line", { s: (a.stations || []).length, d: a.days }))}</p>
+    <div class="tbl-wrap"><table class="acc-tbl"><thead><tr><th>${esc(t("accL_ahead"))}</th><th>${esc(t("accL_rain"))}</th><th>${esc(t("accL_fa"))}</th><th>${esc(t("accL_tmin"))}</th></tr></thead>
+    <tbody>${rows}</tbody></table></div>
+    <p class="acc-note">${esc(t("accL_note", { thr: fmtP(a.rule.rain_thr_mm_12h), u: upd }))}</p></details>`;
 }
 
 function renderSettings() {
@@ -1652,22 +1680,28 @@ function locateMe(atStartup) {
   if (hasLast) { state.mode = "manual"; setLoc(last); $("#placeCoords").textContent = t("locating"); }
   else { $("#placeName").textContent = t("locating"); $("#placeCoords").textContent = ""; }
   const startLoc = state.loc;
-  const fail = async () => {
-    if (state.loc !== startLoc) return;          // utilizatorul a ales între timp alt loc
+  // Browserul nu răspunde deloc cât timp cererea de permisiune stă neatinsă (timeout-ul pornește abia după „Permite”),
+  // așa că „Se caută locația…” putea rămâne pe ecran la nesfârșit. După LOC_SOFT_MS arătăm ce avem (ultimul loc sau
+  // locul aproximativ după conexiune), dar acceptăm în continuare GPS-ul dacă vine mai târziu.
+  let softDone = false, softLoc = null, settled = false;
+  const fail = async (soft) => {
+    if (state.loc !== startLoc || (softDone && !soft && softLoc)) return;   // alt loc ales între timp, sau deja rezolvat provizoriu
     if (atStartup) {
       if (hasLast) { $("#placeCoords").textContent = coordsText(); return; }
-      const ip = await ipLocation();
+      const ip = softDone && !soft ? null : await ipLocation();
       if (state.loc !== startLoc) return;
-      if (ip) { state.mode = "manual"; setLoc(ip); toast(t("toastApprox")); track("loc/approx", "Location: approximate", true); }
-      else { showNoLoc(); track("loc/none", "Location: none", true); }
+      if (ip) { state.mode = "manual"; setLoc(ip); softLoc = state.loc; toast(t("toastApprox")); track("loc/approx", "Location: approximate", true); }
+      else if (!soft) { showNoLoc(); track("loc/none", "Location: none", true); }
     } else {
       $("#placeName").textContent = state.loc ? (state.loc.name || t("myLocation")) : t("noLocTitle");
       $("#placeCoords").textContent = coordsText();
-      toast(t("toastNoLoc"));
+      if (!soft) toast(t("toastNoLoc"));
     }
   };
+  const softTimer = setTimeout(() => { if (!settled) { softDone = true; fail(true); } }, LOC_SOFT_MS);
   getPosition().then(async pos => {
-    if (state.loc !== startLoc) return;
+    settled = true; clearTimeout(softTimer);
+    if (state.loc !== startLoc && !(softLoc && state.loc === softLoc)) return;
     const lat = pos.coords.latitude, lon = pos.coords.longitude;
     state.mode = "gps"; state.chosen = false; updateAwayPill();
     track("loc/gps", "Location: GPS", true);
@@ -1685,8 +1719,9 @@ function locateMe(atStartup) {
       if (rv.cc) setCountry(rv.cc);
       store.set("ms.last", state.loc);
     }
-  }, fail);
+  }, () => { settled = true; clearTimeout(softTimer); fail(false); });
 }
+const LOC_SOFT_MS = 10000;
 
 /* În aplicația Android/iOS folosim pluginurile native; în browser, API-urile web. */
 const NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
@@ -1784,7 +1819,7 @@ function toast(msg) {
 /* ---------- actualizare automată ----------
    Telefonul poate păstra fișierele vechi în cache. La pornire și la revenirea în aplicație citim version.json
    fără cache; dacă versiunea publicată e alta decât cea rulată, reîncărcăm pagina cu o adresă nouă (ocolește cache-ul). */
-const APP_VERSION = "20261216-131143";
+const APP_VERSION = "20261216-131930";
 async function checkVersion() {
   if (NATIVE || location.protocol === "file:") return;   // aplicația Android are fișierele în pachet; se actualizează prin magazin
   try {
@@ -1800,6 +1835,9 @@ async function checkVersion() {
 
 function init() {
   checkVersion();
+  // fără semnal aplicația se deschide din copia salvată de sw.js (doar pe site; aplicația Android are fișierele în pachet)
+  if (!NATIVE && "serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost"))
+    navigator.serviceWorker.register("sw.js").catch(() => {});
   store.del("ms.cache"); store.del("ms.cache2"); store.del("ms.cache3"); store.del("ms.work"); store.del("ms.limitsOpen");   // date vechi, nu se mai folosesc
   applyStatic();
   renderSettings();
