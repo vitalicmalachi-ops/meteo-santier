@@ -1,0 +1,29 @@
+# Verificare săptămânală a prognozei pe zile de anticipare (1, 2, 3, 5, 7 zile înainte), pentru ploaie,
+# îngheț și rafale, la mai multe stații din regiune. Actualizează leadtime.json din site.
+name: Precizie pe zile
+on:
+  schedule:
+    - cron: "41 4 * * 1"
+  workflow_dispatch:
+    inputs:
+      days:
+        description: Câte zile înapoi
+        default: "90"
+permissions:
+  contents: write
+concurrency:
+  group: leadtime
+jobs:
+  leadtime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/verify_leadtime.py leadtime.json ${{ inputs.days || '90' }}
+      - name: Publică rezultatul
+        run: |
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add leadtime.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Precizie pe zile actualizată"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin main && break; sleep 5; done
