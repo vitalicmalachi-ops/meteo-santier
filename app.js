@@ -112,6 +112,13 @@ function median(arr) {
   const m = a.length >> 1;
   return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
 }
+// cuantila q (0–1) a valorilor numerice, cu interpolare liniară; quantile(a, 0.5) = mediana
+function quantile(arr, q) {
+  const a = arr.filter(isNum).sort((x, y) => x - y);
+  if (!a.length) return null;
+  const k = (a.length - 1) * q, f = Math.floor(k), c = Math.min(f + 1, a.length - 1);
+  return a[f] + (a[c] - a[f]) * (k - f);
+}
 const minOf = arr => { const a = arr.filter(isNum); return a.length ? Math.min(...a) : null; };
 const maxOf = arr => { const a = arr.filter(isNum); return a.length ? Math.max(...a) : null; };
 const sumOf = arr => { const a = arr.filter(isNum); return a.length ? a.reduce((s, v) => s + v, 0) : null; };
@@ -316,6 +323,24 @@ function rainNow() {
   if ((isNum(n.precipitation) && n.precipitation >= 0.3) || (isNum(wc) && ((wc >= 61 && wc <= 67) || (wc >= 80 && wc <= 82) || wc >= 95))) return { src: "obs", heavy: isNum(n.precipitation) && n.precipitation >= 2 };
   return null;
 }
+// Pragul de vot pentru ploaie, după câte zile înainte e ziua (0 = azi). Verificarea pe 90 de zile la 9 stații
+// (tools/verify_leadtime.py, sept.–dec. 2026) a arătat că regula „jumătate din modele” pierde multe ploi peste 2+ zile:
+// modelele nu cad de acord asupra orei, iar votul se împrăștie. Pragurile de mai jos au fost alese să dea cam tot atâtea
+// zile „cu ploaie” câte au fost în realitate, și verificate separat pe fiecare jumătate a perioadei.
+// Ziua 4: ploi prinse 40% → 57%; ziua 7: 21% → 44% (alarmele false cresc puțin). Zilele 0–1 rămân la 50%.
+// Ponderarea modelelor după precizie a fost testată și nu a adus câștig, așa că toate modelele votează egal.
+const RAIN_VOTE = [0.5, 0.5, 0.4, 0.35, 0.3];
+function leadDays(date) {
+  const [y1, m1, d1] = date.split("-").map(Number), [y0, m0, d0] = todayStr().split("-").map(Number);
+  return Math.max(0, Math.round((Date.UTC(y1, m1 - 1, d1) - Date.UTC(y0, m0 - 1, d0)) / 864e5));
+}
+// Transformă fracția de modele cu ploaie într-un scor 0–1 în care pragul zilei ajunge la 0,5,
+// așa că toate regulile de mai jos (≥ 0,25 nesigur, ≥ 0,5 probabil, ≥ 0,75 sigur) se raportează la pragul corect.
+function voteScore(fr, date) {
+  if (!isNum(fr)) return fr;
+  const th = RAIN_VOTE[Math.min(leadDays(date), RAIN_VOTE.length - 1)];
+  return fr <= th ? 0.5 * fr / th : 0.5 + 0.5 * (fr - th) / (1 - th);
+}
 function consensus(date) {
   const c = consensusModels(date);
   const now = c.isToday && c.n ? rainNow() : null;
@@ -345,16 +370,21 @@ function consensusModels(date) {
   const WD = dslots.length >= 3 ? state.results.map(r => winAgg(r.days, date, dslots)).filter(w => w.ok) : [];
   const fracDay = WD.length >= 3 ? WD.filter(w => (isNum(w.s) && w.s >= 0.5) || w.p >= thr).length / WD.length : null;
   return {
-    fracDay,
+    fracDay: voteScore(fracDay, date),
     date, isToday, fromHour: isToday ? nowH : 0, earlier, n, wet, snowy, kinds: kinds.slice().sort((a, b) => (b === "s") - (a === "s") || (b === "r") - (a === "r")),
-    frac: n ? wet / n : 0, snowFrac: n ? snowy / n : 0,
-    // temperaturile zilei întregi: înghețul de noapte contează pentru beton și fațade
-    tmin: median(tRows.map(r => r.tmin)), tmax: median(tRows.map(r => r.tmax)),
+    frac: n ? voteScore(wet / n, date) : 0, fracRaw: n ? wet / n : 0, snowFrac: n ? snowy / n : 0,
+    // temperaturile zilei întregi: înghețul de noapte contează pentru beton și fațade.
+    // Minima: cuantila 25% a modelelor, nu mediana. Verificarea pe 90 de zile la 9 stații (tools/verify_leadtime.py)
+    // a arătat că mediana dă nopțile cu ~0,7° prea calde; cuantila 25% are abatere ~0° și prinde mai multe înghețuri.
+    tmin: quantile(tRows.map(r => r.tmin), 0.25), tmax: median(tRows.map(r => r.tmax)),
     wtmax: median(Wall.map(w => w.tmax)),
     precipWet: median(W.filter(w => w.p >= thr).map(w => w.p)),
     pRest: median(W.map(w => w.p)),
     snow: median(W.filter(w => w.s >= 0.5).map(w => w.s)),
     gust: median(Wall.map(w => w.g)), dayGust: median(tRows.map(r => r.gust)), wind: median(tRows.map(r => r.wind)),
+    // pentru macara și acoperiș (siguranță): cuantila 75% a rafalelor. Pe 90 de zile a prins 82% din zilele
+    // cu rafale ≥ 50 km/h la o zi înainte, față de 73% cu mediana (cu mai multe opriri de precauție).
+    gustSafe: quantile(Wall.map(w => w.g), 0.75),
     dir: circMean(tRows.map(r => r.dir)), sun: median(tRows.map(r => r.sun)),
     rh: median(Wall.map(w => w.rh)),
     soil0: median(state.soil.map(s => s.days[date]?.s0)),
@@ -442,19 +472,21 @@ function judgeWorks(c) {
     [!!c.fog, "warn", c.fog ? t("r_fogDamp", { h: c.fog.label }) : ""],
     [N(g) && g >= L.fatada.gustWarn, "warn", t("r_gusts", { v: fmtW(g) })]
   ], t("r_fatadaOk", { lim: T(L.fatada.tmin) }));
+  // acoperiș și macara: rafala „de siguranță” (cuantila 75%), vezi consensusModels
+  const gs = N(c.gustSafe) ? c.gustSafe : g;
   pick("acoperis", [
-    [N(g) && g >= L.acoperis.gustStop, "stop", t("r_gusts", { v: fmtW(g) })],
+    [N(gs) && gs >= L.acoperis.gustStop, "stop", t("r_gusts", { v: fmtW(gs) })],
     [c.snowFrac >= 0.5, "stop", t("r_snowRoof")],
-    [N(g) && g >= L.acoperis.gustWarn, "warn", t("r_gusts", { v: fmtW(g) })],
+    [N(gs) && gs >= L.acoperis.gustWarn, "warn", t("r_gusts", { v: fmtW(gs) })],
     [N(c.tmin) && c.tmin < 0, "warn", t("r_ice")],
     [f >= 0.5, "warn", t("r_slippery")],
     [!!c.fog, "warn", c.fog ? t("r_fogVis", { h: c.fog.label }) : ""]
-  ], N(g) ? t("r_gusts", { v: fmtW(g) }) : t("r_calmWind"));
-  if (N(g)) pick("macara", [
-    [g >= L.macara.gustStop, "stop", t("r_craneStop", { v: fmtW(g) })],
-    [g >= L.macara.gustWarn, "warn", t("r_craneWarn", { v: fmtW(g) })],
+  ], N(gs) ? t("r_gusts", { v: fmtW(gs) }) : t("r_calmWind"));
+  if (N(gs)) pick("macara", [
+    [gs >= L.macara.gustStop, "stop", t("r_craneStop", { v: fmtW(gs) })],
+    [gs >= L.macara.gustWarn, "warn", t("r_craneWarn", { v: fmtW(gs) })],
     [!!c.fog, "warn", c.fog ? t("r_fogVis", { h: c.fog.label }) : ""]
-  ], t("r_gusts", { v: fmtW(g) }));
+  ], t("r_gusts", { v: fmtW(gs) }));
   else res.macara = { level: "na", reason: t("r_noGustData") };
   // ploaia de azi (deja căzută + cât mai vine) contează pentru teren, nu doar suma pe 3 zile
   const today = (N(c.earlier) ? c.earlier : 0) + (N(c.pRest) ? c.pRest : 0);
@@ -1752,7 +1784,7 @@ function toast(msg) {
 /* ---------- actualizare automată ----------
    Telefonul poate păstra fișierele vechi în cache. La pornire și la revenirea în aplicație citim version.json
    fără cache; dacă versiunea publicată e alta decât cea rulată, reîncărcăm pagina cu o adresă nouă (ocolește cache-ul). */
-const APP_VERSION = "20261112-172428";
+const APP_VERSION = "20261216-131143";
 async function checkVersion() {
   if (NATIVE || location.protocol === "file:") return;   // aplicația Android are fișierele în pachet; se actualizează prin magazin
   try {
