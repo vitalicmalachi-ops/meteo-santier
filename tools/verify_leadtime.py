@@ -20,7 +20,11 @@ STATIONS = [
 MODELS = {"ecmwf_ifs025": "ECMWF IFS", "ecmwf_aifs025_single": "ECMWF AIFS", "icon_seamless": "ICON", "gfs_seamless": "GFS",
           "meteofrance_seamless": "ARPEGE", "ukmo_seamless": "UKMO", "gem_seamless": "GEM", "jma_seamless": "JMA",
           "cma_grapes_global": "CMA"}
-LEADS = [1, 2, 3, 5, 7]
+LEADS = [1, 2, 3, 4, 5, 6, 7]
+# Regulile aplicației (app.js): pragul de vot pentru ploaie după zilele de anticipare (RAIN_VOTE),
+# minima nopții = cuantila 25% a modelelor, rafala pentru macara/acoperiș = cuantila 75%.
+APP_VOTE = {1: 0.5, 2: 0.4, 3: 0.35}
+def app_vote(L): return APP_VOTE.get(L, 0.3)
 THR, DRIZZLE, OBS_WET = 1.0, 0.2, 1.0       # aceleași praguri ca în aplicație și în accuracy.py
 GUST_EVENT = 50.0                             # km/h: rafale care opresc macaraua / acoperișul
 DAYS = int(sys.argv[2]) if len(sys.argv) > 2 else 90
@@ -143,7 +147,7 @@ def err_scores(pairs):
 
 def run():
     obs_all = parse(fetch_synops())
-    R = {L: {"rain": blank(), "rain_model": {m: blank() for m in MODELS},
+    R = {L: {"rain": blank(), "rain_half": blank(), "rain_model": {m: blank() for m in MODELS},
              "tmin": {"median": [], "p25": [], "min": []}, "tmin_model": {m: [] for m in MODELS},
              "frost": {"median": blank(), "p25": blank(), "min": blank()},
              "gust": {"median": [], "p75": [], "max": []}, "gust_model": {m: [] for m in MODELS},
@@ -171,7 +175,9 @@ def run():
                         wet[m] = sum(x for x in v if x >= DRIZZLE) >= THR
                     if len(wet) < 4: continue
                     frac = sum(wet.values()) / len(wet)
-                    add(R[L]["rain"], frac >= 0.5, ob >= OBS_WET, frac); add(ps[L], frac >= 0.5, ob >= OBS_WET, frac)
+                    fc = frac >= app_vote(L) - 1e-9
+                    add(R[L]["rain"], fc, ob >= OBS_WET, frac); add(ps[L], fc, ob >= OBS_WET, frac)
+                    add(R[L]["rain_half"], frac >= 0.5, ob >= OBS_WET, frac)   # regula veche, pentru comparație
                     for m, w in wet.items(): add(R[L]["rain_model"][m], w, ob >= OBS_WET)
             end += dt.timedelta(hours=12)
         per_station[st["name"]] = {f"day{L}": scores(ps[L]) for L in LEADS}
@@ -210,13 +216,13 @@ def run():
     for L in LEADS:
         r = R[L]
         out[f"day{L}"] = {
-            "rain": scores(r["rain"]),
+            "rain": scores(r["rain"]), "rain_vote": app_vote(L), "rain_half_vote": scores(r["rain_half"]),
             "rain_models": sorted([{"model": MODELS[m], **scores(c)} for m, c in r["rain_model"].items() if c["n"]], key=lambda x: -(x["csi"] or 0)),
-            "tmin": {k: err_scores(v) for k, v in r["tmin"].items()},
-            "frost": {k: scores(c) for k, c in r["frost"].items()},
+            "tmin": {"app": "p25", **{k: err_scores(v) for k, v in r["tmin"].items()}},
+            "frost": {"app": "p25", **{k: scores(c) for k, c in r["frost"].items()}},
             "tmin_models": sorted([{"model": MODELS[m], **err_scores(v)} for m, v in r["tmin_model"].items() if v], key=lambda x: x["mae"]),
-            "gust": {k: err_scores(v) for k, v in r["gust"].items()},
-            "gust_event": {k: scores(c) for k, c in r["gust_event"].items()},
+            "gust": {"app": "p75", **{k: err_scores(v) for k, v in r["gust"].items()}},
+            "gust_event": {"app": "p75", **{k: scores(c) for k, c in r["gust_event"].items()}},
             "gust_models": sorted([{"model": MODELS[m], **err_scores(v)} for m, v in r["gust_model"].items() if v], key=lambda x: x["mae"]),
         }
     return out, per_station
@@ -227,7 +233,7 @@ if not res["day1"]["rain"]:
 json.dump({"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "days": DAYS, "from": str(START), "to": str(END),
            "stations": [s["name"] for s in STATIONS],
            "rule": {"rain_thr_mm_12h": THR, "drizzle_mm_h": DRIZZLE, "obs_wet_mm": OBS_WET, "gust_event_kmh": GUST_EVENT,
-                    "consensus": "ploaie dacă ≥ 50% din modele dau ≥ 1 mm în 12 ore"},
+                    "consensus": "ploaie dacă cel puțin pragul de vot (rain_vote, după zilele de anticipare) din modele dau ≥ 1 mm în 12 ore"},
            "leads": res, "rain_by_station": per_station},
           open(sys.argv[1] if len(sys.argv) > 1 else "leadtime.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("gata:", sys.argv[1] if len(sys.argv) > 1 else "leadtime.json")

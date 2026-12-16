@@ -69,6 +69,11 @@ for m in MODELS:
         mod[m] = ser
     except Exception as e: print("model", m, e)
     time.sleep(1)
+def quant(a, q):   # cuantila q cu interpolare, ca quantile() din app.js
+    a = sorted(x for x in a if x is not None)
+    if not a: return None
+    k = (len(a) - 1) * q; f = int(k); c = min(f + 1, len(a) - 1)
+    return a[f] + (a[c] - a[f]) * (k - f)
 med = lambda a: (sorted(x for x in a if x is not None)[len([x for x in a if x is not None]) // 2] if any(x is not None for x in a) else None)
 # ---------- regulile aplicației (copie fidelă din judgeWorks) ----------
 L = {"beton": {"tminWarn": 5, "tminStop": 0}, "asfalt": {"tmaxOk": 10, "tmaxStop": 5}, "hidro": {"tmin": 5}, "fatada": {"tmin": 5, "rh": 85, "gustWarn": 40, "gustStop": 54},
@@ -76,6 +81,7 @@ L = {"beton": {"tminWarn": 5, "tminStop": 0}, "asfalt": {"tmaxOk": 10, "tmaxStop
 def judge(c):
     N = lambda x: x is not None
     f, g = c["frac"], c["gust"]; res = {}
+    gs = c.get("gustSafe") if c.get("gustSafe") is not None else g   # acoperiș și macara: rafala cuantila 75% (app.js)
     fd = c.get("fracDay"); rs = f >= 0.6 and (fd is None or fd >= 0.4); rn = f >= 0.6 and not rs
     def pick(w, rules):
         for cond, lv, why in rules:
@@ -85,8 +91,8 @@ def judge(c):
     pick("asfalt", [(N(c["wtmax"]) and c["wtmax"] < 5, "stop", "prea rece"), (rs, "stop", "ploaie"), (rn, "warn", "ploaie noaptea"), (N(c["wtmax"]) and c["wtmax"] < 10, "warn", "rece"), (N(c["tmin"]) and c["tmin"] < 0, "warn", "îngheț dimineața"), (f >= 0.25, "warn", "ploaie?")])
     pick("hidro", [(N(c["tmax"]) and c["tmax"] < 0, "stop", "ger"), (c["snow"], "stop", "zăpadă"), (rs, "stop", "ploaie"), (rn, "warn", "ploaie noaptea"), (f >= 0.25, "warn", "ploaie?"), (N(c["prev"]) and c["prev"] >= 1, "warn", "ud de ieri"), (c["fog"], "warn", "ceață"), (N(c["tmin"]) and c["tmin"] < 5, "warn", "rece")])
     pick("fatada", [(N(c["tmin"]) and c["tmin"] < 0, "stop", "îngheț"), (rs, "stop", "ploaie"), (rn, "warn", "ploaie noaptea"), (N(g) and g >= 54, "stop", "rafale"), (N(c["tmin"]) and c["tmin"] < 5, "warn", "rece"), (f >= 0.25, "warn", "ploaie?"), (N(c["rh"]) and c["rh"] >= 85, "warn", "umed"), (c["fog"], "warn", "ceață"), (N(g) and g >= 40, "warn", "rafale")])
-    pick("acoperis", [(N(g) and g >= 50, "stop", "rafale"), (c["snow"], "stop", "zăpadă"), (N(g) and g >= 36, "warn", "rafale"), (N(c["tmin"]) and c["tmin"] < 0, "warn", "polei"), (f >= 0.5, "warn", "alunecos"), (c["fog"], "warn", "ceață")])
-    pick("macara", [(N(g) and g >= 54, "stop", "rafale"), (N(g) and g >= 36, "warn", "rafale"), (c["fog"], "warn", "ceață")])
+    pick("acoperis", [(N(gs) and gs >= 50, "stop", "rafale"), (c["snow"], "stop", "zăpadă"), (N(gs) and gs >= 36, "warn", "rafale"), (N(c["tmin"]) and c["tmin"] < 0, "warn", "polei"), (f >= 0.5, "warn", "alunecos"), (c["fog"], "warn", "ceață")])
+    pick("macara", [(N(gs) and gs >= 54, "stop", "rafale"), (N(gs) and gs >= 36, "warn", "rafale"), (c["fog"], "warn", "ceață")])
     pick("sapaturi", [(N(c["rain3"]) and c["rain3"] >= 25, "stop", "apă"), ((c.get("today") or 0) >= 10, "stop", "noroi azi"), (N(c["rain3"]) and c["rain3"] >= 10, "warn", "noroi"), (f >= 0.5, "warn", "ploaie"), ((c.get("today") or 0) >= 2, "warn", "teren ud azi"), (N(c["prev"]) and c["prev"] >= 5, "warn", "ud de ieri")])
     return res
 def model_inputs(day):
@@ -114,8 +120,8 @@ def model_inputs(day):
     wet = sum(1 for x in per if x["s"] >= 0.5 or x["p"] >= 1.0); snowy = sum(1 for x in per if x["s"] >= 0.5)
     ff = [sum(x["fog"][h] for x in per) / n >= 1 / 3 for h in range(24)]
     fog = any(ff[h] and ff[h + 1] for h in range(23))
-    return {"fracDay": sum(1 for x in per if x["s"] >= 0.5 or x["pd"] >= 1.0) / n, "n": n, "wet": wet, "frac": wet / n, "snow": snowy / n >= 0.5, "tmin": med([x["tmin"] for x in per]), "tmax": med([x["tmax"] for x in per]), "wtmax": med([x["tmax"] for x in per]),
-            "gust": med([x["g"] for x in per]), "rh": med([x["rh"] for x in per]), "prev": med([x["prev"] for x in per]), "rain3": med([x["r3"] for x in per]), "fog": fog,
+    return {"fracDay": sum(1 for x in per if x["s"] >= 0.5 or x["pd"] >= 1.0) / n, "n": n, "wet": wet, "frac": wet / n, "snow": snowy / n >= 0.5, "tmin": quant([x["tmin"] for x in per], 0.25), "tmax": med([x["tmax"] for x in per]), "wtmax": med([x["tmax"] for x in per]),
+            "gust": med([x["g"] for x in per]), "gustSafe": quant([x["g"] for x in per], 0.75), "rh": med([x["rh"] for x in per]), "prev": med([x["prev"] for x in per]), "rain3": med([x["r3"] for x in per]), "fog": fog,
             "p_med": med([x["p"] for x in per]), "today": med([x["p"] for x in per])}
 def obs_inputs(day, window):
     # window: "day" = 06–18 UTC (ziua de lucru, ~08–20 local); "full" = 18 UTC ziua precedentă – 18 UTC (aprox. ziua întreagă)
