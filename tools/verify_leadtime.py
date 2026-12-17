@@ -17,6 +17,23 @@ STATIONS = [
     {"id": "15090", "name": "Iași", "lat": 47.178, "lon": 27.621},
     {"id": "33837", "name": "Odesa", "lat": 46.427, "lon": 30.676},
 ]
+for _s in STATIONS: _s["region"] = "md"   # Moldova și vecinii: aici au fost alese pragurile aplicației
+# Alte regiuni din Europa, ca să vedem dacă regulile țin și în alte climate (aplicația e publică).
+# Doar stații care raportează precipitațiile pe 12 ore (Marea Britanie și Germania raportează orar sau pe 6 ore, nu se potrivesc).
+STATIONS += [dict(s, region="eu") for s in [
+    {"id": "15420", "name": "București", "lat": 44.503, "lon": 26.102},
+    {"id": "33345", "name": "Kyiv", "lat": 50.402, "lon": 30.451},
+    {"id": "12375", "name": "Warszawa", "lat": 52.166, "lon": 20.967},
+    {"id": "07149", "name": "Paris-Orly", "lat": 48.725, "lon": 2.359},
+    {"id": "08221", "name": "Madrid", "lat": 40.494, "lon": -3.567},
+    {"id": "16239", "name": "Roma", "lat": 41.799, "lon": 12.595},
+    {"id": "11036", "name": "Wien", "lat": 48.110, "lon": 16.570},
+    {"id": "11518", "name": "Praha", "lat": 50.101, "lon": 14.260},
+    {"id": "17060", "name": "İstanbul", "lat": 40.977, "lon": 28.821},
+    {"id": "13274", "name": "Beograd", "lat": 44.800, "lon": 20.467},
+    {"id": "26730", "name": "Vilnius", "lat": 54.634, "lon": 25.286},
+]]
+REGIONS = {"md": "Moldova și vecini", "eu": "Alte orașe din Europa"}
 MODELS = {"ecmwf_ifs025": "ECMWF IFS", "ecmwf_aifs025_single": "ECMWF AIFS", "icon_seamless": "ICON", "gfs_seamless": "GFS",
           "meteofrance_seamless": "ARPEGE", "ukmo_seamless": "UKMO", "gem_seamless": "GEM", "jma_seamless": "JMA",
           "cma_grapes_global": "CMA"}
@@ -57,7 +74,7 @@ def fetch_synops():
     for b in blocks:
         d = START - dt.timedelta(days=1)
         while d <= END + dt.timedelta(days=1):
-            e = min(d + dt.timedelta(days=6), END + dt.timedelta(days=1))
+            e = min(d + dt.timedelta(days=9), END + dt.timedelta(days=1))
             txt = get(f"https://www.ogimet.com/cgi-bin/getsynop?block={b}&begin={d:%Y%m%d}0000&end={e:%Y%m%d}2359")
             lines += [l for l in txt.splitlines() if l[:5] in ids]
             d = e + dt.timedelta(days=1); time.sleep(4)
@@ -117,6 +134,16 @@ def fetch_model(st, m):
         ser[(var, int(L))] = dict(zip(times, vals))
     return ser
 
+_MC = {}
+def model_cached(st, m):
+    """o singură descărcare pe stație și model, chiar dacă rezumăm de mai multe ori (total + pe regiuni)"""
+    k = (st["id"], m)
+    if k not in _MC:
+        try: _MC[k] = fetch_model(st, m)
+        except Exception as e: print("model", st["name"], m, e); _MC[k] = None
+        time.sleep(0.5)
+    return _MC[k]
+
 def isnum(v): return isinstance(v, (int, float)) and not (isinstance(v, float) and math.isnan(v))
 def window(s, end, hours):
     vals = [s.get(end - dt.timedelta(hours=i)) for i in range(hours)]
@@ -145,22 +172,23 @@ def err_scores(pairs):
     d = [f - o for f, o in pairs]
     return {"n": len(d), "mae": round(sum(abs(x) for x in d) / len(d), 2), "bias": round(sum(d) / len(d), 2)}
 
-def run():
-    obs_all = parse(fetch_synops())
+_OBS = None
+def run(stations=None):
+    global _OBS
+    if _OBS is None: _OBS = parse(fetch_synops())
+    obs_all = _OBS
+    stations = stations or STATIONS
     R = {L: {"rain": blank(), "rain_half": blank(), "rain_model": {m: blank() for m in MODELS},
              "tmin": {"median": [], "p25": [], "min": []}, "tmin_model": {m: [] for m in MODELS},
              "frost": {"median": blank(), "p25": blank(), "min": blank()},
              "gust": {"median": [], "p75": [], "max": []}, "gust_model": {m: [] for m in MODELS},
              "gust_event": {"median": blank(), "p75": blank(), "max": blank()}} for L in LEADS}
     per_station = {}
-    for st in STATIONS:
+    for st in stations:
         obs = obs_all.get(st["id"], {})
         if not obs: print("fără observații:", st["id"], st["name"]); continue
-        mod = {}
-        for m in MODELS:
-            try: mod[m] = fetch_model(st, m)
-            except Exception as e: print("model", st["name"], m, e)
-            time.sleep(0.5)
+        mod = {m: model_cached(st, m) for m in MODELS}
+        mod = {m: v for m, v in mod.items() if v}
         ps = {L: blank() for L in LEADS}
         # ploaia pe perioade de 12 ore (06–18 și 18–06 UTC)
         end = dt.datetime.combine(START, dt.time(6))
@@ -227,13 +255,31 @@ def run():
         }
     return out, per_station
 
-res, per_station = run()
-if not res["day1"]["rain"]:
-    sys.exit("fără date — fișierul rămâne neschimbat")
-json.dump({"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "days": DAYS, "from": str(START), "to": str(END),
-           "stations": [s["name"] for s in STATIONS],
-           "rule": {"rain_thr_mm_12h": THR, "drizzle_mm_h": DRIZZLE, "obs_wet_mm": OBS_WET, "gust_event_kmh": GUST_EVENT,
-                    "consensus": "ploaie dacă cel puțin pragul de vot (rain_vote, după zilele de anticipare) din modele dau ≥ 1 mm în 12 ore"},
-           "leads": res, "rain_by_station": per_station},
-          open(sys.argv[1] if len(sys.argv) > 1 else "leadtime.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-print("gata:", sys.argv[1] if len(sys.argv) > 1 else "leadtime.json")
+if __name__ == "__main__":
+    res, per_station = run()
+    if not res["day1"]["rain"]:
+        sys.exit("fără date — fișierul rămâne neschimbat")
+    # pe regiuni: doar ploaia și minima nopții, pentru comparație
+    by_region = {}
+    for rg, rname in REGIONS.items():
+        sub = [s for s in STATIONS if s.get("region") == rg]
+        if not sub: continue
+        rr, _ = run(sub)
+        by_region[rg] = {"name": rname, "stations": [s["name"] for s in sub],
+                         "leads": {k: {"rain": v["rain"], "tmin": v["tmin"].get("p25")} for k, v in rr.items()}}
+    # istoric: un rezumat la fiecare rulare, ca să vedem cum se schimbă precizia de la un anotimp la altul
+    HIST = os.path.join(os.path.dirname(os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "leadtime.json")), "leadtime_history.json")
+    try: hist = json.load(open(HIST, encoding="utf-8"))
+    except Exception: hist = []
+    hist = [h for h in hist if h.get("to") != str(END)]
+    hist.append({"to": str(END), "from": str(START), "leads": {k: {"rain_pod": (v["rain"] or {}).get("pod"), "rain_far": (v["rain"] or {}).get("far"),
+                 "tmin_mae": (v["tmin"].get("p25") or {}).get("mae"), "tmin_bias": (v["tmin"].get("p25") or {}).get("bias")} for k, v in res.items()},
+                 "regions": {rg: {k: (v["rain"] or {}).get("pod") for k, v in r["leads"].items()} for rg, r in by_region.items()}})
+    json.dump(hist, open(HIST, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump({"updated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "days": DAYS, "from": str(START), "to": str(END),
+               "stations": [s["name"] for s in STATIONS],
+               "rule": {"rain_thr_mm_12h": THR, "drizzle_mm_h": DRIZZLE, "obs_wet_mm": OBS_WET, "gust_event_kmh": GUST_EVENT,
+                        "consensus": "ploaie dacă cel puțin pragul de vot (rain_vote, după zilele de anticipare) din modele dau ≥ 1 mm în 12 ore"},
+               "leads": res, "by_region": by_region, "rain_by_station": per_station},
+              open(sys.argv[1] if len(sys.argv) > 1 else "leadtime.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("gata:", sys.argv[1] if len(sys.argv) > 1 else "leadtime.json")
