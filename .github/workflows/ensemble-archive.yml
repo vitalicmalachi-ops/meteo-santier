@@ -1,0 +1,25 @@
+# Arhivă zilnică a prognozei de ansamblu, ca să putem verifica mai târziu probabilitățile de ploaie
+# (Open-Meteo nu păstrează rulările vechi ale ansamblurilor).
+name: Arhivă ansambluri
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ensemble-archive
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/archive_ensemble.py data/ensemble_archive.json
+      - name: Salvează
+        run: |
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add data/ensemble_archive.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Arhivă ansambluri"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin main && break; sleep 5; done
