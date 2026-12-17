@@ -13,6 +13,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="manifest" href="manifest.json">
+<script>try{var th=JSON.parse(localStorage.getItem("ms.theme"));if(th&&th!=="auto")document.documentElement.dataset.theme=th}catch(e){}</script>
 <meta http-equiv="Cache-Control" content="no-cache">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,6 +42,16 @@
   --sun:#F2B300; --rain:#69A5E6; --snow:#A7B9CE; --ok:#5DBB84; --warn:#E2A84B; --stop:#E8705F;
   color-scheme:dark;
 }
+/* Contrast ridicat: pentru ecran în soare puternic — alb pur, negru pur, culori mai închise, chenare mai groase */
+:root[data-theme="contrast"]{
+  --bg:#FFFFFF; --surface:#FFFFFF; --ink:#000000; --muted:#2B2F2D; --line:#000000;
+  --band:#000000; --band-ink:#FFFFFF; --band-muted:#E0E0E0;
+  --sun:#7A4E00; --rain:#0B3F86; --snow:#1F3E66; --ok:#0A5C2E; --warn:#7A4A00; --stop:#9E1B0F;
+  color-scheme:light;
+}
+:root[data-theme="contrast"] body{font-size:17px}
+:root[data-theme="contrast"] .chip.flag,:root[data-theme="contrast"] .cell{outline:1.5px solid currentColor;outline-offset:-1.5px}
+:root[data-theme="contrast"] .day,:root[data-theme="contrast"] .alerts{border-width:2px}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
@@ -96,6 +107,18 @@ main .wrap{padding-block:18px 28px;display:grid;gap:18px}
 
 /* Rezumat */
 .summary{display:grid;gap:8px}
+.alerts{border:1px solid var(--line);border-left:4px solid var(--stop);border-radius:10px;background:var(--surface);padding:12px 14px;display:grid;gap:8px}
+.alerts h2{margin:0;font:700 12px/1 var(--f-display);font-stretch:110%;letter-spacing:.12em;text-transform:uppercase;color:var(--stop)}
+.alerts ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.alerts li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.35}
+.alerts li .cell{flex:none;width:24px;height:24px;font-size:13px}
+.chip .win{font-weight:700;margin-left:2px}
+.sh-win{display:flex;gap:8px;align-items:center;margin:0;font-weight:600;color:var(--ok)}
+.sh-win.none{color:var(--muted)}
+.sh-win svg{width:18px;height:18px;flex:none}
+.hours-row{margin-top:10px}
+.set-note{margin:0;font-size:12px;color:var(--muted);grid-column:1/-1}
+.privacy-link{font-size:14px}
 .summary h2,.section-h{margin:0;font:700 12px/1 var(--f-display);font-stretch:110%;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .sum-row{display:grid;grid-template-columns:140px 1fr;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line)}
 .sum-row:first-of-type{border-top:0}
@@ -363,6 +386,13 @@ details.week2[open]>summary::before{transform:rotate(90deg)}
   .d-detail{padding:12px 10px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ținte de atingere mai mari pe telefon (cu mănuși, în frig) */
+@media (pointer:coarse){
+  button.chip{min-height:34px;padding:6px 10px;font-size:14px}
+  .cell{height:36px}
+  .set-grid select,.lim-in input{min-height:42px}
+  .work-pick label{min-height:40px}
+}
 </style>
 </head>
 <body>
@@ -405,6 +435,7 @@ details.week2[open]>summary::before{transform:rotate(90deg)}
     </section>
     <div id="errBox"></div>
     <section class="radar" id="radar" hidden aria-live="polite"></section>
+    <section class="alerts" id="alerts" hidden></section>
     <section class="summary" id="summary" hidden></section>
     <section class="planner" id="planner" hidden></section>
     <section class="days" id="days">
@@ -424,7 +455,7 @@ details.week2[open]>summary::before{transform:rotate(90deg)}
 <script data-goatcounter="https://meteosantier.goatcounter.com/count"
         data-goatcounter-settings='{"no_onload": true, "allow_local": true}'
         async src="https://gc.zgo.at/count.js"></script>
-<script src="i18n.js?v=20261216-131930"></script>
-<script src="app.js?v=20261216-131930"></script>
+<script src="i18n.js?v=20261217-124128"></script>
+<script src="app.js?v=20261217-124128"></script>
 </body>
 </html>

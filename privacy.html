@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Site Weather · Privacy</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="theme-color" content="#1D2120">
+<style>
+:root{--bg:#ECEDE8;--surface:#F8F8F4;--ink:#1D2120;--muted:#5C6460;--line:#CDD1C9;--band:#1D2120;--band-ink:#F1F2EC;--accent:#F2B300;--link:#1F63B5;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#141716;--surface:#1C201F;--ink:#E8EBE5;--muted:#9BA39F;--line:#2F3533;--band:#0C0E0D;--band-ink:#EEF0EA;--link:#69A5E6;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--band);color:var(--band-ink);padding:calc(18px + env(safe-area-inset-top)) 20px 16px;border-bottom:6px solid var(--accent)}
+header a{color:var(--band-ink)}
+.wrap{max-width:720px;margin:0 auto}
+h1{margin:6px 0 0;font:800 26px/1.15 "Archivo","Arial Narrow",system-ui,sans-serif;letter-spacing:.01em}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px}
+.langs{display:flex;gap:6px}
+.langs button{min-height:36px;min-width:44px;border:1px solid #5C6460;background:transparent;color:inherit;border-radius:999px;font:600 14px system-ui;cursor:pointer}
+.langs button[aria-pressed="true"]{background:var(--accent);color:#1D2120;border-color:var(--accent)}
+main{padding:20px 20px calc(40px + env(safe-area-inset-bottom))}
+section[lang]{display:none}
+section[lang].on{display:block}
+h2{font:700 13px/1.2 "Archivo",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:28px 0 8px}
+.lead{font-size:19px;font-weight:600;margin:0 0 8px}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-top:1px solid var(--line)}
+tr:first-child th,tr:first-child td{border-top:0}
+th{width:38%;font-weight:600}
+a{color:var(--link)}
+ul{padding-left:20px}
+li{margin:4px 0}
+.muted{color:var(--muted);font-size:14px}
+@media (max-width:520px){th,td{display:block;width:100%}td{border-top:0;padding-top:0}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><a href="./">← Site Weather</a>
+    <div class="langs" role="group" aria-label="Language"><button type="button" data-l="en">EN</button><button type="button" data-l="ro">RO</button><button type="button" data-l="ru">RU</button></div></div>
+  <h1 id="h1">Privacy</h1>
+</div></header>
+<main class="wrap">
+
+<section lang="en">
+  <p class="lead">No accounts, no ads, no selling of data. Everything you set stays on your phone.</p>
+  <h2>What stays on your device</h2>
+  <p>Language, units, the works you follow and their limits, working hours, saved places, the last location and the last forecast (so the app works offline). They are kept in your browser's local storage and never leave the device. Clearing the site data in your browser removes them.</p>
+  <h2>What is sent, and to whom</h2>
+  <table>
+    <tr><th>Open-Meteo (Switzerland)</th><td>Site coordinates, rounded to about 100 m, to get the forecast, soil temperature and place search. <a href="https://open-meteo.com/en/terms" rel="noopener">Terms</a></td></tr>
+    <tr><th>BigDataCloud</th><td>Coordinates, to show the name of the place; and, only if GPS is unavailable, an approximate location from your IP address.</td></tr>
+    <tr><th>Radar (EUMETNET OPERA via MeteoGate, our Cloudflare proxy)</th><td>No location is sent: the app downloads the European radar picture and cuts out the area around the site on your phone.</td></tr>
+    <tr><th>Map (OpenFreeMap, MapLibre via jsDelivr)</th><td>Only when you open the radar map: the map tiles for the area you look at.</td></tr>
+    <tr><th>Google Fonts</th><td>The app's typefaces. Google sees your IP address when they load.</td></tr>
+    <tr><th>GoatCounter</th><td>Anonymous visit counts (page, language, whether location came from GPS or IP). No cookies, no coordinates, no personal profile. <a href="https://www.goatcounter.com/help/privacy" rel="noopener">Privacy</a></td></tr>
+    <tr><th>GitHub Pages</th><td>Hosts the app; like any web server it receives your IP address when the files load.</td></tr>
+  </table>
+  <h2>Location</h2>
+  <p>The app asks for your location only to show the forecast for where you stand. You can refuse and choose a place by name instead. The location is not stored anywhere except on your device.</p>
+  <h2>Contact</h2>
+  <p>Questions or requests: open an issue at <a href="https://github.com/vitalicmalachi-ops/meteo-santier/issues" rel="noopener">github.com/vitalicmalachi-ops/meteo-santier</a>.</p>
+  <p class="muted">Last updated: 16 December 2026.</p>
+</section>
+
+<section lang="ro">
+  <p class="lead">Fără conturi, fără reclame, fără vânzare de date. Tot ce setați rămâne în telefon.</p>
+  <h2>Ce rămâne pe dispozitiv</h2>
+  <p>Limba, unitățile, lucrările urmărite și pragurile lor, programul de lucru, locurile salvate, ultima locație și ultima prognoză (ca aplicația să meargă și fără internet). Sunt păstrate în memoria locală a browserului și nu pleacă de pe dispozitiv. Ștergerea datelor site-ului din browser le elimină.</p>
+  <h2>Ce se trimite și cui</h2>
+  <table>
+    <tr><th>Open-Meteo (Elveția)</th><td>Coordonatele șantierului, rotunjite la circa 100 m, pentru prognoză, temperatura solului și căutarea locurilor. <a href="https://open-meteo.com/en/terms" rel="noopener">Condiții</a></td></tr>
+    <tr><th>BigDataCloud</th><td>Coordonatele, pentru numele localității; și, doar dacă GPS-ul nu e disponibil, o locație aproximativă după adresa IP.</td></tr>
+    <tr><th>Radar (EUMETNET OPERA prin MeteoGate, proxy-ul nostru Cloudflare)</th><td>Nu se trimite locația: aplicația descarcă imaginea radar europeană și decupează zona din jurul șantierului pe telefon.</td></tr>
+    <tr><th>Hartă (OpenFreeMap, MapLibre prin jsDelivr)</th><td>Doar când deschideți harta radar: dalele hărții pentru zona vizualizată.</td></tr>
+    <tr><th>Google Fonts</th><td>Fonturile aplicației. Google vede adresa IP când se încarcă.</td></tr>
+    <tr><th>GoatCounter</th><td>Numărare anonimă a vizitelor (pagina, limba, dacă locația a venit din GPS sau IP). Fără cookie-uri, fără coordonate, fără profil personal. <a href="https://www.goatcounter.com/help/privacy" rel="noopener">Confidențialitate</a></td></tr>
+    <tr><th>GitHub Pages</th><td>Găzduiește aplicația; ca orice server web, primește adresa IP când se încarcă fișierele.</td></tr>
+  </table>
+  <h2>Locația</h2>
+  <p>Aplicația cere locația doar ca să arate prognoza pentru locul unde vă aflați. Puteți refuza și alege un loc după nume. Locația nu e păstrată nicăieri în afară de dispozitivul dvs.</p>
+  <h2>Contact</h2>
+  <p>Întrebări sau solicitări: deschideți un „issue” la <a href="https://github.com/vitalicmalachi-ops/meteo-santier/issues" rel="noopener">github.com/vitalicmalachi-ops/meteo-santier</a>.</p>
+  <p class="muted">Actualizat: 16 decembrie 2026.</p>
+</section>
+
+<section lang="ru">
+  <p class="lead">Без аккаунтов, без рекламы, без продажи данных. Все настройки остаются в телефоне.</p>
+  <h2>Что остаётся на устройстве</h2>
+  <p>Язык, единицы, отслеживаемые работы и их пороги, рабочие часы, сохранённые места, последнее местоположение и последний прогноз (чтобы приложение работало без интернета). Они хранятся в локальной памяти браузера и не покидают устройство. Очистка данных сайта в браузере удаляет их.</p>
+  <h2>Что отправляется и кому</h2>
+  <table>
+    <tr><th>Open-Meteo (Швейцария)</th><td>Координаты объекта, округлённые примерно до 100 м, — для прогноза, температуры почвы и поиска мест. <a href="https://open-meteo.com/en/terms" rel="noopener">Условия</a></td></tr>
+    <tr><th>BigDataCloud</th><td>Координаты — для названия населённого пункта; и, только если GPS недоступен, примерное местоположение по IP-адресу.</td></tr>
+    <tr><th>Радар (EUMETNET OPERA через MeteoGate, наш прокси Cloudflare)</th><td>Местоположение не отправляется: приложение скачивает европейскую радарную картинку и вырезает район объекта на телефоне.</td></tr>
+    <tr><th>Карта (OpenFreeMap, MapLibre через jsDelivr)</th><td>Только при открытии радарной карты: тайлы карты для просматриваемого района.</td></tr>
+    <tr><th>Google Fonts</th><td>Шрифты приложения. Google видит IP-адрес при их загрузке.</td></tr>
+    <tr><th>GoatCounter</th><td>Анонимный подсчёт посещений (страница, язык, получено ли место по GPS или IP). Без cookie, без координат, без профиля. <a href="https://www.goatcounter.com/help/privacy" rel="noopener">Конфиденциальность</a></td></tr>
+    <tr><th>GitHub Pages</th><td>Хостинг приложения; как любой веб-сервер, получает IP-адрес при загрузке файлов.</td></tr>
+  </table>
+  <h2>Местоположение</h2>
+  <p>Приложение запрашивает местоположение только чтобы показать прогноз для места, где вы находитесь. Можно отказаться и выбрать место по названию. Местоположение нигде не хранится, кроме вашего устройства.</p>
+  <h2>Контакт</h2>
+  <p>Вопросы и запросы: создайте issue на <a href="https://github.com/vitalicmalachi-ops/meteo-santier/issues" rel="noopener">github.com/vitalicmalachi-ops/meteo-santier</a>.</p>
+  <p class="muted">Обновлено: 16 декабря 2026.</p>
+</section>
+
+</main>
+<script>
+(function () {
+  var T = { en: "Privacy", ro: "Confidențialitate", ru: "Конфиденциальность" };
+  var q = (location.search.match(/[?&]lang=(\w+)/) || [])[1];
+  var saved; try { saved = JSON.parse(localStorage.getItem("ms.lang")); } catch (e) {}
+  var nav = (navigator.language || "en").slice(0, 2);
+  var pick = function (l) { return T[l] ? l : (l === "uk" ? "ru" : null); };
+  var lang = pick(q) || pick(saved) || pick(nav) || "en";
+  function show(l) {
+    document.documentElement.lang = l;
+    document.querySelectorAll("section[lang]").forEach(function (s) { s.classList.toggle("on", s.lang === l); });
+    document.querySelectorAll(".langs button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.l === l ? "true" : "false"); });
+    document.getElementById("h1").textContent = T[l];
+    document.title = "Site Weather · " + T[l];
+  }
+  document.querySelectorAll(".langs button").forEach(function (b) { b.onclick = function () { show(b.dataset.l); }; });
+  show(lang);
+})();
+</script>
+</body>
+</html>

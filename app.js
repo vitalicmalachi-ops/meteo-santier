@@ -33,7 +33,8 @@ const MODELS = [
 ];
 const ENS_MODELS = ["ecmwf_ifs025", "gfs025", "icon_seamless"];
 
-const WORK_IDS = ["beton", "asfalt", "hidro", "fatada", "acoperis", "macara", "sapaturi"];
+const WORK_IDS = ["beton", "asfalt", "hidro", "fatada", "zidarie", "vopsire", "tamplarie", "acoperis", "macara", "sapaturi"];
+const NEW_WORKS_V2 = ["zidarie", "vopsire", "tamplarie"];   // adăugate în dec. 2026; apar și celor care și-au ales deja lucrările
 
 // Praguri standard, păstrate intern în unități metrice (°C, km/h, mm, %).
 const LIMITS = {
@@ -41,6 +42,12 @@ const LIMITS = {
   asfalt: [{ k: "tmaxOk", u: "temp", d: 10 }, { k: "tmaxStop", u: "temp", d: 5 }],
   hidro: [{ k: "tmin", u: "temp", d: 5 }],
   fatada: [{ k: "tmin", u: "temp", d: 5 }, { k: "rh", u: "pct", d: 85 }, { k: "gustWarn", u: "wind", d: 40 }, { k: "gustStop", u: "wind", d: 54 }],
+  // zidărie: mortarul nu trebuie să înghețe; sub 5° cere aditivi sau protecție
+  zidarie: [{ k: "tminWarn", u: "temp", d: 5 }, { k: "tminStop", u: "temp", d: 0 }, { k: "gustWarn", u: "wind", d: 50 }],
+  // vopsire exterioară: majoritatea vopselelor cer peste 5–10° și aer nu prea umed (condens)
+  vopsire: [{ k: "tminWarn", u: "temp", d: 8 }, { k: "tminStop", u: "temp", d: 5 }, { k: "rh", u: "pct", d: 85 }, { k: "gustWarn", u: "wind", d: 40 }],
+  // montaj tâmplărie, geamuri, panouri: vântul pe suprafețe mari; spuma și siliconul cer peste ~5°
+  tamplarie: [{ k: "tmin", u: "temp", d: 5 }, { k: "gustWarn", u: "wind", d: 36 }, { k: "gustStop", u: "wind", d: 50 }],
   acoperis: [{ k: "gustWarn", u: "wind", d: 36 }, { k: "gustStop", u: "wind", d: 50 }],
   macara: [{ k: "gustWarn", u: "wind", d: 36 }, { k: "gustStop", u: "wind", d: 54 }],
   sapaturi: [{ k: "rain3Warn", u: "precip", d: 10 }, { k: "rain3Stop", u: "precip", d: 25 }]
@@ -95,7 +102,13 @@ const state = {
   limits: loadLimits(),
   loc: null, mode: null, results: [], ens: [], soil: [], status: {}, offset: 0, fetchedAt: 0,
   thr: Number(store.get("ms.thr", 1)) || 1, open: null, reqId: 0,
-  works: (() => { const w = store.get("ms.works", null); return Array.isArray(w) ? w.filter(id => WORK_IDS.includes(id)) : WORK_IDS.slice(); })()
+  hours: (() => { const h = store.get("ms.hours", null); return h && isFinite(h.from) && isFinite(h.to) && h.to > h.from ? h : { from: 7, to: 19 }; })(),
+  works: (() => {
+    let w = store.get("ms.works", null);
+    if (!Array.isArray(w)) return WORK_IDS.slice();
+    if (!store.get("ms.worksV2", false)) { w = w.concat(NEW_WORKS_V2.filter(id => !w.includes(id))); store.set("ms.works", w); store.set("ms.worksV2", true); }
+    return w.filter(id => WORK_IDS.includes(id));
+  })()
 };
 state.lang = (state.langChoice && LANGS.some(x => x[0] === state.langChoice)) ? state.langChoice : detectLang();
 function applyUnits() { state.units = Object.assign(defaultUnits(state.loc && state.loc.cc), state.userUnits); }
@@ -378,6 +391,7 @@ function consensusModels(date) {
     // a arătat că mediana dă nopțile cu ~0,7° prea calde; cuantila 25% are abatere ~0° și prinde mai multe înghețuri.
     tmin: quantile(tRows.map(r => r.tmin), 0.25), tmax: median(tRows.map(r => r.tmax)),
     wtmax: median(Wall.map(w => w.tmax)),
+    wtmin: quantile(Wall.map(w => w.tmin), 0.25),   // minima orelor rămase (pentru azi: fără dimineața trecută)
     precipWet: median(W.filter(w => w.p >= thr).map(w => w.p)),
     pRest: median(W.map(w => w.p)),
     snow: median(W.filter(w => w.s >= 0.5).map(w => w.s)),
@@ -426,13 +440,15 @@ function judgeWorks(c) {
   const rainNight = f >= 0.6 && !rainStop;
   const pn = t("r_rainNight");
   const pick = (id, rules, okText) => {
-    for (const [cond, level, reason] of rules) if (cond) { res[id] = { level, reason }; return; }
+    // al 4-lea element „true”: regula ține de toată ziua (îngheț noaptea, sol înghețat, zăpadă, teren îmbibat),
+    // așa că nu există fereastră de lucru în ziua aceea, oricât de bune ar fi orele
+    for (const [cond, level, reason, day] of rules) if (cond) { res[id] = { level, reason, day: !!day }; return; }
     res[id] = { level: "ok", reason: okText };
   };
   const T = x => fmtT(x);
   pick("beton", [
-    [N(c.tmin) && c.tmin < L.beton.tminStop, "stop", t("r_frostNight", { t: T(c.tmin) })],
-    [N(c.soil6) && c.soil6 < 0, "stop", t("r_soil6Frozen", { t: T(c.soil6) })],
+    [N(c.tmin) && c.tmin < L.beton.tminStop, "stop", t("r_frostNight", { t: T(c.tmin) }), true],
+    [N(c.soil6) && c.soil6 < 0, "stop", t("r_soil6Frozen", { t: T(c.soil6) }), true],
     [rainStop, "stop", pr],
     [rainNight, "warn", pn],
     [N(c.tmin) && c.tmin < L.beton.tminWarn, "warn", t("r_lowCold", { t: T(c.tmin) })],
@@ -451,7 +467,7 @@ function judgeWorks(c) {
   ], t("r_asfaltOk", { t: T(tw) }));
   pick("hidro", [
     [N(c.tmax) && c.tmax < 0, "stop", t("r_hardFrost", { t: T(c.tmax) })],
-    [c.snowFrac >= 0.5, "stop", t("r_snow")],
+    [c.snowFrac >= 0.5, "stop", t("r_snow"), true],
     [rainStop, "stop", pr],
     [rainNight, "warn", pn],
     [f >= 0.25, "warn", pr],
@@ -461,7 +477,7 @@ function judgeWorks(c) {
     [N(c.tmin) && c.tmin < L.hidro.tmin, "warn", t("r_coldAdhesion", { t: T(c.tmin) })]
   ], t("r_hidroOk"));
   pick("fatada", [
-    [N(c.tmin) && c.tmin < 0, "stop", t("r_frostNight", { t: T(c.tmin) })],
+    [N(c.tmin) && c.tmin < 0, "stop", t("r_frostNight", { t: T(c.tmin) }), true],
     [rainStop, "stop", pr],
     [rainNight, "warn", pn],
     [N(g) && g >= L.fatada.gustStop, "stop", t("r_gusts", { v: fmtW(g) })],
@@ -472,15 +488,41 @@ function judgeWorks(c) {
     [!!c.fog, "warn", c.fog ? t("r_fogDamp", { h: c.fog.label }) : ""],
     [N(g) && g >= L.fatada.gustWarn, "warn", t("r_gusts", { v: fmtW(g) })]
   ], t("r_fatadaOk", { lim: T(L.fatada.tmin) }));
+  pick("zidarie", [
+    [N(c.tmin) && c.tmin < L.zidarie.tminStop, "stop", t("r_mortarFrost", { t: T(c.tmin) }), true],
+    [rainStop, "stop", pr],
+    [rainNight, "warn", pn],
+    [N(c.tmin) && c.tmin < L.zidarie.tminWarn, "warn", t("r_lowCold", { t: T(c.tmin) })],
+    [f >= 0.3, "warn", pr],
+    [N(g) && g >= L.zidarie.gustWarn, "warn", t("r_wallWind", { v: fmtW(g) })]
+  ], t("r_betonOk", { t: T(c.tmin) }));
+  pick("vopsire", [
+    [N(c.tmin) && c.tmin < L.vopsire.tminStop, "stop", t("r_lowBelow", { t: T(c.tmin), lim: T(L.vopsire.tminStop) })],
+    [rainStop, "stop", pr],
+    [rainNight, "warn", pn],
+    [f >= 0.25, "warn", pr],
+    [N(c.earlier) && c.earlier >= 1, "warn", t("r_wetToday", { v: fmtP(c.earlier) })],
+    [N(c.tmin) && c.tmin < L.vopsire.tminWarn, "warn", t("r_lowBelow", { t: T(c.tmin), lim: T(L.vopsire.tminWarn) })],
+    [N(c.rh) && c.rh >= L.vopsire.rh, "warn", t("r_humid", { v: fmt(c.rh) })],
+    [!!c.fog, "warn", c.fog ? t("r_fogDamp", { h: c.fog.label }) : ""],
+    [N(g) && g >= L.vopsire.gustWarn, "warn", t("r_gusts", { v: fmtW(g) })]
+  ], t("r_fatadaOk", { lim: T(L.vopsire.tminWarn) }));
   // acoperiș și macara: rafala „de siguranță” (cuantila 75%), vezi consensusModels
   const gs = N(c.gustSafe) ? c.gustSafe : g;
   pick("acoperis", [
     [N(gs) && gs >= L.acoperis.gustStop, "stop", t("r_gusts", { v: fmtW(gs) })],
-    [c.snowFrac >= 0.5, "stop", t("r_snowRoof")],
+    [c.snowFrac >= 0.5, "stop", t("r_snowRoof"), true],
     [N(gs) && gs >= L.acoperis.gustWarn, "warn", t("r_gusts", { v: fmtW(gs) })],
     [N(c.tmin) && c.tmin < 0, "warn", t("r_ice")],
     [f >= 0.5, "warn", t("r_slippery")],
     [!!c.fog, "warn", c.fog ? t("r_fogVis", { h: c.fog.label }) : ""]
+  ], N(gs) ? t("r_gusts", { v: fmtW(gs) }) : t("r_calmWind"));
+  pick("tamplarie", [
+    [N(gs) && gs >= L.tamplarie.gustStop, "stop", t("r_gusts", { v: fmtW(gs) })],
+    [rainStop, "warn", pr],
+    [N(gs) && gs >= L.tamplarie.gustWarn, "warn", t("r_gusts", { v: fmtW(gs) })],
+    [N(c.tmin) && c.tmin < L.tamplarie.tmin, "warn", t("r_sealCold", { t: T(c.tmin) })],
+    [f >= 0.5, "warn", pr]
   ], N(gs) ? t("r_gusts", { v: fmtW(gs) }) : t("r_calmWind"));
   if (N(gs)) pick("macara", [
     [gs >= L.macara.gustStop, "stop", t("r_craneStop", { v: fmtW(gs) })],
@@ -491,8 +533,8 @@ function judgeWorks(c) {
   // ploaia de azi (deja căzută + cât mai vine) contează pentru teren, nu doar suma pe 3 zile
   const today = (N(c.earlier) ? c.earlier : 0) + (N(c.pRest) ? c.pRest : 0);
   pick("sapaturi", [
-    [N(c.rain3) && c.rain3 >= L.sapaturi.rain3Stop, "stop", t("r_waterlogged", { v: fmtP(c.rain3) })],
-    [today >= 10, "stop", t("r_mudToday", { v: fmtP(today) })],
+    [N(c.rain3) && c.rain3 >= L.sapaturi.rain3Stop, "stop", t("r_waterlogged", { v: fmtP(c.rain3) }), true],
+    [today >= 10, "stop", t("r_mudToday", { v: fmtP(today) }), true],
     [f >= 0.5, "warn", pr],
     [today >= 2, "warn", t("r_mudToday", { v: fmtP(today) })],
     [N(c.rain3) && c.rain3 >= L.sapaturi.rain3Warn, "warn", t("r_mud", { v: fmtP(c.rain3) })],
@@ -500,6 +542,55 @@ function judgeWorks(c) {
     [N(c.soil6) && c.soil6 < 0, "warn", t("r_groundFrozen", { t: T(c.soil6) })]
   ], N(c.rain3) ? t("r_rain3", { v: fmtP(c.rain3) }) : t("r_noRain"));
   return res;
+}
+/* ---------- ferestre de lucru pe ore ---------- */
+// Pentru fiecare lucrare: cel mai lung șir de ore (în programul de lucru din Setări) în care condițiile sunt bune
+// oră cu oră: fără ploaie la majoritatea modelelor, temperatura peste pragul de atenție, rafale sub prag.
+// Rafalele pentru macara, acoperiș și tâmplărie folosesc cuantila 75%, ca verdictul zilei.
+const WIN_RAIN = 0.3;   // șansa orară de ploaie (modele cu ploaie + jumătate din cele cu burniță) sub care ora e „uscată”
+function hourOk(w, x) {
+  const L = state.limits, dry = x.chance < WIN_RAIN, T = x.t, G = x.g, G75 = isNum(x.g75) ? x.g75 : x.g;
+  const tOk = lim => !isNum(T) || T >= lim, gOk = (g, lim) => !isNum(g) || g < lim;
+  switch (w) {
+    case "beton": return dry && tOk(L.beton.tminWarn);
+    case "asfalt": return dry && tOk(L.asfalt.tmaxOk);
+    case "hidro": return dry && tOk(L.hidro.tmin);
+    case "fatada": return dry && tOk(L.fatada.tmin) && gOk(G, L.fatada.gustWarn);
+    case "zidarie": return dry && tOk(L.zidarie.tminWarn) && gOk(G, L.zidarie.gustWarn);
+    case "vopsire": return dry && tOk(L.vopsire.tminWarn) && gOk(G, L.vopsire.gustWarn);
+    case "tamplarie": return x.chance < 0.5 && tOk(L.tamplarie.tmin) && gOk(G75, L.tamplarie.gustWarn);
+    case "acoperis": return x.chance < 0.5 && gOk(G75, L.acoperis.gustWarn);
+    case "macara": return gOk(G75, L.macara.gustWarn);
+    case "sapaturi": return dry;
+  }
+  return false;
+}
+function workWindows(date, J) {
+  const H = hourly(date), from0 = state.hours.from, to = state.hours.to;
+  const from = date === todayStr() ? Math.max(from0, nowHour() + 1) : from0;
+  const out = {};
+  for (const w in J) {
+    const j = J[w];
+    // „nu” pentru toată ziua: nu sugerăm ore (ar contrazice verdictul); la fel dacă ziua de lucru s-a terminat
+    if (!j || j.level === "na" || j.level === "stop" || j.day || from >= to) { out[w] = null; continue; }
+    let best = null, start = null;
+    for (let h = from; h <= to; h++) {
+      const x = H[h], ok = h < to && x && x.n && hourOk(w, x);
+      if (ok && start === null) start = h;
+      if (!ok && start !== null) { if (!best || h - start > best.b - best.a) best = { a: start, b: h }; start = null; }
+    }
+    const full = best && best.a === from && best.b === to;
+    // toată ziua bună oră cu oră, dar verdictul e „cu atenție”: motivul ține de zi (sol ud, minima nopții), nu de ore
+    if (full && j.level !== "ok") { out[w] = null; continue; }
+    out[w] = best && best.b - best.a >= 2 ? { a: best.a, b: best.b, full, rest: full && from > from0 } : (best ? null : { none: true });
+  }
+  return out;
+}
+const hh = h => String(h).padStart(2, "0");
+function winText(win) {
+  if (!win) return "";
+  if (win.none) return t("win_none", { a: hh(state.hours.from), b: hh(state.hours.to) });
+  return t(win.rest ? "win_rest" : win.full ? "win_all" : "win_good", { a: hh(win.a), b: hh(win.b) });
 }
 const LEVEL_SYM = { ok: "✓", warn: "!", stop: "✕", na: "–" };
 const lvl = l => t("lvl_" + l);
@@ -523,7 +614,7 @@ function hourly(date) {
       if (isNum(x.g)) gusts.push(x.g);
     });
     // șansa de ploaie pentru linie: modele cu ploaie, plus jumătate din cele cu burniță
-    res.push({ h, n, wet, snow, drz, frac: n ? wet / n : 0, dfrac: n ? drz / n : 0, chance: n ? (wet + drz / 2) / n : 0, amt: median(amts), t: median(temps), g: median(gusts) });
+    res.push({ h, n, wet, snow, drz, frac: n ? wet / n : 0, dfrac: n ? drz / n : 0, chance: n ? (wet + drz / 2) / n : 0, amt: median(amts), t: median(temps), g: median(gusts), g75: quantile(gusts, 0.75) });
   }
   return res;
 }
@@ -583,7 +674,7 @@ async function fetchJson(url) {
   return j;
 }
 function coordQS(loc, pastDays = 0) {
-  return `latitude=${loc.lat.toFixed(4)}&longitude=${loc.lon.toFixed(4)}&timezone=auto&forecast_days=14${pastDays ? `&past_days=${pastDays}` : ""}`;
+  return `latitude=${loc.lat.toFixed(3)}&longitude=${loc.lon.toFixed(3)}&timezone=auto&forecast_days=14${pastDays ? `&past_days=${pastDays}` : ""}`;
 }
 const near = (a, b) => a && b && Math.abs(a.lat - b.lat) < 0.02 && Math.abs(a.lon - b.lon) < 0.02;
 
@@ -625,33 +716,59 @@ async function load(force) {
   $("#summary").hidden = true; $("#planner").hidden = true;
   renderModels();
   let done = 0;
+  // Mai puține cereri: toate modelele (cu temperatura solului) într-o singură cerere și ansamblurile în alta,
+  // în loc de 19 cereri separate. Dacă cererea comună eșuează (de ex. un model indisponibil), revenim la câte una.
+  const onModel = (m, j) => {
+    if (isNum(j.utc_offset_seconds)) state.offset = j.utc_offset_seconds;
+    const days = aggregate(stripKeys(j.hourly || {}, m.id));
+    const any = Object.values(days).some(d => d.ok);
+    state.status[m.id] = any ? "ok" : "off";
+    if (any) state.results.push({ model: m, days });
+  };
+  const onSoil = (src, j) => {
+    const days = aggregateSoil(stripKeys(j.hourly || {}, src.id));
+    if (Object.values(days).some(d => isNum(d.s0) || isNum(d.s6))) state.soil.push({ id: src.id, days });
+  };
+  const onEns = (e, j) => state.ens.push({ id: e, days: aggregateEns(stripKeys(j.hourly || {}, e)) });
+  const only = (h, id) => { const o = { time: h.time }; for (const k in h) if (k.endsWith("_" + id)) o[k] = h[k]; return o; };
+  const SOIL_VARS = "soil_temperature_0cm,soil_temperature_6cm,soil_temperature_0_to_7cm";
   // 2 zile din urmă: ploaia căzută deja contează pentru săpături și hidroizolații
-  const jobs = MODELS.map(m => fetchJson(`${API}?${coordQS(loc, 2)}&models=${m.id}&hourly=${HOURLY}`)
+  const oneByOne = () => {
+    const js = MODELS.map(m => fetchJson(`${API}?${coordQS(loc, 2)}&models=${m.id}&hourly=${HOURLY}`)
+      .then(j => { if (id === state.reqId) onModel(m, j); })
+      .catch(() => { if (id === state.reqId) state.status[m.id] = "off"; })
+      .finally(() => {
+        if (id !== state.reqId) return;
+        done++;
+        setStatus("loading", t("gotModels", { done, n: MODELS.length }));
+        renderModels();
+      }));
+    const ss = SOIL_SOURCES.map(src => fetchJson(`${API}?${coordQS(loc)}&models=${src.id}&hourly=${src.vars}`)
+      .then(j => { if (id === state.reqId) onSoil(src, j); }).catch(() => {}));
+    return Promise.allSettled(js.concat(ss));
+  };
+  const jobs = [fetchJson(`${API}?${coordQS(loc, 2)}&models=${MODELS.map(m => m.id).join(",")}&hourly=${HOURLY},${SOIL_VARS}`)
     .then(j => {
       if (id !== state.reqId) return;
-      if (isNum(j.utc_offset_seconds)) state.offset = j.utc_offset_seconds;
-      const days = aggregate(stripKeys(j.hourly || {}, m.id));
-      const any = Object.values(days).some(d => d.ok);
-      state.status[m.id] = any ? "ok" : "off";
-      if (any) state.results.push({ model: m, days });
+      // cu mai multe modele, fiecare variabilă vine cu sufixul modelului (temperature_2m_icon_seamless …)
+      const H = j.hourly || {};
+      MODELS.forEach(m => onModel(m, Object.assign({}, j, { hourly: only(H, m.id) })));
+      SOIL_SOURCES.forEach(src => onSoil(src, { hourly: only(H, src.id) }));
+      done = MODELS.length; setStatus("loading", t("gotModels", { done, n: MODELS.length })); renderModels();
     })
-    .catch(() => { if (id === state.reqId) state.status[m.id] = "off"; })
-    .finally(() => {
-      if (id !== state.reqId) return;
-      done++;
-      setStatus("loading", t("gotModels", { done, n: MODELS.length }));
-      renderModels();
-    }));
-  const ensJobs = ENS_MODELS.map(e => fetchJson(`${ENS_API}?${coordQS(loc)}&models=${e}&hourly=precipitation`)
-    .then(j => { if (id === state.reqId) state.ens.push({ id: e, days: aggregateEns(stripKeys(j.hourly || {}, e)) }); })
-    .catch(() => {}));
-  const soilJobs = SOIL_SOURCES.map(s => fetchJson(`${API}?${coordQS(loc)}&models=${s.id}&hourly=${s.vars}`)
+    .catch(() => id === state.reqId ? oneByOne() : null)];
+  // în cererea comună, ansamblurile au alte sufixe decât numele cu care le cerem
+  const ENS_SUFFIX = { ecmwf_ifs025: "ecmwf_ifs025_ensemble", gfs025: "ncep_gefs025", icon_seamless: "icon_seamless_eps" };
+  const ensJobs = [fetchJson(`${ENS_API}?${coordQS(loc)}&models=${ENS_MODELS.join(",")}&hourly=precipitation`)
     .then(j => {
       if (id !== state.reqId) return;
-      const days = aggregateSoil(stripKeys(j.hourly || {}, s.id));
-      if (Object.values(days).some(d => isNum(d.s0) || isNum(d.s6))) state.soil.push({ id: s.id, days });
+      const H = j.hourly || {}, suf = e => ENS_SUFFIX[e] || e;
+      if (!ENS_MODELS.every(e => ("precipitation_" + suf(e)) in H || ("precipitation_member01_" + suf(e)) in H)) throw new Error("ens keys");
+      ENS_MODELS.forEach(e => onEns(e, { hourly: stripKeys(only(H, suf(e)), suf(e)) }));
     })
-    .catch(() => {}));
+    .catch(() => Promise.allSettled(ENS_MODELS.map(e => fetchJson(`${ENS_API}?${coordQS(loc)}&models=${e}&hourly=precipitation`)
+      .then(j => { if (id === state.reqId) onEns(e, j); }).catch(() => {}))))];
+  const soilJobs = [];
   await Promise.allSettled(jobs.concat(ensJobs, soilJobs));
   if (id !== state.reqId) return;
   state.results.sort((a, b) => MODELS.indexOf(a.model) - MODELS.indexOf(b.model));
@@ -724,7 +841,8 @@ function render() {
   if (!$("#status").classList.contains("loading")) document.body.classList.remove("is-loading");
   const cs = allDates().map(consensus);
   const w1 = cs.slice(0, 7), w2 = cs.slice(7, 14);
-  const sum1 = summaryHtml(w1), pl1 = plannerHtml(w1);
+  const sum1 = summaryHtml(w1), pl1 = plannerHtml(w1), al = alertsHtml(cs);
+  $("#alerts").innerHTML = al; $("#alerts").hidden = !al;
   $("#summary").innerHTML = sum1; $("#summary").hidden = !sum1;
   $("#planner").innerHTML = pl1; $("#planner").hidden = !pl1;
   let week2 = "";
@@ -1313,7 +1431,8 @@ const REP_TAGS = ["rain", "dry", "wind", "fog", "frost"];
 function repKey(date, w) { return `ms.rep.${date}.${w}`; }
 function openWorkSheet(date, w) {
   if (!date || !w) return;
-  const c = consensus(date), j = (c.n ? judgeWorks(c)[w] : null) || { level: "na", reason: t("rt_nodata") };
+  const c = consensus(date), JJ = c.n ? judgeWorks(c) : {}, j = JJ[w] || { level: "na", reason: t("rt_nodata") };
+  const win = c.n ? workWindows(date, JJ)[w] : null;
   const L = dayLabel(date), el = sheetEl();
   const today = date === todayStr();
   let sent = false; try { sent = !!localStorage.getItem(repKey(date, w)); } catch (e) {}
@@ -1336,6 +1455,7 @@ function openWorkSheet(date, w) {
       <button type="button" class="sh-x" aria-label="${esc(t("close"))}">×</button>
     </div>
     <p class="sh-reason">${esc(j.reason || "—")}</p>
+    ${win ? `<p class="sh-win${win.none ? " none" : ""}">${svg("sunS")}${esc(winText(win))}</p>` : ""}
     <button type="button" class="btn sh-day">${esc(t("rep_openDay"))}</button>
     ${report}`;
   el.hidden = false; $("#sheetBg").hidden = false;
@@ -1388,8 +1508,12 @@ function dayCard(c) {
     const frozen = c.soil0 < 0;
     chips.push(`<span class="chip" style="color:var(${frozen ? "--snow" : "--muted"})" title="${esc(t("chipSoilTitle"))}">${svg("flake")}${esc(t(frozen ? "chipSoilFrost" : "chipSoil", { t: fmtT(c.soil0) }))}</span>`);
   }
-  const J = judgeWorks(c);
-  activeWorks().forEach(w => { const j = J[w]; if (j && j.level !== "na") chips.push(`<button type="button" class="chip flag ${j.level}" data-date="${c.date}" data-w="${w}" title="${esc(t("w_" + w))}: ${esc(j.reason)}">${esc(t("ws_" + w))}</button>`); });
+  const J = judgeWorks(c), WN = workWindows(c.date, J);
+  activeWorks().forEach(w => {
+    const j = J[w], win = WN[w]; if (!j || j.level === "na") return;
+    const hrs = win && !win.none && !win.full ? ` <span class="win num">${hh(win.a)}–${hh(win.b)}</span>` : "";
+    chips.push(`<button type="button" class="chip flag ${j.level}" data-date="${c.date}" data-w="${w}" title="${esc(t("w_" + w))}: ${esc(j.reason)}${win ? " · " + esc(winText(win)) : ""}">${esc(t("ws_" + w))}${hrs}</button>`);
+  });
   return `<article class="day${L.isToday ? " today" : ""}" data-date="${c.date}" data-open="false">
     <button class="day-head" type="button" aria-expanded="false" aria-controls="det-${c.date}">
       <div class="d-date"><b>${esc(L.big)}</b><span>${esc(L.small)}</span></div>
@@ -1404,6 +1528,28 @@ function dayCard(c) {
   </article>`;
 }
 
+/* ---------- alerte: ce trebuie știut în următoarele 3 zile ---------- */
+// Doar evenimentele care schimbă planul pe șantier, pentru lucrările urmărite. Pragurile sunt cele din Setări.
+function alertsHtml(cs) {
+  const L = state.limits, act = new Set(activeWorks()), items = [];
+  const day = c => dayLabel(c.date).big;
+  cs.slice(0, 3).forEach((c, i) => {
+    if (!c.n) return;
+    const next = cs[i + 1];
+    const tmin = c.isToday ? c.wtmin : c.tmin;   // azi: doar orele care au rămas
+    if (isNum(tmin) && tmin < 0 && ["beton", "zidarie", "vopsire", "fatada", "hidro"].some(w => act.has(w)))
+      items.push(["stop", t("al_frost", { d: day(c), t: fmtT(tmin) })]);
+    else if (next && next.n && isNum(next.tmin) && next.tmin < 0 && (act.has("beton") || act.has("zidarie")))
+      items.push(["warn", t("al_pourFrost", { d: day(c), t: fmtT(next.tmin) })]);
+    const gs = isNum(c.gustSafe) ? c.gustSafe : c.gust;
+    if (isNum(gs) && act.has("macara") && gs >= L.macara.gustStop) items.push(["stop", t("al_crane", { d: day(c), v: fmtW(gs) })]);
+    else if (isNum(gs) && (act.has("acoperis") || act.has("tamplarie") || act.has("macara")) && gs >= L.acoperis.gustWarn) items.push(["warn", t("al_wind", { d: day(c), v: fmtW(gs) })]);
+    if (c.snowFrac >= 0.5) items.push(["warn", t("al_snow", { d: day(c) })]);
+    else if (c.frac >= 0.5 && isNum(c.precipWet) && c.precipWet >= 10) items.push(["warn", t("al_rain", { d: day(c), v: fmtP(c.precipWet) })]);
+  });
+  if (!items.length) return "";
+  return `<h2>${esc(t("al_title"))}</h2><ul>${items.map(([l, txt]) => `<li class="${l}"><span class="cell ${l}" aria-hidden="true">${LEVEL_SYM[l]}</span>${esc(txt)}</li>`).join("")}</ul>`;
+}
 function summaryHtml(cs, noTitle) {
   const good = [], rain = [], unsure = [], snow = [], wind = [], frost = [], soilFrost = [], fog = [];
   const strong = Math.min(state.limits.macara.gustStop, state.limits.acoperis.gustStop);
@@ -1590,10 +1736,16 @@ function renderSettings() {
       <label>${esc(t("setTemp"))}${sel("setTemp", [["C", "°C"], ["F", "°F"]], state.units.temp)}</label>
       <label>${esc(t("setWind"))}${sel("setWind", [["kmh", "km/h"], ["ms", "m/s"], ["mph", "mph"]], state.units.wind)}</label>
       <label>${esc(t("setPrecip"))}${sel("setPrecip", [["mm", "mm · cm"], ["in", "in"]], state.units.precip)}</label>
+      <label>${esc(t("setTheme"))}${sel("setTheme", [["auto", t("th_auto")], ["light", t("th_light")], ["dark", t("th_dark")], ["contrast", t("th_contrast")]], store.get("ms.theme", "auto"))}</label>
       <label class="wide">${esc(t("setRainThr"))}${sel("thr", thrOpts, state.thr)}</label>
     </div>
     <h2 class="section-h">${esc(t("worksFollowed"))}</h2>
     <div class="work-pick">${WORK_IDS.map(w => `<label><input type="checkbox" id="wk-${w}" value="${w}"${state.works.includes(w) ? " checked" : ""}>${esc(t("w_" + w))}</label>`).join("")}</div>
+    <div class="set-grid hours-row">
+      <label>${esc(t("workFrom"))}${sel("hFrom", Array.from({ length: 24 }, (_, h) => [h, hh(h) + ":00"]), state.hours.from)}</label>
+      <label>${esc(t("workTo"))}${sel("hTo", Array.from({ length: 24 }, (_, h) => [h + 1, hh(h + 1) + ":00"]), state.hours.to)}</label>
+      <p class="wide set-note">${esc(t("setWorkHours"))}: ${esc(t("workWinNote"))}</p>
+    </div>
     <details class="limits" id="limitsBox"${state.limitsOpen ? " open" : ""}>
       <summary>${esc(t("limitsTitle"))}</summary>
       <p>${esc(t("limitsNote"))}</p>
@@ -1603,8 +1755,9 @@ function renderSettings() {
     </details>
     <h2 class="section-h">${esc(t("modelsUsed"))}</h2>
     <div class="models" id="modelList"></div>
-    <p>${esc(t("helpVotes"))}</p>
+    <p>${esc(t("helpVotes"))} ${esc(t("helpCautious"))}</p>
     <p>${esc(t("disclaimer"))}</p>
+    <p class="privacy-link"><a href="privacy.html?lang=${state.lang}">${esc(t("privacyLink"))}</a></p>
     <p>${t("credit", { link: '<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>' })}</p>`;
   renderModels();
   const rerender = () => { renderSettings(); renderNow(); if (state.results.length) render(); };
@@ -1617,12 +1770,25 @@ function renderSettings() {
   $("#setTemp").onchange = e => { state.userUnits.temp = e.target.value; store.set("ms.units", state.userUnits); applyUnits(); rerender(); };
   $("#setWind").onchange = e => { state.userUnits.wind = e.target.value; store.set("ms.units", state.userUnits); applyUnits(); rerender(); };
   $("#setPrecip").onchange = e => { state.userUnits.precip = e.target.value; store.set("ms.units", state.userUnits); applyUnits(); rerender(); };
+  $("#setTheme").onchange = e => {
+    const v = e.target.value; store.set("ms.theme", v);
+    if (v === "auto") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = v;
+    const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.content = v === "contrast" ? "#000000" : "#1D2120";
+  };
   $("#thr").onchange = e => { state.thr = Number(e.target.value); store.set("ms.thr", state.thr); if (state.results.length) render(); };
   WORK_IDS.forEach(w => { $(`#wk-${w}`).onchange = () => {
     state.works = WORK_IDS.filter(id => $(`#wk-${id}`).checked);
     store.set("ms.works", state.works);
     if (state.results.length) render();
   }; });
+  const setHours = () => {
+    const a = Number($("#hFrom").value), b = Number($("#hTo").value);
+    state.hours = b > a ? { from: a, to: b } : { from: a, to: Math.min(24, a + 1) };
+    store.set("ms.hours", state.hours);
+    if (state.results.length) render();
+    renderSettings();
+  };
+  $("#hFrom").onchange = setHours; $("#hTo").onchange = setHours;
   $("#limitsBox").addEventListener("toggle", e => { state.limitsOpen = e.target.open; });
   $("#setBox").addEventListener("toggle", e => { state.setOpen = e.target.open; });
   document.querySelectorAll(".lim-grid input").forEach(i => i.onchange = () => {
@@ -1656,7 +1822,7 @@ function setCountry(cc, quiet) {
 }
 async function reverseName(lat, lon) {
   try {
-    const r = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=${state.lang}`);
+    const r = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${(+lat).toFixed(3)}&longitude=${(+lon).toFixed(3)}&localityLanguage=${state.lang}`);
     const j = await r.json();
     return { name: j.locality || j.city || j.principalSubdivision || null, cc: j.countryCode || null };
   } catch (e) { return { name: null, cc: null }; }
@@ -1819,7 +1985,7 @@ function toast(msg) {
 /* ---------- actualizare automată ----------
    Telefonul poate păstra fișierele vechi în cache. La pornire și la revenirea în aplicație citim version.json
    fără cache; dacă versiunea publicată e alta decât cea rulată, reîncărcăm pagina cu o adresă nouă (ocolește cache-ul). */
-const APP_VERSION = "20261216-131930";
+const APP_VERSION = "20261217-124128";
 async function checkVersion() {
   if (NATIVE || location.protocol === "file:") return;   // aplicația Android are fișierele în pachet; se actualizează prin magazin
   try {
