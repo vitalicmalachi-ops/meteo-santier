@@ -10,11 +10,11 @@
 :root{--bg:#ECEDE8;--surface:#F8F8F4;--ink:#1D2120;--muted:#5C6460;--line:#CDD1C9;--band:#1D2120;--band-ink:#F1F2EC;--accent:#F2B300;--link:#1F63B5;color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--bg:#141716;--surface:#1C201F;--ink:#E8EBE5;--muted:#9BA39F;--line:#2F3533;--band:#0C0E0D;--band-ink:#EEF0EA;--link:#69A5E6;color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 header{background:var(--band);color:var(--band-ink);padding:calc(18px + env(safe-area-inset-top)) 20px 16px;border-bottom:6px solid var(--accent)}
 header a{color:var(--band-ink)}
 .wrap{max-width:720px;margin:0 auto}
-h1{margin:6px 0 0;font:800 26px/1.15 "Archivo","Arial Narrow",system-ui,sans-serif;letter-spacing:.01em}
+h1{margin:6px 0 0;font:700 30px/1.15 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;letter-spacing:-.02em}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px}
 .langs{display:flex;gap:6px}
 .langs button{min-height:36px;min-width:44px;border:1px solid #5C6460;background:transparent;color:inherit;border-radius:999px;font:600 14px system-ui;cursor:pointer}
@@ -22,7 +22,7 @@ h1{margin:6px 0 0;font:800 26px/1.15 "Archivo","Arial Narrow",system-ui,sans-ser
 main{padding:20px 20px calc(40px + env(safe-area-inset-bottom))}
 section[lang]{display:none}
 section[lang].on{display:block}
-h2{font:700 13px/1.2 "Archivo",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:28px 0 8px}
+h2{font:600 13px/1.2 -apple-system,system-ui,sans-serif;letter-spacing:0;text-transform:uppercase;color:var(--muted);margin:28px 0 8px}
 .lead{font-size:19px;font-weight:600;margin:0 0 8px}
 table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:15px}
 th,td{text-align:left;vertical-align:top;padding:10px 12px;border-top:1px solid var(--line)}
@@ -53,7 +53,6 @@ li{margin:4px 0}
     <tr><th>BigDataCloud</th><td>Coordinates, to show the name of the place; and, only if GPS is unavailable, an approximate location from your IP address.</td></tr>
     <tr><th>Radar (EUMETNET OPERA via MeteoGate, our Cloudflare proxy)</th><td>No location is sent: the app downloads the European radar picture and cuts out the area around the site on your phone.</td></tr>
     <tr><th>Map (OpenFreeMap, MapLibre via jsDelivr)</th><td>Only when you open the radar map: the map tiles for the area you look at.</td></tr>
-    <tr><th>Google Fonts</th><td>The app's typefaces. Google sees your IP address when they load.</td></tr>
     <tr><th>GoatCounter</th><td>Anonymous visit counts (page, language, whether location came from GPS or IP). No cookies, no coordinates, no personal profile. <a href="https://www.goatcounter.com/help/privacy" rel="noopener">Privacy</a></td></tr>
     <tr><th>GitHub Pages</th><td>Hosts the app; like any web server it receives your IP address when the files load.</td></tr>
   </table>
@@ -61,7 +60,7 @@ li{margin:4px 0}
   <p>The app asks for your location only to show the forecast for where you stand. You can refuse and choose a place by name instead. The location is not stored anywhere except on your device.</p>
   <h2>Contact</h2>
   <p>Questions or requests: open an issue at <a href="https://github.com/vitalicmalachi-ops/meteo-santier/issues" rel="noopener">github.com/vitalicmalachi-ops/meteo-santier</a>.</p>
-  <p class="muted">Last updated: 16 December 2026.</p>
+  <p class="muted">Last updated: 17 December 2026.</p>
 </section>
 
 <section lang="ro">
@@ -74,7 +73,6 @@ li{margin:4px 0}
     <tr><th>BigDataCloud</th><td>Coordonatele, pentru numele localității; și, doar dacă GPS-ul nu e disponibil, o locație aproximativă după adresa IP.</td></tr>
     <tr><th>Radar (EUMETNET OPERA prin MeteoGate, proxy-ul nostru Cloudflare)</th><td>Nu se trimite locația: aplicația descarcă imaginea radar europeană și decupează zona din jurul șantierului pe telefon.</td></tr>
     <tr><th>Hartă (OpenFreeMap, MapLibre prin jsDelivr)</th><td>Doar când deschideți harta radar: dalele hărții pentru zona vizualizată.</td></tr>
-    <tr><th>Google Fonts</th><td>Fonturile aplicației. Google vede adresa IP când se încarcă.</td></tr>
     <tr><th>GoatCounter</th><td>Numărare anonimă a vizitelor (pagina, limba, dacă locația a venit din GPS sau IP). Fără cookie-uri, fără coordonate, fără profil personal. <a href="https://www.goatcounter.com/help/privacy" rel="noopener">Confidențialitate</a></td></tr>
     <tr><th>GitHub Pages</th><td>Găzduiește aplicația; ca orice server web, primește adresa IP când se încarcă fișierele.</td></tr>
   </table>
@@ -82,7 +80,7 @@ li{margin:4px 0}
   <p>Aplicația cere locația doar ca să arate prognoza pentru locul unde vă aflați. Puteți refuza și alege un loc după nume. Locația nu e păstrată nicăieri în afară de dispozitivul dvs.</p>
   <h2>Contact</h2>
   <p>Întrebări sau solicitări: deschideți un „issue” la <a href="https://github.com/vitalicmalachi-ops/meteo-santier/issues" rel="noopener">github.com/vitalicmalachi-ops/meteo-santier</a>.</p>
-  <p class="muted">Actualizat: 16 decembrie 2026.</p>
+  <p class="muted">Actualizat: 17 decembrie 2026.</p>
 </section>
 
 <section lang="ru">
@@ -95,7 +93,6 @@ li{margin:4px 0}
     <tr><th>BigDataCloud</th><td>Координаты — для названия населённого пункта; и, только если GPS недоступен, примерное местоположение по IP-адресу.</td></tr>
     <tr><th>Радар (EUMETNET OPERA через MeteoGate, наш прокси Cloudflare)</th><td>Местоположение не отправляется: приложение скачивает европейскую радарную картинку и вырезает район объекта на телефоне.</td></tr>
     <tr><th>Карта (OpenFreeMap, MapLibre через jsDelivr)</th><td>Только при открытии радарной карты: тайлы карты для просматриваемого района.</td></tr>
-    <tr><th>Google Fonts</th><td>Шрифты приложения. Google видит IP-адрес при их загрузке.</td></tr>
     <tr><th>GoatCounter</th><td>Анонимный подсчёт посещений (страница, язык, получено ли место по GPS или IP). Без cookie, без координат, без профиля. <a href="https://www.goatcounter.com/help/privacy" rel="noopener">Конфиденциальность</a></td></tr>
     <tr><th>GitHub Pages</th><td>Хостинг приложения; как любой веб-сервер, получает IP-адрес при загрузке файлов.</td></tr>
   </table>
@@ -103,7 +100,7 @@ li{margin:4px 0}
   <p>Приложение запрашивает местоположение только чтобы показать прогноз для места, где вы находитесь. Можно отказаться и выбрать место по названию. Местоположение нигде не хранится, кроме вашего устройства.</p>
   <h2>Контакт</h2>
   <p>Вопросы и запросы: создайте issue на <a href="https://github.com/vitalicmalachi-ops/meteo-santier/issues" rel="noopener">github.com/vitalicmalachi-ops/meteo-santier</a>.</p>
-  <p class="muted">Обновлено: 16 декабря 2026.</p>
+  <p class="muted">Обновлено: 17 декабря 2026.</p>
 </section>
 
 </main>

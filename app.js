@@ -637,13 +637,58 @@ const ICON = {
 function svg(name, cls, color) {
   return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"${cls ? ` class="${cls}"` : ""}${color ? ` style="color:var(${color})"` : ""} aria-hidden="true">${ICON[name]}</svg>`;
 }
+/* Pictograme de vreme „în volum”: umplute cu degradeuri, cu umbră și mișcare discretă
+   (razele soarelui se rotesc, norii plutesc, picăturile și fulgii cad). Gradientele sunt definite o singură dată
+   (WX_DEFS, inserat în pagină la pornire); fără animație dacă telefonul cere „reduce motion”. */
+const WX_DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <radialGradient id="wxSun" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#FFF3B0"/><stop offset=".45" stop-color="#FFC83D"/><stop offset="1" stop-color="#FF8A00"/></radialGradient>
+  <radialGradient id="wxGlow"><stop offset=".5" stop-color="#FFC83D" stop-opacity=".45"/><stop offset="1" stop-color="#FFC83D" stop-opacity="0"/></radialGradient>
+  <linearGradient id="wxRay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD54A"/><stop offset="1" stop-color="#FF9F0A"/></linearGradient>
+  <linearGradient id="wxCloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#CFD8E3"/></linearGradient>
+  <linearGradient id="wxCloudD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9EEF4"/><stop offset="1" stop-color="#8E9BAD"/></linearGradient>
+  <linearGradient id="wxCloudS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C5CEDA"/><stop offset="1" stop-color="#5E6B7D"/></linearGradient>
+  <linearGradient id="wxDrop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FD3FF"/><stop offset="1" stop-color="#0A6CFF"/></linearGradient>
+  <linearGradient id="wxMoon" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF8D6"/><stop offset="1" stop-color="#E9BE3A"/></linearGradient>
+  <linearGradient id="wxBolt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE45C"/><stop offset="1" stop-color="#FF9F0A"/></linearGradient>
+  <linearGradient id="wxFog" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#B7C1CD" stop-opacity=".4"/><stop offset=".5" stop-color="#B7C1CD"/><stop offset="1" stop-color="#B7C1CD" stop-opacity=".4"/></linearGradient>
+</defs></svg>`;
+const WX_CLOUD = "M20 50h27a11 11 0 0 0 1.2-21.9A15 15 0 0 0 19.4 28.5 10.8 10.8 0 0 0 20 50z";
+function wxCloud(fill, dx = 0, dy = 0, k = 1) {
+  const tr = `translate(${dx} ${dy}) scale(${k})`;
+  return `<g class="wx-cl" transform="${tr}"><path d="${WX_CLOUD}" fill="#1B2A3E" opacity=".14" transform="translate(1.5 3)"/><path d="${WX_CLOUD}" fill="url(#${fill})"/><path d="M22 32.5a9 9 0 0 1 9-4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".7"/></g>`;
+}
+function wxSun(cx, cy, r) {
+  const rays = Array.from({ length: 8 }, (_, i) => `<rect x="${cx - 1.6}" y="${cy - r - 9}" width="3.2" height="6" rx="1.6" fill="url(#wxRay)" transform="rotate(${i * 45} ${cx} ${cy})"/>`).join("");
+  return `<circle cx="${cx}" cy="${cy}" r="${r + 9}" fill="url(#wxGlow)"/><g class="wx-rays">${rays}</g><circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#wxSun)"/><circle cx="${cx - r * .35}" cy="${cy - r * .4}" r="${r * .28}" fill="#fff" opacity=".45"/>`;
+}
+function wxMoon(cx, cy, r) {
+  return `<path d="M${cx + r * .35} ${cy - r}a${r} ${r} 0 1 0 ${r * .65} ${r * 1.55}A${r * .78} ${r * .78} 0 0 1 ${cx + r * .35} ${cy - r}z" fill="url(#wxMoon)"/>`;
+}
+function wxIcon(kind, night) {
+  const drops = (n, y = 50) => Array.from({ length: n }, (_, i) => { const x = n === 1 ? 32 : 22 + i * (20 / (n - 1));
+    return `<path class="wx-drop" style="animation-delay:${(i * .35).toFixed(2)}s" d="M${x} ${y}c0 0 -4.2 5.8 -4.2 8.4a4.2 4.2 0 0 0 8.4 0c0-2.6-4.2-8.4-4.2-8.4z" fill="url(#wxDrop)"/>`; }).join("");
+  const flakes = Array.from({ length: 3 }, (_, i) => `<circle class="wx-flake" style="animation-delay:${(i * .6).toFixed(1)}s" cx="${22 + i * 10}" cy="${52 + (i % 2) * 4}" r="3.8" fill="#fff" stroke="#7F9BC0" stroke-width="1.4"/>`).join("");
+  let body;
+  switch (kind) {
+    case "sun": body = night ? wxMoon(32, 32, 15) : wxSun(32, 32, 13); break;
+    case "part": body = (night ? wxMoon(24, 22, 11) : wxSun(24, 22, 9.5)) + wxCloud("wxCloud", 6, 4, .86); break;
+    case "cloud": body = wxCloud("wxCloudD", -6, -8, .9) + wxCloud("wxCloud", 2, 0, 1); break;
+    case "shower": body = (night ? wxMoon(24, 18, 10) : wxSun(24, 18, 8.5)) + wxCloud("wxCloudD", 4, -6, .86) + drops(2, 44); break;
+    case "rain": body = wxCloud("wxCloudS", 0, -8, 1) + drops(3, 44); break;
+    case "storm": body = wxCloud("wxCloudS", 0, -8, 1) + `<path class="wx-bolt" d="M33 40l-7 11h6l-3 10 10-13h-6l4-8z" fill="url(#wxBolt)"/>`; break;
+    case "snow": body = wxCloud("wxCloudD", 0, -8, 1) + flakes; break;
+    case "fog": body = wxCloud("wxCloudD", 0, -10, .95) + `<g class="wx-fog"><rect x="12" y="46" width="40" height="4" rx="2" fill="url(#wxFog)"/><rect x="16" y="54" width="34" height="4" rx="2" fill="url(#wxFog)"/></g>`; break;
+    default: body = wxCloud("wxCloud", 0, 0, 1);
+  }
+  return `<svg class="wx wx-${kind}" viewBox="0 0 64 64" aria-hidden="true">${body}</svg>`;
+}
 function glyph(c) {
-  if (c.snowFrac >= 0.5) return svg("snow", "", "--snow");
-  if (c.frac >= 0.5) return svg("rain", "", "--rain");
-  if (c.frac >= 0.25) return svg("shower", "", "--rain");
-  if (isNum(c.sun) && c.sun >= 6) return svg("sun", "", "--sun");
-  if (isNum(c.sun) && c.sun >= 2) return svg("part", "", "--muted");
-  return svg("cloud", "", "--muted");
+  if (c.snowFrac >= 0.5) return wxIcon("snow");
+  if (c.frac >= 0.5) return wxIcon("rain");
+  if (c.frac >= 0.25) return wxIcon("shower");
+  if (isNum(c.sun) && c.sun >= 6) return wxIcon("sun");
+  if (isNum(c.sun) && c.sun >= 2) return wxIcon("part");
+  return wxIcon("cloud");
 }
 
 /* ---------- date ---------- */
@@ -822,6 +867,8 @@ function renderNow() {
   if (!n || !isNum(n.temperature_2m)) { el.hidden = true; return; }
   el.hidden = false;
   $("#nowT").textContent = fmtT(n.temperature_2m);
+  const S = skyScene(), NK = { clear: "sun", cloudy: "part", overcast: "cloud", fog: "fog", drizzle: "shower", rain: "rain", snow: "snow", storm: "storm" };
+  $("#nowIcon").innerHTML = wxIcon(NK[S.kind] || "cloud", !S.day);
   const lines = [];
   if (isNum(n.relative_humidity_2m)) lines.push(t("nowHum", { v: fmt(n.relative_humidity_2m) }));
   if (isNum(n.apparent_temperature) && Math.abs(toUser.temp(n.apparent_temperature) - toUser.temp(n.temperature_2m)) >= 2)
@@ -1985,7 +2032,7 @@ function toast(msg) {
 /* ---------- actualizare automată ----------
    Telefonul poate păstra fișierele vechi în cache. La pornire și la revenirea în aplicație citim version.json
    fără cache; dacă versiunea publicată e alta decât cea rulată, reîncărcăm pagina cu o adresă nouă (ocolește cache-ul). */
-const APP_VERSION = "20261217-124128";
+const APP_VERSION = "20261217-152045";
 async function checkVersion() {
   if (NATIVE || location.protocol === "file:") return;   // aplicația Android are fișierele în pachet; se actualizează prin magazin
   try {
@@ -2000,6 +2047,7 @@ async function checkVersion() {
 }
 
 function init() {
+  document.body.insertAdjacentHTML("afterbegin", WX_DEFS);   // degradeurile pictogramelor de vreme
   checkVersion();
   // fără semnal aplicația se deschide din copia salvată de sw.js (doar pe site; aplicația Android are fișierele în pachet)
   if (!NATIVE && "serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost"))

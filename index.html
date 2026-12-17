@@ -15,31 +15,30 @@
 <link rel="manifest" href="manifest.json">
 <script>try{var th=JSON.parse(localStorage.getItem("ms.theme"));if(th&&th!=="auto")document.documentElement.dataset.theme=th}catch(e){}</script>
 <meta http-equiv="Cache-Control" content="no-cache">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&display=swap">
 <style>
 /* Layout: o tablă de șantier — bandă de antet cu linia de avertizare, apoi rândurile zilelor ca o listă de pontaj, detaliile se deschid sub fiecare zi. */
 :root{
-  --bg:#ECEDE8; --surface:#F8F8F4; --ink:#1D2120; --muted:#5C6460; --line:#CDD1C9;
-  --band:#1D2120; --band-ink:#F1F2EC; --band-muted:#A9B0AB;
-  --accent:#F2B300; --sun:#B07800; --rain:#1F63B5; --snow:#5F7FA6;
-  --ok:#1E7D47; --warn:#A96A00; --stop:#BC3A2B;
-  --f-display:"Archivo","Arial Narrow",system-ui,sans-serif;
-  --f-body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  /* stil iOS: fundal grupat, carduri albe, culori de sistem (variantele accesibile pentru text) */
+  --bg:#F2F2F7; --surface:#FFFFFF; --ink:#000000; --muted:#6C6C70; --line:#C6C6C8;
+  --band:#1C2733; --band-ink:#FFFFFF; --band-muted:rgb(255 255 255 / .72);
+  --accent:#F2B300; --tint:#007AFF; --sun:#B25000; --rain:#0066D6; --snow:#5E7CA3;
+  --ok:#248A3D; --warn:#B25000; --stop:#D70015;
+  --f-display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --f-body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --f-mono:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --r-card:16px;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#141716; --surface:#1C201F; --ink:#E8EBE5; --muted:#9BA39F; --line:#2F3533;
-  --band:#0C0E0D; --band-ink:#EEF0EA; --band-muted:#8E9692;
-  --sun:#F2B300; --rain:#69A5E6; --snow:#A7B9CE; --ok:#5DBB84; --warn:#E2A84B; --stop:#E8705F;
+  --bg:#000000; --surface:#1C1C1E; --ink:#FFFFFF; --muted:#98989F; --line:#38383A;
+  --band:#0B1118; --band-ink:#FFFFFF; --band-muted:rgb(255 255 255 / .7); --tint:#0A84FF;
+  --sun:#FF9F0A; --rain:#409CFF; --snow:#A7B9CE; --ok:#30D158; --warn:#FF9F0A; --stop:#FF453A;
   color-scheme:dark;
 }}
 :root[data-theme="dark"]{
-  --bg:#141716; --surface:#1C201F; --ink:#E8EBE5; --muted:#9BA39F; --line:#2F3533;
-  --band:#0C0E0D; --band-ink:#EEF0EA; --band-muted:#8E9692;
-  --sun:#F2B300; --rain:#69A5E6; --snow:#A7B9CE; --ok:#5DBB84; --warn:#E2A84B; --stop:#E8705F;
+  --bg:#000000; --surface:#1C1C1E; --ink:#FFFFFF; --muted:#98989F; --line:#38383A;
+  --band:#0B1118; --band-ink:#FFFFFF; --band-muted:rgb(255 255 255 / .7); --tint:#0A84FF;
+  --sun:#FF9F0A; --rain:#409CFF; --snow:#A7B9CE; --ok:#30D158; --warn:#FF9F0A; --stop:#FF453A;
   color-scheme:dark;
 }
 /* Contrast ridicat: pentru ecran în soare puternic — alb pur, negru pur, culori mai închise, chenare mai groase */
@@ -393,6 +392,114 @@ details.week2[open]>summary::before{transform:rotate(90deg)}
   .set-grid select,.lim-in input{min-height:42px}
   .work-pick label{min-height:40px}
 }
+/* pictograme de vreme în volum */
+.d-glyph svg.wx{width:40px;height:40px;overflow:visible;filter:drop-shadow(0 1px 1px rgb(0 0 0 / .08))}
+.now-top{display:flex;align-items:center;gap:6px}
+.day-head{grid-template-columns:96px 42px 58px minmax(0,1fr) 18px}
+@media (max-width:420px){.day-head{grid-template-columns:86px 38px 44px minmax(0,1fr) 14px;gap:7px}.d-date b{font-size:17px!important;overflow-wrap:anywhere}.votes i{width:8px}}
+.now-ic svg.wx{width:56px;height:56px;display:block;overflow:visible;filter:drop-shadow(0 4px 10px rgb(0 0 0 / .25))}
+.wx .wx-rays{transform-box:view-box;transform-origin:var(--o,32px 32px);animation:wxspin 40s linear infinite}
+.wx-part .wx-rays{--o:24px 22px}
+.wx-shower .wx-rays{--o:24px 18px}
+.wx .wx-cl:last-of-type{animation:wxdrift 7s ease-in-out infinite alternate}
+.wx .wx-drop{animation:wxdrop 1.8s ease-in infinite}
+.wx .wx-flake{animation:wxflake 3.2s linear infinite}
+.wx .wx-bolt{animation:wxbolt 3.2s steps(1) infinite}
+.wx .wx-fog{animation:wxdrift 5s ease-in-out infinite alternate}
+@keyframes wxspin{to{transform:rotate(360deg)}}
+@keyframes wxdrift{from{transform:translateX(-1.5px)}to{transform:translateX(1.5px)}}
+@keyframes wxdrop{0%{transform:translateY(-3px);opacity:0}15%,80%{opacity:1}100%{transform:translateY(6px);opacity:0}}
+@keyframes wxflake{0%{transform:translate(0,-4px);opacity:0}15%,80%{opacity:1}100%{transform:translate(2px,5px);opacity:0}}
+@keyframes wxbolt{0%,86%,92%{opacity:1}88%,95%{opacity:.25}}
+@media (max-width:420px){.d-glyph svg.wx{width:34px;height:34px}.now-ic svg.wx{width:48px;height:48px}}
+/* ===== Stil iOS ===== */
+body{font:17px/1.4 var(--f-body);letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+.num,.tag,td,.d-temp,.now-t,.blk .t,.hc .t,.hc .g,.hc .h,.blk .h,.coords,.lim-in input{font-variant-numeric:tabular-nums}
+/* antet ca în Vremea: titlu mare, temperatura subțire, butoane din sticlă */
+header .wrap{padding-block:14px 18px;gap:14px}
+.brand b{font:600 13px/1 var(--f-body);letter-spacing:.02em;text-transform:none;color:var(--band-muted)}
+.brand span{font:13px var(--f-body)}
+.place h1{font:700 34px/1.1 var(--f-display);letter-spacing:-.02em}
+.place .coords{font:13px var(--f-body)}
+.now-t{font:200 64px/.9 var(--f-display);letter-spacing:-.03em}
+.now-h{font-size:14px}
+.btn{border:0;background:rgb(255 255 255 / .16);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);font:600 15px var(--f-body);min-height:40px;padding:8px 14px}
+.btn:hover{background:rgb(255 255 255 / .24)}
+.btn.primary{background:#fff;color:#000}
+.hazard{height:3px;opacity:.9}
+.search input{border:0;border-radius:12px;background:rgb(255 255 255 / .16);font-size:17px;padding:11px 14px}
+.saved button{border-radius:999px;padding:6px 12px;font-size:14px}
+/* titluri de secțiune ca listele grupate iOS */
+.summary h2,.section-h,.planner h2,.alerts h2,.sh-rep h3,.w2-t,details.set-box>summary{font:600 13px/1.2 var(--f-body);letter-spacing:0;text-transform:uppercase;color:var(--muted)}
+.summary h2,.planner h2,.section-h{padding-left:16px}
+.w2-t{text-transform:none;font-size:17px;color:var(--ink)}
+details.set-box>summary{text-transform:none;font-size:17px;font-weight:600;color:var(--ink)}
+/* carduri fără chenar, colțuri rotunjite */
+.day,.pl-wrap,details.limits,details.set-box,details.week2,.radar,.noloc,.alerts,.acc-box,.skel{border:0!important;border-radius:var(--r-card)}
+.day.today{box-shadow:inset 0 0 0 2px var(--tint)}
+.alerts{background:var(--surface);gap:10px}
+.alerts h2{color:var(--stop)}
+.alerts li .cell{border-radius:50%}
+.summary{background:var(--surface);border-radius:var(--r-card);padding:12px 16px}
+.summary h2{padding-left:0}
+.sum-row{border-top:.5px solid var(--line)}
+.tag{font:500 14px var(--f-body);border:0;background:var(--bg);border-radius:8px;padding:3px 9px}
+.d-date b{font:600 19px/1.1 var(--f-display);letter-spacing:-.01em}
+.d-temp .tmax{font:600 20px var(--f-display)}
+.d-temp .tmin{font:400 15px var(--f-display)}
+.votes i{border-radius:3px}
+.chip{border-radius:999px;font-size:14px;padding:4px 10px;background:var(--bg)}
+.chip .win,.chip .num{font-variant-numeric:tabular-nums}
+.d-detail{border-top:.5px solid var(--line)}
+.cell{border-radius:8px;font:600 14px var(--f-body)}
+table.pl thead th{font:500 12px/1.15 var(--f-body)}
+table.pl thead th.today{color:var(--tint)}
+th,td{border-bottom:.5px solid var(--line)}
+.status{font-size:15px}
+.err-box{border:0;background:var(--surface);border-radius:var(--r-card)}
+/* setări ca în aplicația Setări */
+details.set-box{padding:0 16px}
+.set-grid{grid-template-columns:1fr;gap:0}
+.set-grid label{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:46px;font-size:17px;color:var(--ink);border-bottom:.5px solid var(--line)}
+.set-grid label:last-of-type{border-bottom:0}
+.set-grid select{width:auto;max-width:58%;border:0;background:transparent;color:var(--muted);font-size:17px;text-align:right;text-align-last:right;padding:8px 18px 8px 0;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 7px) 52%,calc(100% - 2px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+.hours-row{margin-top:0}
+.set-grid label.wide{flex-wrap:wrap;padding:8px 0}
+.set-grid label.wide select{margin-left:auto}
+.work-pick+*,.section-h{margin-top:6px}
+.set-note{font-size:13px;color:var(--muted);padding:6px 0 4px}
+.work-pick{display:grid;gap:0}
+.work-pick label{display:flex;flex-direction:row-reverse;justify-content:space-between;min-height:46px;font-size:17px;border-bottom:.5px solid var(--line)}
+.work-pick label:last-child{border-bottom:0}
+.work-pick input{-webkit-appearance:none;appearance:none;width:51px;height:31px;border-radius:999px;background:color-mix(in srgb,var(--muted) 30%,transparent);position:relative;cursor:pointer;flex:none;transition:background .2s;margin:0}
+.work-pick input::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgb(0 0 0 / .2);transition:transform .2s}
+.work-pick input:checked{background:#34C759}
+.work-pick input:checked::after{transform:translateX(20px)}
+details.limits{background:var(--bg)}
+.lim-grid fieldset{border-top:.5px solid var(--line)}
+.lim-in input{border:0;background:var(--surface);border-radius:8px;font:500 17px var(--f-body)}
+button.reset,.err-box button{border:0;background:transparent;color:var(--tint);font-size:17px;padding:8px 0}
+.models span{border:0;background:var(--surface);border-radius:999px;font-size:13px;padding:4px 10px}
+footer a,.privacy-link a{color:var(--tint);text-decoration:none}
+/* fișa de jos cu mâner, ca pe iPhone */
+.sheet{border:0;border-radius:14px 14px 0 0;padding-top:22px;box-shadow:0 -4px 30px rgb(0 0 0 / .15)}
+.sheet::before{content:"";position:absolute;top:7px;left:50%;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:color-mix(in srgb,var(--muted) 45%,transparent)}
+.sheet .btn{border:0;border-radius:12px;font-size:17px;min-height:50px}
+.sheet .btn.primary{background:var(--tint);color:#fff}
+.sh-seg button,.sh-tags button{border:0;border-radius:10px}
+.sh-seg button[aria-checked="true"],.sh-tags button[aria-pressed="true"]{background:var(--tint);color:#fff}
+.sheet-bg{background:rgb(0 0 0 / .4)}
+.toast{background:color-mix(in srgb,var(--surface) 85%,transparent);color:var(--ink);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 4px 20px rgb(0 0 0 / .15);font-weight:500}
+.noloc button,.rf-play{background:var(--tint);color:#fff}
+.rf-top b{font:600 17px var(--f-body)}
+.rf-time{color:var(--band-muted)}
+.away{border-radius:999px}
+.blk .h,.hc .h{font:500 12px var(--f-body)}
+.hc.now{outline-color:var(--tint)}
+@media (max-width:420px){.place h1{font-size:30px}.now-t{font-size:56px}}
+:root[data-theme="contrast"] .day,:root[data-theme="contrast"] .pl-wrap,:root[data-theme="contrast"] details.set-box,:root[data-theme="contrast"] .alerts,:root[data-theme="contrast"] .summary,:root[data-theme="contrast"] details.week2,:root[data-theme="contrast"] .radar{border:2px solid #000!important}
+:root[data-theme="contrast"] .chip{background:#fff;outline:1.5px solid currentColor}
+:root[data-theme="contrast"]{--tint:#0040DD}
 </style>
 </head>
 <body>
@@ -405,7 +512,7 @@ details.week2[open]>summary::before{transform:rotate(90deg)}
         <div class="coords" id="placeCoords"></div>
       </div>
       <div class="now" id="now" role="group" hidden>
-        <div class="now-t" id="nowT"></div>
+        <div class="now-top"><span class="now-ic" id="nowIcon"></span><div class="now-t" id="nowT"></div></div>
         <div class="now-h" id="nowH"></div>
       </div>
     </div>
@@ -455,7 +562,7 @@ details.week2[open]>summary::before{transform:rotate(90deg)}
 <script data-goatcounter="https://meteosantier.goatcounter.com/count"
         data-goatcounter-settings='{"no_onload": true, "allow_local": true}'
         async src="https://gc.zgo.at/count.js"></script>
-<script src="i18n.js?v=20261217-124128"></script>
-<script src="app.js?v=20261217-124128"></script>
+<script src="i18n.js?v=20261217-152045"></script>
+<script src="app.js?v=20261217-152045"></script>
 </body>
 </html>
