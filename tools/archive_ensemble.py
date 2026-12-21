@@ -59,6 +59,7 @@ def main(path):
     arch["runs"][run] = out
     # păstrăm ultimele 400 de zile
     for k in sorted(arch["runs"])[:-400]: del arch["runs"][k]
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     json.dump(arch, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("arhivat", run, len(out), "stații")
 
