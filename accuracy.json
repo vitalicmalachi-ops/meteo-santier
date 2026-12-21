@@ -1,8 +1,8 @@
 {
- "updated": "2026-12-14T20:54Z",
+ "updated": "2026-12-21T11:50Z",
  "days": 30,
- "from": "2026-11-14",
- "to": "2026-12-14",
+ "from": "2026-11-21",
+ "to": "2026-12-21",
  "rule": {
   "thr_mm": 1.0,
   "drizzle_mm_h": 0.2,
@@ -15,22 +15,26 @@
    "name": "Chișinău",
    "cc": "MD",
    "periods": 60,
-   "correct": 57,
-   "pct": 95,
-   "rain_periods": 9,
-   "rain_caught": 7,
-   "false_alarms": 1,
+   "correct": 58,
+   "pct": 97,
+   "rain_periods": 7,
+   "rain_caught": 5,
+   "false_alarms": 0,
    "models": [
+    {
+     "name": "ECMWF IFS",
+     "pct": 97
+    },
+    {
+     "name": "ECMWF AIFS",
+     "pct": 97
+    },
     {
      "name": "GFS",
      "pct": 97
     },
     {
-     "name": "ECMWF IFS",
-     "pct": 95
-    },
-    {
-     "name": "ECMWF AIFS",
+     "name": "UKMO",
      "pct": 95
     },
     {
@@ -38,23 +42,19 @@
      "pct": 95
     },
     {
+     "name": "ICON",
+     "pct": 93
+    },
+    {
      "name": "ARPEGE",
      "pct": 93
     },
     {
-     "name": "UKMO",
-     "pct": 93
-    },
-    {
-     "name": "ICON",
+     "name": "CMA",
      "pct": 92
     },
     {
      "name": "JMA",
-     "pct": 90
-    },
-    {
-     "name": "CMA",
      "pct": 90
     }
    ]
