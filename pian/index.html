@@ -259,7 +259,7 @@ fieldset{border:0;margin:0 0 14px;padding:0}legend{padding:0;margin-bottom:6px;f
  <small id="udet" style="display:block;margin-top:8px;color:var(--sters);font-size:13px;overflow-wrap:anywhere"></small></div><button class="mare" id="umic">Pornește microfonul</button><button id="ufara">Continuă fără microfon</button></div>
  <div id="u2" hidden><h2>Cântă Do din mijloc</h2><p>E clapa Do cea mai apropiată de mijlocul pianului, imediat în stânga a două clape negre.</p>
  <svg class="ce" viewBox="0 0 420 120" role="img" aria-label="Do din mijloc, în stânga a două clape negre"><rect width="420" height="120" fill="#fffdf7"/><rect x="180" width="60" height="120" fill="#ff6b61"/><path d="M60 0v120M120 0v120M180 0v120M240 0v120M300 0v120M360 0v120" stroke="#cbbdd2" stroke-width="3"/><path d="M0 0h18v70H0zM42 0h36v70H42zM102 0h36v70h-36zM222 0h36v70h-36zM282 0h36v70h-36zM402 0h18v70h-18z" fill="#1b0d22"/><rect width="420" height="7" fill="#d8293f"/><text x="210" y="106" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="25" fill="#24142e">Do</text></svg>
- <div id="nivel"><i></i></div><p id="aud" aria-live="polite">Te ascult…</p><button class="mare alt" id="usar">Sari peste</button></div>
+ <div id="nivel"><i></i></div><p id="aud" aria-live="polite">Te ascult…</p><button class="mare alt" id="usar">Sari peste</button><small id="aud2" style="display:block;text-align:center;margin-top:10px;color:var(--sters);font-size:13px">&nbsp;</small></div>
 </dialog>
 <style>
 .doarweb{display:none}.web .doarweb{display:inline}.web .doarclaude{display:none}
@@ -595,7 +595,7 @@ function aratEroare(e){const n=(e&&e.name)||'Eroare',refuz=n==='NotAllowedError'
  if(INAPP)blocat=true;$('umic').textContent=INAPP?'Copiază linkul':refuz?'Reîncarcă':'Încearcă din nou';butonMic()}
 let blocat=false;
 /* în aplicația Claude pagina rulează într-un cadru fără Safari, unde microfonul nu e permis */
-const VERS='27.12.2026, 21:55',UA=navigator.userAgent,INAPP=/iPhone|iPad|Macintosh/.test(UA)&&/AppleWebKit/.test(UA)&&!/Safari\/|Chrome\//.test(UA)&&!navigator.standalone,WEB=/github\.io$|^localhost$/.test(location.hostname)&&self===top,LINK=WEB?location.origin+location.pathname:'https://claude.ai/artifact/PuJxW9yXZJ9GcehcuMsypN';
+const VERS='27.12.2026, 22:10',UA=navigator.userAgent,INAPP=/iPhone|iPad|Macintosh/.test(UA)&&/AppleWebKit/.test(UA)&&!/Safari\/|Chrome\//.test(UA)&&!navigator.standalone,WEB=/github\.io$|^localhost$/.test(location.hostname)&&self===top,LINK=WEB?location.origin+location.pathname:'https://claude.ai/artifact/PuJxW9yXZJ9GcehcuMsypN';
 function butonMic(){const b=$('micb');b.hidden=mem.set.unde!=='pian';b.classList.toggle('oprit',!micOn);b.setAttribute('aria-label',micOn?'Microfonul e pornit. Oprește-l':'Pornește microfonul')}
 /* iPhone-ul taie microfonul când aplicația se închide; la revenire se cere din nou */
 function pierdut(){if(!micOn)return;opresteMic();if(S&&mem.set.unde==='pian'&&!document.hidden)pregatire()}
@@ -613,11 +613,15 @@ $('umic').onclick=async()=>{
  $('umic').disabled=true;const da=await pornesteMic();$('umic').disabled=false;if(da){if(mem.acord===null)regleaza();else{$('ureche').close();acum()}}};
 $('ufara').onclick=()=>{faraMic=true;$('ureche').close();$('indiciu').textContent=FARA;if(S){acum();$('indiciu').hidden=false}};
 $('ureche').addEventListener('cancel',e=>{e.preventDefault();if(micOn){mem.acord=mem.acord??0;gataReglaj()}else $('ufara').onclick()});
-function regleaza(){$('u1').hidden=true;$('u2').hidden=false;$('ureche').open||$('ureche').showModal();$('aud').textContent='Te ascult…';const v=[];let bun=0;cancelAnimationFrame(reg);
- (function pas(){if(!an)return;reg=requestAnimationFrame(pas);an.getFloatTimeDomainData(mb);let s=0;for(let i=UN-1024;i<UN;i++)s+=mb[i]*mb[i];const rms=Math.sqrt(s/1024);$('nivel').firstChild.style.transform=`scaleX(${Math.min(1,Math.sqrt(rms)*2.2)})`;
-  if(bun||rms<.004){if(rms<.002)v.length=0;return}
-  const[t,c]=inaltime(mb.subarray(UN-2048),acMic.sampleRate);if(c<.88){v.length=0;return}
-  if(v.length&&Math.abs(v[v.length-1]-t)>.3)v.length=0;v.push(t);if(v.length<10)return;
+function regleaza(){$('u1').hidden=true;$('u2').hidden=false;$('ureche').open||$('ureche').showModal();$('aud').textContent='Te ascult…';const v=[];let bun=0,fond=0,t0=performance.now(),tv=0,auzit=0,max=-99;cancelAnimationFrame(reg);
+ (function pas(){if(!an)return;reg=requestAnimationFrame(pas);an.getFloatTimeDomainData(mb);let s=0;for(let i=UN-1024;i<UN;i++)s+=mb[i]*mb[i];const rms=Math.sqrt(s/1024);const ts=performance.now(),db=20*Math.log10(rms+1e-6);
+  /* fără praguri fixe de volum: iPad-ul aude pianul de vreo 30 de ori mai încet decât un telefon. Contează cât de clară e nota */
+  $('nivel').firstChild.style.transform=`scaleX(${Math.max(0,Math.min(1,(db+82)/62))})`;if(bun)return;fond=fond?Math.min(rms,fond*1.0005):rms;max=Math.max(max,db);
+  const[t,c]=rms>2e-5?inaltime(mb.subarray(UN-2048),acMic.sampleRate):[0,0];
+  if(ts-tv>300){tv=ts;$('aud2').textContent=`Volum ${Math.round(db)} dB, maxim ${Math.round(max)}${c>.8?', nota '+numeSigur(Math.round(t)):''}`}
+  if(!auzit&&ts-t0>9000){auzit=1;$('aud').textContent=max<-75?'Nu aud pianul. Dă volumul mai tare sau pune ecranul mai aproape.':'Apasă clapa Do și ține-o apăsată o secundă.'}
+  if(c<.88||(Math.abs(t-60)>1.3&&rms<3*fond)){v.length=0;return}
+  if(v.length&&Math.abs(v[v.length-1]-t)>.3)v.length=0;v.push(t);if(v.length<9)return;auzit=1;
   const m=[...v].sort((a,b)=>a-b)[v.length>>1],oc=Math.round((m-60)/12)*12;
   if(Math.abs(m-60)<1.3){bun=1;mem.acord=Math.round((m-60)*100);tine();$('aud').textContent='Te aud bine!';setTimeout(gataReglaj,900)}
   else if(Math.abs(m-60-oc)<.7)$('aud').textContent=`Acesta e alt Do. Do din mijloc e mai la ${oc>0?'stânga':'dreapta'}.`;
