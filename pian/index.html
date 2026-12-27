@@ -717,7 +717,7 @@ function aratEroare(e){const n=(e&&e.name)||'Error',refuz=n==='NotAllowedError'|
  if(INAPP)blocat=true;$('umic').textContent=INAPP?'Copy link':refuz?'Reload':'Try again';butonMic()}
 let blocat=false;
 /* în aplicația Claude pagina rulează într-un cadru fără Safari, unde microfonul nu e permis */
-const VERS='28.12.2026, 00:50',UA=navigator.userAgent,INAPP=!navigator.requestMIDIAccess&&/iPhone|iPad|Macintosh/.test(UA)&&/AppleWebKit/.test(UA)&&!/Safari\/|Chrome\//.test(UA)&&!navigator.standalone,WEB=/github\.io$|^localhost$/.test(location.hostname)&&self===top,LINK=WEB?location.origin+location.pathname:'https://claude.ai/artifact/PuJxW9yXZJ9GcehcuMsypN';
+const VERS='27.12.2026, 22:50',UA=navigator.userAgent,INAPP=!navigator.requestMIDIAccess&&/iPhone|iPad|Macintosh/.test(UA)&&/AppleWebKit/.test(UA)&&!/Safari\/|Chrome\//.test(UA)&&!navigator.standalone,WEB=/github\.io$|^localhost$/.test(location.hostname)&&self===top,LINK=WEB?location.origin+location.pathname:'https://claude.ai/artifact/PuJxW9yXZJ9GcehcuMsypN';
 function butonMic(){const b=$('micb');b.hidden=mem.set.unde!=='pian';b.classList.toggle('oprit',!micOn);b.setAttribute('aria-label',micOn?'The microphone is on. Turn it off':'Turn on the microphone')}
 /* iPhone-ul taie microfonul când aplicația se închide; la revenire se cere din nou */
 function pierdut(){if(!micOn)return;opresteMic();if(S&&mem.set.unde==='pian'&&!document.hidden)pregatire()}
