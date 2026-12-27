@@ -136,7 +136,7 @@ h2{font-size:25px;line-height:1.15}h2+p{color:var(--sters);font-size:16px;margin
 </div>
 <details id="ghid"><summary>Everything the app can do</summary><dl>
 <div><dt>Waits for you</dt><dd>The song moves on only after the right note. If several notes light up, press them together.</dd></div>
-<div><dt>Hold notes</dt><dd>A note counts only if the key is held as long as its block. Turn it off if it is too hard.</dd></div>
+<div><dt>Hold notes</dt><dd>A note counts only if the key is held for at least 90% of its block. Turn it off if it is too hard.</dd></div>
 <div><dt>Speed</dt><dd>Slow, Medium or Normal: how fast the blocks come down.</dd></div>
 <div><dt>Level</dt><dd>Easy has fewer notes. Original is the full song. With chords gives the left hand whole chords.</dd></div>
 <div><dt>Key</dt><dd>Moves the song up or down. “Fewest black keys” finds the easiest place to play it.</dd></div>
@@ -261,7 +261,7 @@ fieldset{border:0;margin:0 0 14px;padding:0}legend{padding:0;margin-bottom:6px;f
  <fieldset><legend>Note names <small>on keys and blocks</small></legend><div class="alege" data-k="nume"><label><input type="radio" id="nu1" name="nume" value="do"><span>Do Re Mi</span></label><label><input type="radio" id="nu2" name="nume" value="c"><span>C D E</span></label><label><input type="radio" id="nu3" name="nume" value=""><span>None</span></label></div></fieldset>
  <fieldset><legend>Speed <small>how fast the blocks come down</small></legend><div class="alege" data-k="vit"><label><input type="radio" id="vi1" name="vit" value="0.6"><span>Slow</span></label><label><input type="radio" id="vi2" name="vit" value="0.8"><span>Medium</span></label><label><input type="radio" id="vi3" name="vit" value="1"><span>Normal</span></label></div></fieldset>
  <label class="com"><span>Accompaniment<small>On the screen: off plays only the keys you tap, on also plays the rest of the piece softly. On a real piano it stays off</small></span><input type="checkbox" id="acomp"></label>
- <label class="com"><span>Hold the notes<small>A note counts only if the key is held as long as its block</small></span><input type="checkbox" id="tinut"></label>
+ <label class="com"><span>Hold the notes<small>A note counts only if the key is held for at least 90% of its block</small></span><input type="checkbox" id="tinut"></label>
  <label class="com"><span>Sheet music<small>Shows the same notes on the staff</small></span><input type="checkbox" id="portativ"></label>
  <label class="com"><span>Finger numbers<small>Only for five-key songs</small></span><input type="checkbox" id="degete"></label>
  <button class="mare alt farab" style="margin:4px 0 12px">No sound? Test it</button>
@@ -604,16 +604,17 @@ function camera(){ /* clapele alunecă numai când notele care urmează ies din 
 
 /* ---------- Clapa trebuie ținută cât arată blocul ---------- */
 let tin=new Map(),scurte=0,asezat=false;const intarz=()=>micOn?100:0,viteza=()=>S.bpm/60*+mem.set.vit;
+const TINE=.9; /* nota se ia în calcul dacă e ținută cel puțin 90% din bloc */
 const golul=n=>{const u=P[idx+1];return u?Math.min(n.d,u.t-P[idx].t):n.d};
-function nevoie(n){if(!mem.set.tinut)return 0;const g=golul(n)/viteza()*1000;let x=micOn?g*.8-80:g*.9-50;if(micOn&&scurte>=3)x*=.5;return x<120?0:x}
+function nevoie(n){if(!mem.set.tinut)return 0;const g=golul(n)/viteza()*1000;const x=g*TINE-(micOn?40:0);return x<120?0:x} /* prin microfon, 40 ms e eroarea de măsurare */
 const pasGata=()=>P[idx].n.every(n=>facute.has(n.m)&&(tin.get(n.m)?.ok??true)),seTine=()=>{const s=P[idx];if(!s||!tin.size||facute.size<s.n.length)return null;const l=[...tin.values()].filter(k=>!k.ok);return l.length?Math.max(...l.map(k=>k.t0)):null};
 function tinutBine(m){const k=tin.get(m);k.ok=true;for(const e of T.get(idx)||[])if(+e.dataset.m===m){e.classList.remove('tine');e.classList.add('gata')}K[m].el.classList.remove('tinut');K[m].el.classList.add('facut')}
 function verificaTinut(ts){let da=false;for(const[m,k]of tin)if(!k.ok&&ts-intarz()>=k.t0+k.need){tinutBine(m);da=true}if(da&&pasGata())gataPas()}
-function ridica(m,ts=performance.now()){const k=tin.get(m),s=P[idx];if(!k||k.ok||!s)return;if(ts-intarz()>=k.t0+k.need){tinutBine(m);if(pasGata())gataPas();return}
+function ridica(m,ts=performance.now(),la=ts-intarz()){const k=tin.get(m),s=P[idx];if(!k||k.ok||!s)return;if(la>=k.t0+k.need){tinutBine(m);if(pasGata())gataPas();return}
  /* ridicată prea devreme: nota nu se ia în calcul */
  if(!scurte++)gresite++;greu[m]=(greu[m]||0)+1;const l=micOn?[...facute]:[m];for(const x of l){facute.delete(x);tin.delete(x);const e=K[x].el;e.classList.remove('tinut','facut');e.classList.add('tinta');for(const b of T.get(idx)||[])if(+b.dataset.m===x)b.classList.remove('tine','gata')}
  iAc=BG.findIndex(a=>a.t>=s.t-.001);if(iAc<0)iAc=BG.length;for(const id of['pasare','lia']){const p=$(id);if(!p||p.classList.contains('odihna'))continue;p.classList.remove('sus','nu');void p.offsetWidth;p.classList.add('nu')}
- spune('Hold '+numeSigur(m)+' longer');liber=0;tPas=performance.now();if(micOn)ureche.asteapta(s.n.map(n=>n.m),performance.now(),true,true)}
+ spune('Hold '+numeSigur(m)+' longer');liber=0;tPas=performance.now();if(micOn)ureche.asteapta(s.n.map(n=>n.m),tcad||performance.now(),true,true)}
 
 function dela(i){tin=new Map();scurte=0;asezat=false;idx=i;facute=new Set();poz=P[i].t-(i?1:1.8);prinde=-9;totul=i===0;if(!i){gresite=0;greu={}}gresAcum=0;
  iAc=BG.findIndex(a=>a.t>=P[i].t-.001);if(iAc<0)iAc=BG.length;umple();acum()}
@@ -631,7 +632,7 @@ function acum(){ /* arată ce e de cântat */
  for(const[id,h,f]of[['pasare','d',Math.max],['lia','s',Math.min]]){const l=s.n.filter(n=>n.h===h),p=$(id);if(!l.length){p.classList.add('odihna');continue}p.classList.remove('odihna');
   const m=f(...l.map(n=>n.m)),k=K[m],cw=parseFloat(p.style.width),kh=$('clape').clientHeight,fz=Math.min(24,Math.max(10,kw*.36)),jos=k.n?kh*.42+10:mem.set.nume&&kw>=19?fz*1.15+(kw<34?15:26):16;p.hidden=false;
   p.style.transform=`translate(${Math.min(Math.max(k.x-cw/2+(k.n?0:((K[m-1]?.n?1:0)-(K[m+1]?.n?1:0))*kw*.155),0),lat-cw)}px,${-jos}px)`;p.classList.remove('sus','nu');void p.offsetWidth;p.classList.add('sus')}
- if(modul==='canta'){spune(s.n.length>1?insira(s.n):(pian?'Play ':'Tap ')+numeSigur(s.n[0].m));if(micOn)ureche.asteapta(s.n.map(n=>n.m),performance.now(),asezat)}
+ if(modul==='canta'){spune(s.n.length>1?insira(s.n):(pian?'Play ':'Tap ')+numeSigur(s.n[0].m));if(micOn){ureche.asteapta(s.n.map(n=>n.m),tcad||performance.now(),asezat);ureche.urmeaza(P[idx+1]?P[idx+1].n.map(n=>n.m):[])}}
  if(!$('port').hasAttribute('hidden'))portativ()}
 
 function nota(m,t0=performance.now()){ /* o notă bună din pasul de acum */
@@ -654,7 +655,8 @@ let fond=[];
 function fundal(da){mem.set.acomp=da;tine();$('acomp').checked=da;$('fundal').setAttribute('aria-pressed',da);chipuri();if(!da){fond.forEach(f=>f());fond=[]}}
 function acomp(pana){while(iAc<BG.length&&BG[iAc].t<=pana+.001){const a=BG[iAc++];if(mem.set.acomp&&(mem.set.unde!=='pian'||modul==='asculta'))fond.push(canta(a.m,a.v,Math.min(5,a.d*60/S.bpm/mem.set.vit+.1)))}if(fond.length>40)fond=fond.slice(-24)}
 
-function cadru(ts){raf=requestAnimationFrame(cadru);const dt=Math.min(.05,(ts-ultim)/1000);ultim=ts;const v=S.bpm/60*+mem.set.vit;
+let tcad=0; /* ora cadrului de acum: microfonul și jocul folosesc același ceas */
+function cadru(ts){raf=requestAnimationFrame(cadru);tcad=ts;const dt=Math.min(.05,(ts-ultim)/1000);ultim=ts;const v=S.bpm/60*+mem.set.vit;
  if(modul==='asculta'){poz+=v*dt;
   while(P[idx]&&P[idx].t<=poz){for(const n of P[idx].n){const e=K[n.m].el;canta(n.m,n.h==='s'?.6:.85,n.d/v*.95);e.classList.add('jos');setTimeout(()=>e.classList.remove('jos'),Math.max(120,Math.min(1500,n.d/v*850)))}
    for(const e of T.get(idx)||[]){e.classList.remove('acum');if(e.classList.contains('leg'))e.hidden=true;else e.classList.add('gata')}idx++;acum()}
@@ -714,7 +716,7 @@ function aude(ts){if(!an||ts<liniste||ts-tAud<14)return;tAud=ts;an.getFloatTimeD
  if(idx!==aude.i){aude.i=idx;incerc=0}
  const o=ureche.cadru(mb,ts);if(ureche.atac!==atacV){atacV=ureche.atac;incerc++}
  for(const m of o.auzite){const e=K[m]&&K[m].el;nota(m,ts-ureche.atac<600?ureche.atac:ts-90);if(tin.has(m))ureche.tine(m,ts);if(e){e.classList.add('jos');setTimeout(()=>e.classList.remove('jos'),200)}}
- for(const m of o.lasate)ridica(m,ts);
+ for(const m of o.lasate)ridica(m,ts,o.cand[m]);
  if(o.gresit)gresit(o.gresit);
  /* la acorduri, după trei încercări în care s-a auzit cel puțin jumătate, profesorul e îngăduitor */
  const s=P[idx];if(s&&s.n.length>1&&facute.size<s.n.length&&incerc>=3&&ts-ureche.atac>500&&facute.size*2>=s.n.length&&facute.size)totPasul()}
@@ -736,7 +738,7 @@ function aratEroare(e){const n=(e&&e.name)||'Error',refuz=n==='NotAllowedError'|
  if(INAPP)blocat=true;$('umic').textContent=INAPP?'Copy link':refuz?'Reload':'Try again';butonMic()}
 let blocat=false;
 /* în aplicația Claude pagina rulează într-un cadru fără Safari, unde microfonul nu e permis */
-const VERS='27.12.2026, 23:10',UA=navigator.userAgent,INAPP=!navigator.requestMIDIAccess&&/iPhone|iPad|Macintosh/.test(UA)&&/AppleWebKit/.test(UA)&&!/Safari\/|Chrome\//.test(UA)&&!navigator.standalone,WEB=/github\.io$|^localhost$/.test(location.hostname)&&self===top,LINK=WEB?location.origin+location.pathname:'https://claude.ai/artifact/PuJxW9yXZJ9GcehcuMsypN';
+const VERS='27.12.2026, 23:32',UA=navigator.userAgent,INAPP=!navigator.requestMIDIAccess&&/iPhone|iPad|Macintosh/.test(UA)&&/AppleWebKit/.test(UA)&&!/Safari\/|Chrome\//.test(UA)&&!navigator.standalone,WEB=/github\.io$|^localhost$/.test(location.hostname)&&self===top,LINK=WEB?location.origin+location.pathname:'https://claude.ai/artifact/PuJxW9yXZJ9GcehcuMsypN';
 function butonMic(){const b=$('micb');b.hidden=mem.set.unde!=='pian';b.classList.toggle('oprit',!micOn);b.setAttribute('aria-label',micOn?'The microphone is on. Turn it off':'Turn on the microphone')}
 /* iPhone-ul taie microfonul când aplicația se închide; la revenire se cere din nou */
 function pierdut(){if(!micOn)return;opresteMic();if(S&&mem.set.unde==='pian'&&!document.hidden)pregatire()}
