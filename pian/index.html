@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>Pianul care așteaptă</title>
+<meta name="x-descriere" content="Profesor de pian pentru copii, în română. Telefonul sau tableta stă pe pianul adevărat, ascultă prin microfon și arată ce clape urmează; melodia așteaptă până se aude nota sau acordul corect. Se învață pe rând mâna dreaptă, stânga și ambele. 43 de melodii de început, peste 800 de piese clasice, import MIDI, claviatură pe ecran, portativ. Fundal prună, clape fildeș, păsări pe clape. Piano teacher, wait mode, falling notes.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pian">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#2a1633">
+<link rel="stylesheet" href="font/nunito.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="description" content="Pune telefonul pe pian: îți arată ce clape urmează și așteaptă până le aude corect. 43 de melodii de început și peste 800 de piese.">
+<meta property="og:type" content="website"><meta property="og:locale" content="ro_RO">
+<meta property="og:title" content="Pianul care așteaptă">
+<meta property="og:description" content="Profesor de pian pe telefon. Deschide linkul în Safari și instalează-l din câteva atingeri.">
+<meta property="og:url" content="https://vitalicmalachi-ops.github.io/meteo-santier/pian/"><meta property="og:image" content="https://vitalicmalachi-ops.github.io/meteo-santier/pian/mesaj.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+/* O singură paletă în ambele teme: lac de pian prună, clape fildeș, pâslă roșie. Culorile notelor sunt în NOTE_COL (script). */
+:root{color-scheme:light;--lac:#2a1633;--lac2:#3b2347;--fildes:#fffdf7;--cerneala:#24142e;--pasla:#d8293f;--soare:#ffd43b;--sters:#6d5b78;
+ --sl:max(16px,env(safe-area-inset-left,0px));--sr:max(16px,env(safe-area-inset-right,0px))}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--fildes);color:var(--cerneala);font:700 17px/1.45 Nunito,"Arial Rounded MT Bold",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:4px solid #1c7ed6;outline-offset:2px}
+h1,h2,p{margin:0}h1,h2,b{font-weight:900}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="cip" viewBox="0 0 68 66">
+  <g fill="none" stroke="#fffdf7" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M12 34 2 25l2 15zM10 38c0-15 10-26 24-26 13 0 21 9 21 21 0 14-10 23-23 23-14 0-22-7-22-18zM54 27l10 4-10 5zM30 13c-1-6-5-9-9-9 2 3 2 7 3 11zM27 55v7M37 55v7"/></g>
+  <path d="M27 54v8M37 54v8" stroke="#e8870c" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M14 34 2 25l2 15zM30 14c-1-7-5-10-9-10 2 3 2 7 3 12z" style="fill:var(--p1,#4a2a5c)"/>
+  <path d="M10 38c0-15 10-26 24-26 13 0 21 9 21 21 0 14-10 23-23 23-14 0-22-7-22-18z" style="fill:var(--p2,#6a3d82)"/>
+  <path d="M32 56c13 0 23-9 23-23l-.5-4C45 29 34 41 32 56z" style="fill:var(--p3,#ff7a59)"/>
+  <path d="M13 37c6-5 17-4 21 4-4 8-15 9-21 4z" style="fill:var(--p1,#4a2a5c)"/>
+  <path d="M53 27l11 4-11 5z" fill="#ffb300"/>
+  <circle cx="43" cy="25" r="5" fill="#fffdf7"/><circle cx="44.5" cy="25" r="2.6" fill="#24142e"/>
+ </symbol>
+ <symbol id="stea" viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.7l-6.300 3.500 1.300-7.100L1.800 9.200l7.100-.9z" stroke-linejoin="round"/></symbol>
+</svg>
+
+<main id="home">
+<style>
+#home header{background:var(--lac);color:var(--fildes);padding:max(20px,env(safe-area-inset-top,0px)) var(--sr) 0 var(--sl);overflow:hidden}
+#home .in{max-width:1180px;margin:auto}
+#home header .in{display:flex;gap:16px;align-items:flex-start;justify-content:space-between}
+h1{font-size:clamp(32px,7.5vw,50px);line-height:1.05;letter-spacing:-.01em}
+#home header p{margin-top:8px;font-size:18px;max-width:34ch;color:#e9dcef}
+#art{display:block;width:100vw;height:clamp(210px,34vh,330px);margin:14px calc(-1*var(--sr)) 0 calc(-1*var(--sl))}
+#art text{font:900 34px Nunito,sans-serif;fill:#24142e;text-anchor:middle}
+claude-share{--claude-color:#fffdf7;flex:none}
+</style>
+<header>
+ <div class="in"><div><h1>Pianul care așteaptă</h1><p>Pune telefonul pe pian. Melodia merge mai departe doar când aude notele corecte.</p></div><claude-share></claude-share></div>
+ <svg id="art" viewBox="0 0 900 330" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Note colorate coboară spre clapele pianului, iar pasărea Cip stă pe clapa Sol">
+  <path d="M450 176 550 104 350 34 250-30" fill="none" stroke="#fffdf7" stroke-opacity=".45" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/>
+  <g><rect x="406" y="96" width="88" height="82" rx="16" fill="#4cc9f0" stroke="#fffdf7" stroke-width="6"/><text x="450" y="160">Sol</text>
+   <rect x="506" y="22" width="88" height="82" rx="16" fill="#b3a1ff"/><text x="550" y="88">La</text>
+   <rect x="306" y="-60" width="88" height="94" rx="16" fill="#7bdc78"/><text x="350" y="18">Fa</text>
+   <rect x="206" y="-60" width="88" height="40" rx="16" fill="#ffdc45"/></g>
+  <rect y="190" width="900" height="140" fill="#fffdf7"/>
+  <rect x="401" y="190" width="98" height="140" fill="#b9eafa"/>
+  <path d="M100 190v140M200 190v140M300 190v140M400 190v140M500 190v140M600 190v140M700 190v140M800 190v140" stroke="#d9cfdd" stroke-width="3"/>
+  <g fill="#1b0d22"><path d="M70 190h60v68a8 8 0 0 1-8 8H78a8 8 0 0 1-8-8zM170 190h60v68a8 8 0 0 1-8 8h-44a8 8 0 0 1-8-8zM370 190h60v68a8 8 0 0 1-8 8h-44a8 8 0 0 1-8-8zM470 190h60v68a8 8 0 0 1-8 8h-44a8 8 0 0 1-8-8zM570 190h60v68a8 8 0 0 1-8 8h-44a8 8 0 0 1-8-8zM770 190h60v68a8 8 0 0 1-8 8h-44a8 8 0 0 1-8-8z"/></g>
+  <g fill="#4b3657"><path d="M78 190h12v56H78zM178 190h12v56h-12zM378 190h12v56h-12zM478 190h12v56h-12zM578 190h12v56h-12zM778 190h12v56h-12z"/></g>
+  <rect y="178" width="900" height="14" fill="#d8293f"/><rect y="192" width="900" height="7" fill="#24142e" opacity=".22"/>
+  <use href="#cip" x="406" y="240" width="90" height="87"/>
+ </svg>
+</header>
+
+<style>
+#lista{padding:22px var(--sr) max(32px,env(safe-area-inset-bottom,0px)) var(--sl)}
+#lista section{margin-bottom:28px}
+h2{font-size:25px;line-height:1.15}h2+p{color:var(--sters);font-size:16px;margin:2px 0 12px}
+.piese{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.piesa{display:grid;grid-template-columns:1fr auto;gap:0 12px;text-align:start;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 0 0 2px #e6dcea,0 4px 0 2px #e6dcea}
+.piesa:active{transform:translateY(3px);box-shadow:0 0 0 2px #e6dcea,0 1px 0 2px #e6dcea}
+.piesa svg.rola{grid-column:1/-1;width:100%;height:66px;background:var(--lac);display:block}
+.piesa b{padding:10px 0 0 16px;font-size:19px;line-height:1.2}
+.piesa small{grid-column:1;padding:0 0 12px 16px;font-size:15px;color:var(--sters)}
+.stele{grid-column:2;grid-row:2/4;align-self:center;padding-right:14px;display:flex}
+.stele svg{width:24px;height:24px;fill:#e6dcea}.stele svg.da{fill:#ffb800}
+#home footer{color:var(--sters);font-size:14px}
+</style>
+<style>
+#file{display:flex;gap:4px;background:#eee5f1;border-radius:18px;padding:5px;margin-bottom:22px;max-width:520px}
+#file button{flex:1;min-height:50px;border-radius:14px;font-size:18px;font-weight:900;color:var(--sters)}
+#file button[aria-selected=true]{background:var(--lac);color:var(--fildes)}
+#cauta{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:12px}
+#cauta input,#cauta select{font:inherit;width:100%;min-height:50px;border:0;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 2px #d9cfdd;color:inherit;padding:0 16px;appearance:none;-webkit-appearance:none}
+#cauta select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2324142e' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/20px;padding-right:44px}
+#filtre{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*var(--sr)) 14px calc(-1*var(--sl));padding:4px var(--sr) 4px var(--sl)}
+#filtre button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;background:#eee5f1;font-size:16px}
+#filtre button[aria-pressed=true]{background:var(--lac);color:var(--fildes)}
+#cate{color:var(--sters);font-size:15px;margin-bottom:8px}
+#rez{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 28px}
+.rand{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px;width:100%;text-align:start;padding:11px 0;border-bottom:2px solid #eee5f1;min-height:64px}
+.rand b{font-size:18px;line-height:1.2;display:block;overflow-wrap:anywhere}.rand small{font-size:15px;color:var(--sters);line-height:1.3;display:block}
+.rand .stele{grid-column:2;grid-row:1;padding:0}.rand .stele svg{width:19px;height:19px}
+.gr{font-size:14px;font-weight:900;padding:3px 10px;border-radius:10px;background:var(--c);white-space:nowrap}
+.buton{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:26px;background:#eee5f1;font-weight:900;padding:0 22px;margin:18px auto;position:relative;cursor:pointer;width:fit-content}
+.buton input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.buton:focus-within{outline:4px solid #1c7ed6}
+#midi{background:var(--lac);color:var(--fildes);border-radius:22px;padding:20px;margin:26px 0;display:grid;gap:4px}#midi .buton{background:var(--soare);color:var(--cerneala);margin:12px 0 0}#midi p{color:#e9dcef;font-size:16px;max-width:60ch}#midimsg{color:var(--soare)!important}
+@media(min-width:640px){#cauta{grid-template-columns:2fr 1fr}}
+</style>
+<style>
+#unde{border:0;padding:0;margin:0 0 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#unde legend{font-weight:900;font-size:19px;margin-bottom:8px;padding:0}
+#unde label{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 12px;background:#fff;border-radius:18px;padding:12px 14px;box-shadow:inset 0 0 0 2px #d9cfdd;cursor:pointer;line-height:1.2}
+#unde input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}#unde svg{width:44px;height:44px}
+#unde small{display:block;color:var(--sters);font-size:14px;margin-top:2px}#unde label:has(:checked){background:var(--soare);box-shadow:inset 0 0 0 3px var(--lac)}#unde label:has(:checked) small{color:var(--cerneala)}#unde label:has(:focus-visible){outline:4px solid #1c7ed6}
+@media(max-width:480px){#unde label{grid-template-columns:1fr;gap:6px}}
+</style>
+<div id="lista"><div class="in">
+<fieldset id="unde"><legend>Unde cânți?</legend>
+<label><input type="radio" name="unde" id="un1" value="pian"><svg viewBox="0 0 44 44"><path d="M4 8h36v11H4z" fill="#24142e"/><path d="M4 19h36v5H4z" fill="#d8293f"/><path d="M4 24h36v9H4z" fill="#fffdf7" stroke="#24142e" stroke-width="2"/><path d="M11 24v9M18 24v9M25 24v9M32 24v9M7 33v7M37 33v7" stroke="#24142e" stroke-width="2"/><rect x="17" y="2" width="10" height="15" rx="2" fill="#4cc9f0" stroke="#fffdf7" stroke-width="1.500"/></svg><span>La pianul adevărat<small>Aplicația te ascultă prin microfon</small></span></label>
+<label><input type="radio" name="unde" id="un2" value="ecran"><svg viewBox="0 0 44 44"><rect x="3" y="9" width="38" height="26" rx="5" fill="#24142e"/><path d="M7 22h30v9H7z" fill="#fffdf7"/><path d="M13 22v9M19 22v9M25 22v9M31 22v9" stroke="#24142e" stroke-width="1.500"/><rect x="14" y="13" width="6" height="7" rx="1.500" fill="#ff6b61"/><rect x="26" y="13" width="6" height="7" rx="1.500" fill="#7bdc78"/></svg><span>Pe ecran<small>Apeși clapele de pe telefon</small></span></label></fieldset>
+<div id="file" role="tablist"><button role="tab" id="f1" aria-selected="true" aria-controls="nivele">Primele melodii</button><button role="tab" id="f2" aria-selected="false" aria-controls="bib">Biblioteca</button></div>
+<div id="nivele" role="tabpanel" aria-labelledby="f1"></div>
+<div id="bib" role="tabpanel" aria-labelledby="f2" hidden>
+ <div id="cauta"><input type="search" id="q" placeholder="Caută o piesă sau un compozitor" aria-label="Caută o piesă sau un compozitor" autocomplete="off"><select id="comp" aria-label="Compozitor"><option value="">Toți compozitorii</option></select></div>
+ <div id="filtre"></div><p id="cate" aria-live="polite"></p><div id="rez"></div><button class="buton" id="mai" hidden>Arată mai multe</button>
+ <div id="midi"><h2>Lipsește o piesă?</h2><p>Adaugă orice fișier MIDI de pe telefon. Aplicația desparte singură mâna dreaptă, mâna stângă și melodia. Piesa se păstrează doar pe acest dispozitiv.</p><p id="midimsg" role="alert" hidden></p><label class="buton">Alege fișierul MIDI<input type="file" id="fis" accept=".mid,.midi,audio/midi,audio/x-midi"></label></div>
+</div>
+<footer>Biblioteca vine din <a href="https://www.mutopiaproject.org/" style="color:inherit">Mutopia Project</a>, partituri libere (CC0, CC BY, CC BY-SA), împărțite aici pe mâini. Notele acestor piese rămân sub aceleași licențe; autorul fiecărei partituri apare în Setări, când piesa e deschisă. Sunet: Salamander Grand Piano, Alexander Holm, CC BY 3.0. Dacă nu se aude nimic pe iPhone, scoate telefonul din modul silențios.</footer></div></div>
+</main>
+
+<div id="play" hidden>
+<style>
+#play{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--lac);color:var(--fildes);overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+#sus{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;padding:max(8px,env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) 0 max(10px,env(safe-area-inset-left,0px))}
+.rot{flex:none;height:46px;min-width:46px;border-radius:23px;background:var(--lac2);display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:800;font-size:16px}
+.rot svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+#asc{padding:0 16px 0 12px}#asc[aria-pressed=true]{background:var(--soare);color:var(--cerneala)}
+#spune{flex:1 1 0;line-height:1.15}
+#spune small{display:block;font-size:14px;color:#cdb9d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#zi{font-size:20px;font-weight:900;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#maini{order:7;flex:1 1 calc(100% - 64px);display:flex;gap:3px;background:var(--lac2);border-radius:22px;padding:3px;margin-top:6px}
+#maini button{flex:1 1 auto;min-height:38px;border-radius:19px;font-size:15px;font-weight:800;padding:0 8px;color:#e9dcef;white-space:nowrap}#maini button[aria-pressed=true]{background:var(--fildes);color:var(--cerneala)}
+#fundal{order:8;margin-top:6px}#fundal[aria-pressed=true]{background:var(--soare);color:var(--cerneala)}
+#micb{order:8;margin-top:6px;background:#2b8a3e}#micb.oprit{background:var(--pasla)}#micb:not(.oprit) .taie{display:none}
+#parti{order:9;flex:1 0 100%;display:flex;gap:5px}
+#parti button{flex:1;height:26px;display:grid;align-items:center}
+#parti i{display:block;height:8px;border-radius:5px;background:var(--lac2);overflow:hidden}
+#parti i::before{content:"";display:block;height:100%;width:100%;background:var(--soare);transform:scaleX(var(--p,0));transform-origin:0 0;border-radius:5px}
+#harta{flex:none;display:block;width:100%;height:24px;background:#160a1c}
+#harta rect.a{fill:#e9e0ec}#harta rect.b{fill:#160a1c}#harta rect.on{fill:var(--c)!important}
+#indiciu{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:5;background:var(--fildes);color:var(--cerneala);border-radius:14px;padding:7px 14px;font-size:15px;line-height:1.25;text-align:center;width:max-content;max-width:calc(100% - 24px);pointer-events:none}
+#port{flex:none;height:124px;background:var(--fildes);display:block;width:100%}
+#port text{font:800 15px Nunito,sans-serif;text-anchor:middle}
+#banda{flex:1;position:relative;overflow:hidden}
+#banda .col{position:absolute;top:0;bottom:0;border-left:1px solid #fffdf714}
+#banda .col.n{border:0;background:#1b0d2266}
+#coloane{position:absolute;inset:0}#drum{position:absolute;left:0;bottom:0;height:0}
+#claviatura{position:absolute;left:0;top:0;bottom:0}
+#drum svg{position:absolute;left:0;bottom:0;overflow:visible}
+#drum hr{position:absolute;left:0;width:100%;margin:0;border:0;border-top:2px solid #fffdf71f}
+.nota{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;border-radius:12px;background:var(--c);background:color-mix(in srgb,var(--c) 80%,var(--lac));color:var(--cerneala);font-weight:900;line-height:1;padding-bottom:min(7px,.3em)}
+.nota.n{background:#160a1c;color:var(--c);box-shadow:inset 0 0 0 3px var(--c)}
+.nota em{font:800 .62em Nunito,sans-serif;font-style:normal;opacity:.8;margin-bottom:3px}
+.nota.acum{background:var(--c);box-shadow:0 0 0 4px var(--fildes);z-index:2}
+.nota.n.acum{background:#160a1c;box-shadow:inset 0 0 0 3px var(--c),0 0 0 4px var(--fildes)}
+.nota.gata{opacity:.3}
+.nota.st{background-image:repeating-linear-gradient(135deg,#24142e2e 0 5px,transparent 5px 12px)}
+.nota.lat{flex-direction:row-reverse;align-items:center;justify-content:center;gap:5px;padding:0}.nota.lat em{margin:0}
+.leg{position:absolute;height:9px;border-radius:5px;background:var(--fildes);opacity:.5}.leg.acum{opacity:1}
+#clape{flex:none;position:relative;overflow:hidden;height:var(--kh);background:#160a1c;border-top:9px solid var(--pasla);touch-action:none;margin-bottom:env(safe-area-inset-bottom,0px)}
+.clapa{position:absolute;top:0;bottom:4px;border-radius:0 0 11px 11px;background:var(--fildes);box-shadow:inset 0 -7px 0 #ddd2e1,inset 0 6px 0 #24142e22;touch-action:none;display:flex;align-items:flex-end;justify-content:center}
+.clapa span{margin-bottom:14px;padding:3px 0;width:calc(100% - 10px);max-width:58px;border-radius:9px;background:var(--c);color:var(--cerneala);font-weight:900;font-size:var(--fs);line-height:1.15;text-align:center}
+.clapa.n{bottom:auto;height:58%;border-radius:0 0 8px 8px;background:#160a1c;box-shadow:inset 0 -9px 0 #3b2347,inset 3px 0 0 #3b2347,inset -3px 0 0 #3b2347,0 3px 0 #0005;z-index:2}
+.clapa.tinta{background:var(--c)}.clapa.tinta:not(.n){box-shadow:inset 0 -7px 0 #24142e33}.clapa.tinta span{background:var(--fildes)}
+.clapa.n.tinta{box-shadow:inset 0 -9px 0 #24142e55,0 0 0 3px var(--fildes)}
+.clapa.facut{background:#2b8a3e}.clapa.facut:not(.n) span{background:var(--fildes)}
+.clapa.jos{transform:translateY(4px);box-shadow:inset 0 -2px 0 #ddd2e1,inset 0 9px 0 #24142e33}
+.clapa.gresit{background:#a89bb0;animation:tremur .28s}
+.clapa.ajuta{animation:puls .8s infinite}
+#pasare,#lia{position:absolute;left:0;bottom:0;z-index:4;pointer-events:none;transition:transform .26s cubic-bezier(.3,.1,.3,1)}
+#pasare svg,#lia svg{display:block;width:100%;height:100%}#lia{--p1:#0b5d5a;--p2:#14877f;--p3:#ffd43b}#lia use{transform:scaleX(-1);transform-origin:50% 50%}.odihna{opacity:.28}
+#pasare.sus svg,#lia.sus svg{animation:hop .26s}
+#pasare.nu svg,#lia.nu svg{animation:nu .4s}
+@keyframes hop{45%{transform:translateY(-34px) rotate(-8deg)}}
+@keyframes nu{25%{transform:rotate(-16deg)}65%{transform:rotate(14deg)}}
+@keyframes tremur{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@keyframes puls{50%{filter:brightness(1.18);transform:translateY(3px)}}
+@media(max-height:480px){#sus{gap:0 6px}#maini{order:0;flex:0 1 auto;margin:0}#maini button{padding:0 11px}#fundal,#micb{order:0;margin:0}#parti button{height:16px}#parti i{height:6px}#asc span{display:none}#asc{padding:0!important}#harta{height:18px}#indiciu{top:5px;padding:4px 12px;font-size:14px}#sus{padding-top:max(2px,env(safe-area-inset-top,0px))}.rot{height:44px}#spune{flex:1 1 90px}#zi{font-size:17px}#port{height:96px}}
+@media(max-width:420px){#asc{padding:0 12px 0 9px;gap:5px}}
+</style>
+ <div id="sus">
+  <button class="rot" id="inapoi" aria-label="Înapoi la melodii"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div id="spune"><small id="titlu"></small><span id="zi" aria-live="polite"></span></div>
+  <div id="parti" aria-label="Părțile melodiei"></div>
+  <div id="maini" role="group" aria-label="Ce mână cânți"></div>
+  <button class="rot oprit" id="micb" hidden aria-label="Pornește microfonul"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21"/><path class="taie" d="M4 3l16 18"/></svg></button>
+  <button class="rot" id="fundal" aria-pressed="false" aria-label="Acompaniament"><svg viewBox="0 0 24 24"><path d="M9 17V5l10-2v12"/><circle cx="6.500" cy="17" r="2.500"/><circle cx="16.500" cy="15" r="2.500"/></svg></button>
+  <button class="rot" id="asc" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10zM17 9a4 4 0 0 1 0 6"/></svg><span>Ascultă</span></button>
+  <button class="rot" id="rotita" aria-label="Setări"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.600"/><circle cx="8" cy="17" r="2.600"/></svg></button>
+ </div>
+ <svg id="harta" viewBox="0 0 520 24" preserveAspectRatio="none" aria-hidden="true"></svg>
+ <svg id="port" hidden aria-hidden="true"></svg>
+ <div id="banda"><div id="coloane"></div><div id="drum"></div><p id="indiciu" hidden></p></div>
+ <div id="clape"></div>
+</div>
+
+<style>
+dialog{border:0;border-radius:24px;padding:22px;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--fildes);color:var(--cerneala)}
+dialog::backdrop{background:#160a1cb3}
+dialog h2{margin-bottom:14px}
+fieldset{border:0;margin:0 0 14px;padding:0}legend{padding:0;margin-bottom:6px;font-weight:800}
+.alege{display:flex;gap:4px;background:#eee5f1;border-radius:14px;padding:4px}
+.alege label{flex:1;position:relative;text-align:center}
+.alege input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.alege span{display:grid;place-items:center;min-height:44px;border-radius:11px;font-size:16px}
+.alege input:checked+span{background:var(--lac);color:var(--fildes)}.alege input:focus-visible+span{outline:4px solid #1c7ed6}
+.com{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px;min-height:50px;border-top:2px solid #eee5f1;padding:6px 0;cursor:pointer}
+.com small{display:block;color:var(--sters);font-size:14px;line-height:1.3}
+.com input{appearance:none;-webkit-appearance:none;width:54px;height:32px;border-radius:16px;background:#cfc1d6;position:relative;margin:0;transition:background .15s;cursor:pointer}
+.com input::before{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}
+.com input:checked{background:#2b8a3e}.com input:checked::before{transform:translateX(22px)}
+.mare{display:block;width:100%;min-height:52px;border-radius:26px;background:var(--lac);color:var(--fildes);font-weight:900;font-size:18px;margin-top:12px}
+.mare.alt{background:#eee5f1;color:var(--cerneala)}
+#gata{text-align:center}#gata .stele{justify-content:center;padding:0;margin:4px 0 10px}#gata .stele svg{width:68px;height:68px}
+#gata .stele svg.da{animation:pop .4s backwards}#gata .stele svg:nth-child(2){animation-delay:.15s}#gata .stele svg:nth-child(3){animation-delay:.3s}
+@keyframes pop{from{transform:scale(0)}70%{transform:scale(1.2)}}
+</style>
+<dialog id="setari" aria-labelledby="hs"><h2 id="hs">Setări</h2>
+ <fieldset><legend>Numele notelor</legend><div class="alege" data-k="nume"><label><input type="radio" id="nu1" name="nume" value="do"><span>Do Re Mi</span></label><label><input type="radio" id="nu2" name="nume" value="c"><span>C D E</span></label><label><input type="radio" id="nu3" name="nume" value=""><span>Fără</span></label></div></fieldset>
+ <fieldset><legend>Viteza</legend><div class="alege" data-k="vit"><label><input type="radio" id="vi1" name="vit" value="0.6"><span>Încet</span></label><label><input type="radio" id="vi2" name="vit" value="0.8"><span>Mediu</span></label><label><input type="radio" id="vi3" name="vit" value="1"><span>Normal</span></label></div></fieldset>
+ <label class="com"><span>Acompaniament<small>Pe ecran: oprit se aude doar ce apeși, pornit cântă încet și restul piesei. La pianul adevărat rămâne oprit</small></span><input type="checkbox" id="acomp"></label>
+ <label class="com"><span>Portativ<small>Arată aceleași note scrise pe portativ</small></span><input type="checkbox" id="portativ"></label>
+ <label class="com"><span>Numerele degetelor<small>Doar la melodiile pe cinci clape</small></span><input type="checkbox" id="degete"></label>
+ <button class="mare alt" id="reglaj" style="margin:4px 0 12px">Reglează după pianul meu</button>
+ <p id="sursa" style="color:var(--sters);font-size:14px;border-top:2px solid #eee5f1;padding-top:10px" hidden></p>
+ <button class="mare" id="inchide">Gata</button>
+</dialog>
+<style>
+#ureche p{margin-bottom:10px}#ureche .ce{display:block;width:100%;height:auto;margin:6px 0 12px;border-radius:14px}
+#nivel{height:14px;border-radius:7px;background:#eee5f1;overflow:hidden;margin-bottom:8px}#nivel i{display:block;height:100%;width:100%;background:#2b8a3e;transform-origin:0 0;transform:scaleX(0)}
+#aud{min-height:1.5em;font-weight:900}
+#umsg{background:#ffe3e0;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.4;margin-bottom:12px}#umsg ol{margin:8px 0;padding-inline-start:22px}#umsg li{margin-bottom:6px}#umsg p{margin:0}
+#ufara{display:block;margin:18px auto 0;min-height:44px;padding:0 16px;color:var(--sters);font-size:15px;text-decoration:underline}
+</style>
+<dialog id="ureche" aria-labelledby="hu">
+ <div id="u1"><h2 id="hu">Pregătim pianul</h2><div id="uintro"><p>Pune telefonul sau tableta pe pian, aproape de clape. Aplicația ascultă și merge mai departe când aude notele corecte.</p><p style="color:var(--sters);font-size:15px">Nu înregistrează și nu trimite nimic.</p></div><div id="umsg" role="alert" hidden>
+ <div id="uapp"><b><span class="doarclaude">Ești în aplicația Claude, iar ea</span><span class="doarweb">Pianul s-a deschis în altă aplicație, iar ea</span> nu îl lasă să folosească microfonul.</b> Setările din Safari sunt bune, dar aici nu ajută. Deschide pianul în Safari:<ol><li>Apasă <b>Copiază linkul</b>.</li><li>Deschide <b>Safari</b>, ține apăsat pe bara de adresă și alege <b>Lipește și accesează</b> (Paste and Go).</li><li><span class="doarclaude">Intră în contul Claude, alege</span><span class="doarweb">Alege</span> melodia și apasă <b>Permite</b> când te întreabă.</li></ol><p id="ulink" hidden style="overflow-wrap:anywhere;user-select:text;-webkit-user-select:text"></p></div>
+ <div id="usaf"><b>Microfonul e blocat. Așa îl pornești din nou:</b><ol><li>Apasă <b>Reîncarcă</b> și alege <b>Permite</b>.</li><li>Dacă nu te mai întreabă: pictograma de lângă adresă › <b>Setări site web › Microfon › Întreabă</b> (Website Settings › Microphone › Ask), apoi reîncarcă.</li><li>Dacă pianul e pus ca iconiță pe ecran, șterge iconița și adaug-o din nou.</li></ol></div></div><button class="mare" id="umic">Pornește microfonul</button><button id="ufara">Continuă fără microfon</button></div>
+ <div id="u2" hidden><h2>Cântă Do din mijloc</h2><p>E clapa Do cea mai apropiată de mijlocul pianului, imediat în stânga a două clape negre.</p>
+ <svg class="ce" viewBox="0 0 420 120" role="img" aria-label="Do din mijloc, în stânga a două clape negre"><rect width="420" height="120" fill="#fffdf7"/><rect x="180" width="60" height="120" fill="#ff6b61"/><path d="M60 0v120M120 0v120M180 0v120M240 0v120M300 0v120M360 0v120" stroke="#cbbdd2" stroke-width="3"/><path d="M0 0h18v70H0zM42 0h36v70H42zM102 0h36v70h-36zM222 0h36v70h-36zM282 0h36v70h-36zM402 0h18v70h-18z" fill="#1b0d22"/><rect width="420" height="7" fill="#d8293f"/><text x="210" y="106" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="25" fill="#24142e">Do</text></svg>
+ <div id="nivel"><i></i></div><p id="aud" aria-live="polite">Te ascult…</p><button class="mare alt" id="usar">Sari peste</button></div>
+</dialog>
+<style>
+.doarweb{display:none}.web .doarweb{display:inline}.web .doarclaude{display:none}
+#instal{padding:0;overflow:hidden auto;width:min(460px,calc(100vw - 24px))}
+#instal .sus{background:var(--lac);color:var(--fildes);display:grid;grid-template-columns:84px 1fr;gap:16px;align-items:center;padding:20px 22px}#instal .sus svg{width:84px;height:84px;display:block;border-radius:20px}
+#instal h2{margin:0;font-size:26px}#instal .sus p{color:#e9dcef;font-size:16px;line-height:1.3;margin-top:4px}
+#instal .jos{padding:8px 22px 22px}#instal ol{list-style:none;margin:0;padding:0}#instal li{display:grid;grid-template-columns:54px 1fr;gap:14px;align-items:center;padding:12px 0;border-bottom:2px solid #eee5f1;font-size:17px;line-height:1.3}
+#instal li>svg{width:54px;height:54px;background:#eee5f1;border-radius:15px;padding:12px;fill:none;stroke:#1c64d8;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#instal small{display:block;color:var(--sters);font-size:14px;margin-top:2px}#nuinst{display:block;margin:14px auto 0;min-height:44px;color:var(--sters);text-decoration:underline;font-size:15px}
+</style>
+<dialog id="instal" aria-labelledby="hi"><div class="sus"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="#3b2347"/><rect y="58" width="100" height="42" fill="#fffdf7"/><rect x="34" y="58" width="33" height="42" fill="#4cc9f0"/><path d="M34 58v42M67 58v42" stroke="#cbbdd2" stroke-width="2"/><path d="M22 58h22v20H22zM57 58h22v20H57z" fill="#1b0d22"/><rect y="54" width="100" height="6" fill="#d8293f"/><use href="#cip" x="20" y="6" width="60" height="58"/></svg><div><h2 id="hi" tabindex="-1" autofocus style="outline:none">Instalează pianul</h2><p>Câteva atingeri și rămâne pe ecran, ca o aplicație.</p></div></div>
+<div class="jos"><div id="iios"><ol>
+<li><svg viewBox="0 0 24 24" id="i1a"><circle cx="5" cy="12" r="1.300" fill="#1c64d8"/><circle cx="12" cy="12" r="1.300" fill="#1c64d8"/><circle cx="19" cy="12" r="1.300" fill="#1c64d8"/></svg><span><span id="t1">Apasă cele trei puncte de lângă adresă, jos</span><small id="t1s">Dacă vezi direct pătratul cu săgeată, apasă-l pe acela</small></span></li>
+<li id="i2"><svg viewBox="0 0 24 24"><path d="M12 3v12M8 6.500L12 3l4 3.500M7 10H5v11h14V10h-2"/></svg><span>Alege <b>Partajează</b><small>Share</small></span></li>
+<li><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg><span>Derulează, alege <b>Adaugă pe ecranul principal</b>, apoi <b>Adaugă</b><small>Add to Home Screen, apoi Add</small></span></li></ol></div>
+<div id="ialt" hidden><p style="padding:12px 0">Linkul s-a deschis în altă aplicație. Instalarea merge doar din <b>Safari</b>: copiază linkul, deschide Safari și lipește-l în bara de adresă.</p><button class="mare" id="icop">Copiază linkul</button></div>
+<div id="iand" hidden><p style="padding:12px 0">Apasă butonul și confirmă.</p><button class="mare" id="ibut">Instalează</button></div>
+<button id="nuinst">Folosesc fără instalare</button></div></dialog>
+<dialog id="gata" aria-labelledby="hg"><h2 id="hg"></h2><div class="stele" id="gs"></div><p id="gt"></p><button class="mare" id="urm"></button><button class="mare alt" id="iar">Încă o dată</button><button class="mare alt" id="alta">Altă melodie</button></dialog>
+
+<script src="melodii.js"></script>
+<script src="piesa.js"></script>
+<script src="ureche.js"></script>
+<script>
+{
+/* Melodiile de început sunt în melodii.js, biblioteca în piese/*.json, transformarea MIDI în piesa.js. */
+const NIVELE=[
+ ['Cinci clape','Mâna stă pe loc, câte un deget pe fiecare clapă.'],
+ ['Mâna se plimbă','Melodii cunoscute, cu puține clape în plus.'],
+ ['Piese de concert','Mai multe clape și primele clape negre.']];
+const GREU=[['Ușor','#7bdc78'],['Mediu','#ffdc45'],['Greu','#ffa24a'],['Foarte greu','#ff8a80']];
+const PC={c:0,d:2,e:4,f:5,g:7,a:9,b:11};
+const NUME={do:['Do','Re','Mi','Fa','Sol','La','Si'],c:['C','D','E','F','G','A','B'],'':Array(7).fill('')},LIT=[0,0,1,1,2,3,3,4,4,5,5,6];
+/* cum se scrie nota: litera, diez sau bemol, poziția pe portativ */
+const scriere=(m,bem=[])=>{const c=m%12,n=negru(m),b=n&&bem.includes(c),l=LIT[c]+(b?1:0);return{l,al:n?(b?'b':'#'):'',st:(Math.floor(m/12)-1)*7+l}};
+const zice=(m,k)=>{const x=scriere(m,S?S.bem:[]),n=NUME[k][x.l];return n&&n+(x.al==='#'?'♯':x.al?'♭':'')};
+const NOTE_COL=['#ff6b61','#ff6b61','#ffa24a','#ffa24a','#ffdc45','#7bdc78','#7bdc78','#4cc9f0','#4cc9f0','#b3a1ff','#b3a1ff','#ff94d6'];
+const negru=m=>[1,3,6,8,10].includes(m%12);
+
+function citeste(s){
+ const note=[],pt=[],bare=[],bem=new Set;let t=0;
+ s.n.split('/').forEach(p=>{pt.push(t);
+  p.split('|').forEach(b=>{bare.push(t);
+   for(const w of b.trim().split(/\s+/)){
+    const x=/^([a-gr])([#b]?)([',]*)(\d*\.?\d*)$/.exec(w),d=x[4]?+x[4]:1;
+    if(x[1]!=='r'){let o=4;for(const c of x[3])o+=c==="'"?1:-1;
+     const m=12*(o+1)+PC[x[1]]+(x[2]==='#'?1:x[2]==='b'?-1:0);if(x[2]==='b')bem.add(m%12);
+     note.push({t,d,m})}
+    t+=d}})});
+ /* mâna stângă ține nota de bază a acordului; celelalte note ale acordului rămân pentru acompaniament */
+ const st=[],x=[],jos=Math.min(...note.map(n=>n.m))<60?43:48;
+ s.ac.split(' ').forEach((b,i)=>{const buc=b.split(/(-+)/),t0=bare[i];let la=[[0,buc[0]]];
+  if(buc[1])la.push([(s.m===4?2:s.m===6?3:1)*buc[1].length,buc[2]]);
+  la.forEach(([o,c],j)=>{if(c==='.')return;const sf=la[j+1]?la[j+1][0]:s.m,min=c.endsWith('m'),r=48+PC[c[0].toLowerCase()]-(c[1]==='b'?1:0),sus=[r+(min?3:4),r+7].map(x=>x>57?x-12:x).map(x=>x<50?x+12:x);
+   st.push({t:t0+o,d:sf-o,m:r>=jos+12?r-12:r});
+   for(let k=o+1;k<sf;k++)if(s.m<4||(s.m===6?(k-o)%3===0:(k-o)%2===0||sf-o===2))sus.forEach(m=>x.push({t:t0+k,d:1,m}))})});
+ return {...s,note,dr:[],st,x,pt,bare,sf:t,bem:[...bem]}}
+function pregateste(o){ /* aceeași formă pentru melodii, bibliotecă și fișiere MIDI */
+ o.bem=o.bem||[];
+ if(!o.pt){const nb=o.bare.length,pas=Math.max(4,Math.ceil(nb/32)*4);o.pt=[0];for(let b=pas;b<nb-1;b+=pas)o.pt.push(o.bare[b])}
+ o.moduri=[...(o.dr.length>o.note.length*.08?['m']:[]),'d',...(o.st.length?['s','a']:[])];
+ return o}
+
+/* ---------- Ce se ține minte pe acest telefon ---------- */
+const CHEIE='pianul-care-asteapta';
+let mem={v:2,stele:{},acord:null,pasi:{},set:{unde:'pian',nume:'do',vit:'0.6',acomp:false,portativ:false,degete:true}};
+try{const x=JSON.parse(localStorage.getItem(CHEIE));if(x){if(!x.v&&x.set)delete x.set.acomp; /* înainte era pornit din start */mem.stele=x.stele||{};mem.pasi=x.pasi||{};mem.acord=x.acord??null;mem.instal=x.instal;if(!x.pasi&&x.set)delete x.set.degete;Object.assign(mem.set,x.set)}}catch{}
+const tine=()=>{try{localStorage.setItem(CHEIE,JSON.stringify(mem))}catch{}};
+const $=i=>document.getElementById(i),nume=m=>zice(m,mem.set.nume),numeSigur=m=>zice(m,mem.set.nume||'do'),cateNote=n=>n+(n%100>19||(n>19&&n%100===0)?' de':'')+' note';
+
+/* ---------- Sunet ---------- */
+const BAZE=[24,30,36,42,48,54,57,60,63,66,69,72,75,78,81,87,93,99],brut={},buf={};let ac,iesire;
+for(const b of BAZE)brut[b]=fetch('sunet/'+b+'.mp3').then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);
+function sunet(){
+ if(!ac){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
+  ac=new AC({latencyHint:'interactive'});const c=ac.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=4;iesire=ac.createGain();iesire.gain.value=1.5;iesire.connect(c);c.connect(ac.destination);
+  for(const b of BAZE)brut[b].then(a=>a&&ac.decodeAudioData(a)).then(x=>{if(!x)return;const d=x.getChannelData(0);let i=0;while(i<d.length&&Math.abs(d[i])<.008)i++;buf[b]={x,o:Math.max(0,i/x.sampleRate-.002)}}).catch(()=>{})}
+ if(ac.state!=='running')ac.resume().catch(()=>{})}
+for(const e of['pointerup','touchend','click'])addEventListener(e,()=>{if(ac||e==='click')sunet()},true);
+function canta(m,v=.9,dur){
+ if(!ac||(micOn&&modul!=='asculta'))return()=>{};
+ const t=ac.currentTime,g=ac.createGain();g.connect(iesire);
+ const b=BAZE.reduce((a,x)=>buf[x]&&(!buf[a]||Math.abs(x-m)<Math.abs(a-m))?x:a,BAZE[0]);let s=[];
+ if(buf[b]){const n=ac.createBufferSource();n.buffer=buf[b].x;n.playbackRate.value=2**((m-b)/12);n.connect(g);n.start(t,buf[b].o);g.gain.value=v;s=[n]}
+ else{const f=440*2**((m-69)/12);[1,.4,.18,.08].forEach((a,i)=>{const o=ac.createOscillator(),h=ac.createGain();o.frequency.value=f*(i+1);h.gain.value=a*.25;o.connect(h);h.connect(g);o.start(t);s.push(o)});g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.005);g.gain.setTargetAtTime(0,t+.01,.6)}
+ let oprit=1e9;const stop=(la=ac.currentTime)=>{if(oprit<=la)return;oprit=la;g.gain.setTargetAtTime(0,la,.13);s.forEach(n=>n.stop(la+1))};
+ if(dur)stop(t+dur);return stop}
+
+/* ---------- Ecranul cu melodii ---------- */
+const MANA={m:'Melodia',d:'Dreapta',s:'Stânga',a:'Ambele'},facut=id=>{const p=mem.pasi[id];return p?' · știi: '+Object.keys(MANA).filter(k=>p[k]).map(k=>MANA[k].toLowerCase()).join(', '):''};
+const stele=n=>[1,2,3].map(i=>`<svg class="${i<=n?'da':''}"><use href="#stea"/></svg>`).join('');
+function rola(s){const N=s.note.slice(0,26),z0=N[N.length-1],T=z0.t+z0.d,ms=N.map(n=>n.m),a=Math.min(...ms),z=Math.max(...ms);
+ return `<svg class="rola" viewBox="0 0 320 66" preserveAspectRatio="none" aria-hidden="true">${N.map(n=>`<rect x="${(12+n.t/T*296).toFixed(1)}" y="${(48-(n.m-a)/(z-a||1)*40).toFixed(1)}" width="${(n.d/T*296-2.5).toFixed(1)}" height="9" rx="3" fill="${NOTE_COL[n.m%12]}"/>`).join('')}</svg>`}
+const MEL=MELODII.map(s=>pregateste(citeste(s)));
+function lista(){$('nivele').innerHTML=NIVELE.map(([h,p],i)=>`<section><h2>${h}</h2><p>${p}</p><div class="piese">${MEL.filter(s=>s.niv===i).map(s=>{const k=mem.stele[s.id]||0;
+ return `<button class="piesa" data-id="${s.id}">${rola(s)}<b>${s.t}</b><small>${s.by?s.by+', ':''}${cateNote(s.note.length)}${facut(s.id)}</small><span class="stele" role="img" aria-label="${k} din 3 stele">${stele(k)}</span></button>`}).join('')}</div></section>`).join('')}
+$('nivele').onclick=e=>{const b=e.target.closest('.piesa');if(b){sunet();deschide(MEL.find(s=>s.id===b.dataset.id))}};
+
+/* ---------- Biblioteca ---------- */
+let BIB=null,filtru='pop',cat=40,ale=[];const raft=new Map(),CP=CHEIE+':piese';
+try{ale=JSON.parse(localStorage.getItem(CP))||[]}catch{}
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),simplu=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const FILTRE=[['pop','Cele mai cunoscute'],['0','Ușor'],['1','Mediu'],['2','Greu'],['3','Foarte greu'],['toate','Toate'],['mele','Ale mele']];
+$('filtre').innerHTML=FILTRE.map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('');
+async function incarca(){if(BIB)return BIB;$('cate').textContent='Se deschide biblioteca…';
+ try{const x=await(await fetch('piese/index.json')).json();x.forEach(e=>e.s=simplu([e.t,e.c,e.o||'',e.u||''].join(' ')));BIB=x;
+  const c={};x.forEach(e=>c[e.c]=(c[e.c]||0)+1);$('comp').insertAdjacentHTML('beforeend',Object.keys(c).sort((a,b)=>c[b]-c[a]||a.localeCompare(b)).map(k=>`<option value="${esc(k)}">${esc(k)} (${c[k]})</option>`).join(''));return x}
+ catch{$('cate').textContent='Biblioteca nu s-a încărcat. Verifică internetul și încearcă din nou.';return null}}
+async function catalog(){if(!await incarca())return;
+ const cuv=simplu($('q').value).split(/\s+/).filter(Boolean),co=$('comp').value,liber=cuv.length||co;
+ const mele=ale.map(a=>({i:a.id,t:a.t,c:'Fișierul meu',g:a.g,n:a.n,s:simplu(a.t),m:1}));
+ let L=filtru==='mele'?[...mele,...BIB.filter(e=>mem.stele['b'+e.i])]:[...(liber||filtru==='toate'?mele:[]),...BIB];
+ if('0123'.includes(filtru))L=L.filter(e=>e.g===+filtru);else if(filtru==='pop'&&!liber)L=L.filter(e=>e.p);
+ L=L.filter(e=>(!co||e.c===co)&&cuv.every(w=>e.s.includes(w)));
+ if(filtru==='pop'&&!liber)L.sort((a,b)=>a.g-b.g);
+ if(!cuv.length&&!co&&filtru==='toate')L.sort((a,b)=>a.t.localeCompare(b.t,'ro',{numeric:true}));
+ $('filtre').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===filtru));
+ $('cate').textContent=L.length?(L.length===1?'O piesă':L.length+(L.length%100>19||(L.length>19&&L.length%100===0)?' de':'')+' piese'):filtru==='mele'&&!liber?'Aici apar piesele pe care le-ai cântat până la capăt și fișierele adăugate de tine.':'Nu am găsit nimic. Încearcă alt cuvânt sau alt nivel.';
+ $('rez').innerHTML=L.slice(0,cat).map(e=>{const k=mem.stele[(e.m?'':'b')+e.i]||0,g=GREU[e.g];
+  return `<button class="rand" data-i="${e.i}"${e.m?' data-m="1"':''}><span><b>${esc(e.t)}</b><small>${esc(e.c)}${e.o?', '+esc(e.o):''}, ${cateNote(e.n)}${facut((e.m?'':'b')+e.i)}</small></span>${k?`<span class="stele" role="img" aria-label="${k} din 3 stele">${stele(k)}</span>`:`<span class="gr" style="--c:${g[1]}">${g[0]}</span>`}</button>`}).join('');
+ $('mai').hidden=L.length<=cat}
+async function dinBiblioteca(id){const e=(await incarca()||[]).find(x=>x.i===id);if(!e)return null;
+ if(!raft.has(e.k))raft.set(e.k,fetch('piese/'+e.k+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{raft.delete(e.k);return null}));
+ const x=(await raft.get(e.k)||[]).find(x=>x.i===id);if(!x)return null;
+ return pregateste({...despacheteaza(x),id:'b'+id,t:e.t,by:e.c,sursa:`Partitură: Mutopia Project${e.y?', culeasă de '+e.y:''}, ${(e.l||'').replace('CC0-1.0','CC0 (domeniu public)').replace(/^PD$/,'domeniu public').replace(/^CC-(BY(?:-SA)?)-/,'CC $1 ')}. Simplificată pentru această aplicație.`})}
+const dinAle=id=>{const a=ale.find(x=>x.id===id);return a?pregateste({...despacheteaza(a.x),id,t:a.t,by:'',sursa:'Din fișierul MIDI adăugat de tine.'}):null};
+const gaseste=async id=>MEL.find(s=>s.id===id)||(id[0]==='b'&&await dinBiblioteca(id.slice(1)))||dinAle(id);
+$('rez').onclick=async e=>{const b=e.target.closest('.rand');if(!b)return;sunet();$('cate').textContent='Se deschide piesa…';const x=b.dataset.m?dinAle(b.dataset.i):await dinBiblioteca(b.dataset.i);if(x)deschide(x);else $('cate').textContent='Piesa nu s-a încărcat. Verifică internetul și încearcă din nou.'};
+$('filtre').onclick=e=>{const b=e.target.closest('button');if(b){filtru=b.dataset.k;cat=40;catalog()}};
+let ct;$('q').oninput=()=>{clearTimeout(ct);ct=setTimeout(()=>{cat=40;if(filtru==='pop'&&$('q').value)filtru='toate';catalog()},150)};$('comp').onchange=()=>{cat=40;if(filtru==='pop')filtru='toate';catalog()};$('mai').onclick=()=>{cat+=60;catalog()};
+let fila='f1';function arata(f){fila=f;$('f1').setAttribute('aria-selected',f==='f1');$('f2').setAttribute('aria-selected',f==='f2');$('nivele').hidden=f!=='f1';$('bib').hidden=f!=='f2';if(f==='f2')catalog();else lista()}
+$('f1').onclick=()=>arata('f1');$('f2').onclick=()=>arata('f2');
+$('fis').onchange=async()=>{const f=$('fis').files[0],m=$('midimsg');if(!f)return;sunet();m.hidden=true;
+ try{const p=dinMidi(citesteMidi(await f.arrayBuffer()));if(p.note.length<4)throw 0;
+  const a={id:'m'+Date.now(),t:f.name.replace(/\.midi?$/i,'').replace(/[_-]+/g,' ').trim()||'Piesa mea',x:impacheteaza(p),g:greutate(p).niv,n:p.note.length};ale.unshift(a);
+  try{localStorage.setItem(CP,JSON.stringify(ale))}catch{m.textContent='Piesa se poate cânta acum, dar nu a încăput în memoria dispozitivului.';m.hidden=false}
+  filtru='mele';deschide(dinAle(a.id))}
+ catch{m.textContent='Nu am putut citi fișierul. Trebuie să fie un fișier MIDI (.mid) cu note de pian.';m.hidden=false}
+ $('fis').value=''};
+
+/* ---------- Jocul ----------
+   P = pașii mâinii alese; un pas are una sau mai multe note care se apasă împreună. */
+let S=null,P=[],BG=[],parti=[],mana='d',idx=0,facute=new Set(),poz=0,prinde=0,modul='canta',iAc=0,gresite=0,greu={},totul=true,pastrat=null,ppb=80,kw=48,lat=0,cam=0,camT=0,t0=0,tz=0,zz=0,K={},T=new Map(),ultim=0,liber=0,raf=0,gresAcum=0,scroll=0,tPas=0,treaz=null;
+const FARA='Microfonul e oprit: pornește-l din butonul roșu sau atinge ecranul după fiecare notă.',ape=new Map();
+
+function pasii(o,m){ /* împarte piesa: ce cântă copilul (P) și ce rămâne pentru acompaniament (BG) */
+ const c=[],bg=[...o.x],ia=(l,h)=>l.forEach(n=>c.push({t:n.t,d:n.d,m:n.m,h}));
+ if(m==='s')bg.push(...o.note,...o.dr);else{ia(o.note,'d');if(m==='m')bg.push(...o.dr,...o.st);else ia(o.dr,'d');if(m==='d')bg.push(...o.st)}
+ if(m==='s'||m==='a')ia(o.st,'s');
+ c.sort((a,b)=>a.t-b.t||a.m-b.m);const p=[];
+ for(const n of c){const u=p[p.length-1];if(u&&n.t<u.t+.04){const e=u.n.find(k=>k.m===n.m);if(e)e.d=Math.max(e.d,n.d);else u.n.push(n)}else p.push({t:n.t,n:[n]})}
+ let j=0;for(const s of p){while(o.bare[j+1]<=s.t+.001)j++;s.bar=j;s.d=Math.max(...s.n.map(n=>n.d));for(const n of s.n)Object.assign(n,scriere(n.m,o.bem))}
+ bg.sort((a,b)=>a.t-b.t||a.m-b.m);let u=-1;const b2=bg.map(n=>{const v=n.t===u?.2:.3;u=n.t;return{t:n.t,d:n.d,m:n.m,v}});
+ return[p,b2]}
+
+function deschide(o,la=0,m){if(!o)return;S=o;scroll=document.scrollingElement.scrollTop;const st=mem.pasi[o.id]||{};
+ mana=o.moduri.includes(m)?m:o.moduri.find(k=>!st[k])||o.moduri[o.moduri.length-1];
+ $('home').hidden=true;$('play').hidden=false;$('titlu').textContent=(micOn?'Te ascult · ':'')+S.t;clearTimeout(tacere);$('sursa').hidden=!S.sursa;$('sursa').textContent=S.sursa||'';
+ pregatesteMana(la);cancelAnimationFrame(raf);ultim=performance.now();raf=requestAnimationFrame(cadru);
+ try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(w=>treaz=w).catch(()=>{})}catch{}
+ if(mem.set.unde==='pian'&&!micOn&&!faraMic)pregatire()}
+function pregatesteMana(la=0){[P,BG]=pasii(S,mana);
+ parti=[];for(const t of S.pt){const i=P.findIndex(s=>s.t>=t-.001);if(i>=0&&i!==parti[parti.length-1])parti.push(i)}parti[0]=0;
+ $('maini').innerHTML=S.moduri.map(k=>`<button data-m="${k}" aria-pressed="${k===mana}">${MANA[k]}</button>`).join('');$('maini').hidden=S.moduri.length<2;
+ $('fundal').hidden=mem.set.unde==='pian';butonMic();
+ $('parti').innerHTML=parti.map((_,i)=>`<button data-i="${i}" aria-label="Începe de la partea ${i+1}"><i></i></button>`).join('');
+ aseaza();dela(la<P.length?la:0);cam=camT}
+function schimbaMana(k){mana=k;pregatesteMana()}
+function acasa(){cancelAnimationFrame(raf);if(modul==='asculta')asculta(false);S=null;clearTimeout(tacere);tacere=setTimeout(()=>{if(!S)opresteMic()},12e4);P=[];try{treaz&&treaz.release()}catch{}treaz=null;$('play').hidden=true;$('home').hidden=false;arata(fila);document.scrollingElement.scrollTop=scroll}
+
+function aseaza(){ /* clapele, după mărimea ecranului și întinderea piesei */
+ const pl=$('play'),W=pl.clientWidth,H=pl.clientHeight,scund=H<480,pian=mem.set.unde==='pian';
+ const ms=P.flatMap(s=>s.n.map(n=>n.m));let a=Math.min(...ms),z=Math.max(...ms);if(negru(a))a--;if(negru(z))z++;
+ const alb=m=>Math.floor(m/12)*7+LIT[m%12],albe=()=>alb(z)-alb(a)+1;
+ const vreau=scund?8:Math.max(8,Math.min(15,Math.floor(W/(W<500?48:W<950?68:84))));
+ for(let i=0;albe()<vreau;i++){if(i<7){z++;if(negru(z))z++}else{a--;if(negru(a))a--}}
+ const nA=albe(),fit=W/nA;kw=fit;
+ if(fit<(pian?20:36)){ /* prea multe clape: se văd pe rând, dar mereu toate notele care se apasă împreună */
+  let sp=0;const w=mana==='a'?4:1;for(let i=0;i<P.length;i++){let x=1e9,y=0;for(let j=i;j<Math.min(P.length,i+w);j++)for(const n of P[j].n){x=Math.min(x,alb(n.m));y=Math.max(y,alb(n.m))}sp=Math.max(sp,y-x+1)}
+  kw=Math.max(fit,Math.min(W/(sp+.5),pian?28:46))}
+ lat=nA*kw;
+ const kh=Math.round(pian?(scund?Math.max(98,H*.3):Math.min(230,Math.max(130,H*.23))):scund?Math.max(132,H*.4):Math.min(300,Math.max(190,H*.33)));
+ pl.style.setProperty('--kh',kh+'px');pl.style.setProperty('--fs',Math.min(24,Math.max(10,kw*(kw<34?.44:.36)))+'px');
+ $('port').toggleAttribute('hidden',!mem.set.portativ||(scund&&mana==='a'));$('port').style.height=mana==='a'?'176px':'';
+ $('harta').toggleAttribute('hidden',!pian);
+ K={};let i=0,ch='',co='';const bw=kw*.62;
+ for(let m=a;m<=z;m++){const n=negru(m),x=n?i*kw-bw/2:i*kw,w=n?bw:kw;if(!n)i++;K[m]={x:x+w/2,w,n};
+  ch+=`<button class="clapa${n?' n':''}" data-m="${m}" aria-label="${numeSigur(m)}, octava ${Math.floor(m/12)-4}" style="--c:${NOTE_COL[m%12]};left:${x+(n?0:1)}px;width:${w-(n?0:2)}px">${n||!mem.set.nume||kw<19?'':`<span${kw<34?' style="width:calc(100% - 3px);margin-bottom:9px"':''}>${nume(m)}</span>`}</button>`;
+  co+=`<div class="col${n?' n':''}" style="left:${x}px;width:${w}px"></div>`}
+ const cw=Math.min(66,Math.max(26,kw*.92),kh*.3),pas=id=>`<div id="${id}" style="width:${cw}px;height:${cw}px" hidden><svg><use href="#cip"/></svg></div>`;
+ $('clape').innerHTML=`<div id="claviatura" style="width:${lat}px">${ch}${pas('lia')}${pas('pasare')}</div>`;$('coloane').innerHTML=co;
+ for(const m in K)K[m].el=$('clape').querySelector(`[data-m="${m}"]`);
+ const lh=$('banda').clientHeight,ds=P.flatMap(s=>s.n.map(n=>n.d)).sort((a,b)=>a-b),mic=S.sursa?Math.max(.12,ds[Math.floor(ds.length*.1)]):ds[0];
+ ppb=Math.min(Math.max(lh/(5*Math.max(1,S.sursa?S.bpm/110:1)),(scund?31:36)/mic),Math.max(lh/(scund?1.25:2),60)/(S.sursa&&mic<.2?.6:1));$('drum').style.width=lat+'px';
+ if(pian){let h='',w=0;for(const b of[0,1])for(let m=21,k=0;m<=108;m++){const n=negru(m);if(!n)k++;if(n!==!!b)continue;h+=n?`<rect class="b" data-m="${m}" x="${k*10-3}" width="6" height="14"/>`:`<rect class="a" data-m="${m}" x="${(k-1)*10+.6}" width="8.800" height="24"/>`}
+  $('harta').innerHTML=h+'<circle cx="235" cy="20" r="2.600" fill="#d8293f"/>'}
+ const hint=$('indiciu');hint.textContent=W<H&&kw<20?'Întoarce telefonul pe lat, ca să vezi bine toate clapele.':pian&&faraMic?FARA:pian?`Pune ${mana==='a'?'mâinile':'mâna'} pe clapele colorate. Punctul roșu de sus e Do din mijloc.`:''}
+
+function umple(){ /* desenează doar notele din apropiere, ca să meargă fluid și la piesele lungi */
+ const vis=$('banda').clientHeight/ppb,fs=Math.min(30,Math.max(15,kw*.42));t0=poz;tz=poz+2.3*vis;
+ let a=idx;while(a>0&&idx-a<24&&P[a-1].t+P[a-1].d>poz-.1)a--;let z=a;while(z<P.length&&(P[z].t<tz||z<idx+2))z++;zz=z;
+ const L=P.slice(a,z),Hs=(tz-t0)*ppb,y=t=>(t-t0)*ppb;let h='';
+ const drum=(x,f)=>{const q=L.map(s=>{const l=s.n.filter(n=>n.h===x);return l.length?`${K[f(...l.map(n=>n.m))].x},${Hs-y(s.t)-14}`:''}).filter(Boolean);return q.length>1?`<polyline points="${q.join(' ')}" fill="none" stroke="#fffdf7" stroke-opacity=".5" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/>`:''};
+ h=`<svg width="${lat}" height="${Hs}" aria-hidden="true">${drum('d',Math.max)}${drum('s',Math.min)}</svg>`+S.bare.filter(t=>t>0&&t>t0-1&&t<tz).map(t=>`<hr style="bottom:${y(t)-1}px">`).join('');
+ L.forEach((s,j)=>{const g=a+j<idx,xs=s.n.map(n=>K[n.m].x);
+  if(s.n.length>1)h+=`<div class="leg" data-s="${a+j}" style="left:${Math.min(...xs)}px;width:${Math.max(...xs)-Math.min(...xs)}px;bottom:${y(s.t)+9}px"${g?' hidden':''}></div>`;
+  for(const n of s.n){const k=K[n.m],w=k.n?Math.max(Math.min(42,kw*1.05),k.w+4):Math.max(22,kw-6),e=Math.max(16,n.d*ppb-5),dg=deget(n),lt=dg&&e<=58&&w>=50;
+   h+=`<div class="nota${k.n?' n':''}${n.h==='s'?' st':''}${g?' gata':''}${lt?' lat':''}" data-s="${a+j}" data-m="${n.m}" style="--c:${NOTE_COL[n.m%12]};left:${k.x-w/2}px;width:${w}px;bottom:${y(n.t)+2}px;height:${e}px;font-size:${Math.min(e*.66,k.n?Math.min(19,Math.max(10,w*.4)):Math.min(fs,Math.max(11,w*.46)))}px">${dg&&(e>58||lt)?`<em>${dg}</em>`:''}${nume(n.m)}</div>`}});
+ $('drum').innerHTML=h;T=new Map();for(const e of $('drum').querySelectorAll('[data-s]')){const i=+e.dataset.s;T.has(i)||T.set(i,[]);T.get(i).push(e)}
+ for(const e of T.get(idx)||[]){e.classList.add('acum');if(facute.has(+e.dataset.m))e.classList.add('gata')}}
+function deget(n){if(!mem.set.degete||!S.deg)return'';const i=[0,2,4,5,7].indexOf(n.m-(n.h==='s'?S.deg-12:S.deg));return i<0?'':n.h==='s'?5-i:i+1}
+
+function camera(){ /* clapele alunecă numai când notele care urmează ies din ecran */
+ const W=$('play').clientWidth;if(lat<=W+1){camT=0;return}
+ let a=1e9,z=-1e9;const n0=P[idx];if(!n0)return;
+ for(let i=idx;i<Math.min(idx+10,P.length);i++){let x=a,y=z;for(const n of P[i].n){x=Math.min(x,K[n.m].x-kw/2);y=Math.max(y,K[n.m].x+kw/2)}if(i>idx&&(y-x>W||P[i].t>n0.t+$('banda').clientHeight/ppb))break;a=x;z=y}
+ if(a<camT-1||z>camT+W+1)camT=Math.min(lat-W,Math.max(0,z-W,Math.min(a,Math.round(((a+z)/2-W/2)/kw)*kw)))}
+
+function dela(i){idx=i;facute=new Set();poz=P[i].t-(i?1:1.8);prinde=-9;totul=i===0;if(!i){gresite=0;greu={}}gresAcum=0;
+ iAc=BG.findIndex(a=>a.t>=P[i].t-.001);if(iAc<0)iAc=BG.length;umple();acum()}
+
+function spune(t){if($('zi').textContent!==t)$('zi').textContent=t}
+const lipsa=()=>P[idx].n.filter(n=>!facute.has(n.m)),insira=l=>[...l].sort((a,b)=>a.m-b.m).map(n=>numeSigur(n.m)).join(' + ');
+function acum(){ /* arată ce e de cântat */
+ document.querySelectorAll('.tinta,.ajuta,.acum,.facut').forEach(e=>e.classList.remove('tinta','ajuta','acum','facut'));liber=0;
+ const s=P[idx];[...$('parti').children].forEach((b,i)=>{const a=parti[i],z=parti[i+1]??P.length;b.firstChild.style.setProperty('--p',Math.min(1,Math.max(0,(idx-a)/(z-a))))});
+ $('indiciu').hidden=idx>0||modul!=='canta'||!$('indiciu').textContent;
+ const pian=mem.set.unde==='pian';if(pian)$('harta').querySelectorAll('.on').forEach(e=>e.classList.remove('on'));
+ if(!s)return;tPas=performance.now();
+ if(!T.has(idx))umple();T.get(idx).forEach(e=>e.classList.add('acum'));camera();
+ for(const n of s.n){const k=K[n.m];k.el.classList.add(facute.has(n.m)?'facut':'tinta');if(pian){const e=$('harta').querySelector(`[data-m="${n.m}"]`);if(e){e.style.setProperty('--c',NOTE_COL[n.m%12]);e.classList.add('on')}}}
+ for(const[id,h,f]of[['pasare','d',Math.max],['lia','s',Math.min]]){const l=s.n.filter(n=>n.h===h),p=$(id);if(!l.length){p.classList.add('odihna');continue}p.classList.remove('odihna');
+  const m=f(...l.map(n=>n.m)),k=K[m],cw=parseFloat(p.style.width),kh=$('clape').clientHeight,fz=Math.min(24,Math.max(10,kw*.36)),jos=k.n?kh*.42+10:mem.set.nume&&kw>=19?fz*1.15+(kw<34?15:26):16;p.hidden=false;
+  p.style.transform=`translate(${Math.min(Math.max(k.x-cw/2+(k.n?0:((K[m-1]?.n?1:0)-(K[m+1]?.n?1:0))*kw*.155),0),lat-cw)}px,${-jos}px)`;p.classList.remove('sus','nu');void p.offsetWidth;p.classList.add('sus')}
+ if(modul==='canta'){spune(s.n.length>1?insira(s.n):(pian?'Cântă ':'Apasă ')+numeSigur(s.n[0].m));if(micOn)ureche.asteapta(s.n.map(n=>n.m),performance.now())}
+ if(!$('port').hasAttribute('hidden'))portativ()}
+
+function nota(m){ /* o notă bună din pasul de acum */
+ const s=P[idx];if(!s||facute.has(m)||!s.n.some(n=>n.m===m))return;facute.add(m);gresAcum=0;
+ for(const e of T.get(idx)||[])if(+e.dataset.m===m)e.classList.add('gata');K[m].el.classList.remove('tinta','ajuta');K[m].el.classList.add('facut');
+ if(s.n.every(n=>facute.has(n.m)))gataPas();else spune('Încă '+insira(lipsa()))}
+function gataPas(){const s=P[idx];for(const e of T.get(idx)||[]){e.classList.remove('acum');if(e.classList.contains('leg'))e.hidden=true;else e.classList.add('gata')}
+ prinde=s.t;idx++;facute=new Set();gresAcum=0;while(iAc<BG.length&&BG[iAc].t<s.t-.01)iAc++;acomp(s.t);acum()}
+function totPasul(){for(const n of[...P[idx].n])nota(n.m)}
+function gresit(m){const s=P[idx];if(!s)return;gresAcum++;gresite++;const l=lipsa();for(const n of l)greu[n.m]=(greu[n.m]||0)+1;
+ const k=K[m];if(k){k.el.classList.remove('gresit');void k.el.offsetWidth;k.el.classList.add('gresit');setTimeout(()=>k.el.classList.remove('gresit'),300)}
+ for(const id of['pasare','lia']){const p=$(id);if(p.classList.contains('odihna'))continue;p.classList.remove('sus','nu');void p.offsetWidth;p.classList.add('nu')}
+ const n=l[0];spune(l.length===1&&m>0?(n.m>m?`Caută ${numeSigur(n.m)} →`:`← Caută ${numeSigur(n.m)}`):'Caută '+insira(l));if(gresAcum>1)for(const n of l)K[n.m].el.classList.add('ajuta')}
+function apasa(m){const s=P[idx];if(modul!=='canta'||!s)return;if(s.n.some(n=>n.m===m))nota(m);else gresit(m)}
+let fond=[];
+function fundal(da){mem.set.acomp=da;tine();$('acomp').checked=da;$('fundal').setAttribute('aria-pressed',da);if(!da){fond.forEach(f=>f());fond=[]}}
+function acomp(pana){while(iAc<BG.length&&BG[iAc].t<=pana+.001){const a=BG[iAc++];if(mem.set.acomp&&(mem.set.unde==='ecran'||modul==='asculta'))fond.push(canta(a.m,a.v,Math.min(5,a.d*60/S.bpm/mem.set.vit+.1)))}if(fond.length>40)fond=fond.slice(-24)}
+
+function cadru(ts){raf=requestAnimationFrame(cadru);const dt=Math.min(.05,(ts-ultim)/1000);ultim=ts;const v=S.bpm/60*+mem.set.vit;
+ if(modul==='asculta'){poz+=v*dt;
+  while(P[idx]&&P[idx].t<=poz){for(const n of P[idx].n){const e=K[n.m].el;canta(n.m,n.h==='s'?.6:.85,n.d/v*.95);e.classList.add('jos');setTimeout(()=>e.classList.remove('jos'),Math.max(120,Math.min(1500,n.d/v*850)))}
+   for(const e of T.get(idx)||[]){e.classList.remove('acum');if(e.classList.contains('leg'))e.hidden=true;else e.classList.add('gata')}idx++;acum()}
+  acomp(poz);if(poz>=S.sf)asculta(false)}
+ else{const n=P[idx],tinta=n?n.t:S.sf;
+  if(poz<prinde)poz=Math.min(prinde,poz+Math.max(v,(prinde-poz)*14)*dt);
+  else{poz=Math.min(tinta,poz+v*dt);if(poz>prinde)acomp(n?Math.min(poz,tinta-.01):poz)}
+  if(n&&poz>=tinta){liber+=dt;if(liber>6)for(const x of lipsa())K[x.m].el.classList.add('ajuta');
+   if(liber>9&&micOn&&!$('zi').dataset.a){$('zi').dataset.a=1;spune('Nu te aud? Atinge aici')}}
+  if(!liber)delete $('zi').dataset.a;
+  if(!n&&poz>=S.sf&&!$('gata').open)final();
+  if(micOn&&n)aude(ts)}
+ const vis=$('banda').clientHeight/ppb;if(poz+1.1*vis>tz&&zz<P.length)umple();
+ cam+=(camT-cam)*Math.min(1,dt*7);if(Math.abs(camT-cam)<.4)cam=camT;
+ $('drum').style.transform=`translate3d(${-cam}px,${(poz-t0)*ppb}px,0)`;$('coloane').style.transform=$('claviatura').style.transform=`translate3d(${-cam}px,0,0)`}
+
+function asculta(da){ /* demonstrație; la oprire revine exact unde era copilul */
+ if(da){pastrat={idx:idx<P.length?idx:0,gresite,greu,totul};modul='asculta';dela(parti.filter(p=>p<=pastrat.idx).pop());spune('Ascultă și privește')}
+ else{modul='canta';liniste=performance.now()+500;dela(pastrat.idx);({gresite,greu,totul}=pastrat)}
+ $('asc').setAttribute('aria-pressed',da);$('asc').lastElementChild.textContent=da?'Oprește':'Ascultă';$('asc').setAttribute('aria-label',da?'Oprește':'Ascultă')}
+const PAS={d:'Acum mâna dreaptă',s:'Acum mâna stângă',a:'Acum cu ambele mâini',m:'Acum melodia'};
+function final(){const N=P.length,r=gresite/N,k=r<=.05?3:r<=.25?2:1;
+ if(totul){mem.stele[S.id]=Math.max(mem.stele[S.id]||0,k);const p=mem.pasi[S.id]||(mem.pasi[S.id]={});p[mana]=Math.max(p[mana]||0,k);tine()}
+ const g=Object.entries(greu).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([m])=>numeSigur(+m)),nt=P.reduce((a,s)=>a+s.n.length,0);
+ $('hg').textContent=k===3?'Minunat!':'Bravo, ai ajuns la capăt!';$('gs').innerHTML=stele(k);$('gs').setAttribute('role','img');$('gs').setAttribute('aria-label',k+' din 3 stele');
+ $('gt').textContent=`${MANA[mana]}: ${cateNote(nt)}, ${gresite?(gresite===1?'o singură greșeală':gresite+(gresite%100>19||(gresite>19&&gresite%100===0)?' de':'')+' greșeli')+`. De exersat: ${g.join(' și ')}.`:'nicio greșeală.'}`;
+ const u=S.moduri[S.moduri.indexOf(mana)+1];$('urm').textContent=u?PAS[u]:'Altă melodie';$('urm').dataset.m=u||'';$('alta').hidden=!u;
+ $('gata').showModal()}
+
+/* ---------- Portativ ---------- */
+const CHEIA_SOL="M314 801Q300 854 291 906Q282 958 282 1012Q282 1059 288 1100Q295 1142 307 1177Q320 1217 341 1252Q362 1288 386 1311Q409 1334 427 1334Q451 1334 493 1249Q514 1206 524 1156Q534 1106 534 1049Q534 978 515 908Q496 837 460 775Q423 713 372 666L407 498Q422 500 432 501Q442 502 447 502Q508 502 556 468Q604 433 632 377Q661 321 661 254Q661 177 622 116Q582 54 503 25Q508 8 532 -117Q538 -147 541 -164Q544 -182 545 -195Q546 -208 546 -225Q546 -275 522 -314Q497 -354 456 -376Q414 -398 363 -398Q311 -398 271 -378Q231 -359 208 -324Q185 -290 185 -245Q185 -197 212 -165Q238 -133 287 -133Q329 -133 356 -164Q382 -194 382 -236Q382 -272 357 -299Q332 -326 292 -326H282Q308 -365 364 -365Q433 -365 472 -320Q511 -275 511 -205Q511 -188 507 -160Q503 -131 493 -91Q483 -51 478 -25Q472 1 470 12Q436 2 390 2Q304 2 222 52Q142 102 96 184Q50 266 50 361Q50 451 91 530Q132 609 192 675Q253 741 314 801ZM341 826Q364 838 390 870Q416 903 440 945Q464 987 479 1030Q494 1072 494 1106Q494 1142 483 1163Q472 1184 445 1184Q421 1184 398 1162Q376 1140 358 1104Q341 1067 331 1022Q321 977 321 930Q321 898 328 872Q334 846 341 826ZM495 55Q593 97 593 227Q593 270 571 306Q549 341 512 362Q475 383 429 383ZM398 379Q371 373 347 354Q323 334 308 306Q294 279 294 248Q294 223 307 196Q320 170 339 154Q352 142 365 136Q380 129 380 123Q380 120 370 117Q332 126 302 151Q271 176 254 212Q236 247 236 287Q236 330 254 370Q271 410 302 442Q334 474 374 490L345 641Q229 547 174 456Q120 366 120 277Q120 212 154 156Q188 100 247 66Q306 31 380 31Q400 31 420 35Q441 39 464 45Z";
+const CHEIA_FA="M50 123Q216 231 288 301Q336 348 373 408Q410 469 432 536Q453 603 453 669Q453 728 435 774Q417 819 383 845Q349 871 302 871Q284 871 264 867Q245 863 224 855Q181 839 158 814Q135 788 135 765Q135 756 143 752Q151 748 158 748Q168 748 183 752Q190 754 196 755Q203 756 210 756Q248 756 272 734Q296 711 296 674Q296 638 266 612Q236 586 195 586Q146 586 111 617Q76 648 76 697Q76 756 109 802Q142 848 198 874Q255 900 324 900Q400 900 460 867Q520 834 556 776Q591 719 591 646Q591 551 538 464Q511 419 476 379Q442 339 389 298Q336 256 256 208Q176 160 57 101ZM687 809Q710 809 726 793Q742 777 742 754Q742 731 726 716Q710 700 687 700Q664 700 648 716Q632 731 632 754Q632 777 648 793Q664 809 687 809ZM687 589Q710 589 726 573Q742 557 742 534Q742 511 726 496Q710 480 687 480Q664 480 648 496Q632 511 632 534Q632 557 648 573Q664 589 687 589Z";
+function portativ(){ /* un portativ sau două, după mâna aleasă */
+ const s=$('port'),W=s.clientWidth,H=s.clientHeight,doua=mana==='a',jos=mana==='s',g=H/(doua?17.5:11.5),u=S.u||1,cate=Math.max(5,Math.min(11,Math.floor((W-70)/52))),a=Math.max(0,idx-1),L=P.slice(a,a+cate),pas=(W-66)/cate,r=[],n1=w=>`stroke="#24142e" stroke-width="${w}"`;
+ const yS=H*(doua?.36:.66),yF=doua?H*.8:H*.62,Y=(st,b)=>b?yF-(st-18)*g/2:yS-(st-30)*g/2;
+ for(const[b,y0]of[...(jos?[]:[[0,yS]]),...(jos||doua?[[1,yF]]:[])]){for(let i=0;i<5;i++)r.push(`<path d="M8 ${y0-i*g}H${W-8}" ${n1(1.5)}/>`);
+  r.push(`<path transform="translate(${b?12:8} ${y0}) scale(${g/250} ${-g/250})" d="${b?CHEIA_FA:CHEIA_SOL}" fill="#24142e"/>`)}
+ L.forEach((q,i)=>{const x=66+pas*(i+.45),e=a+i,c=e<idx?'#c9bccf':'#24142e';
+  if(i&&q.bar!==L[i-1].bar)r.push(`<path d="M${x-pas/2} ${jos||doua?yF:yS}V${(jos?yF:yS)-4*g}" ${n1(1.5)}/>`);
+  if(e===idx)r.push(`<rect x="${x-pas*.42}" y="3" width="${pas*.84}" height="${H-6}" rx="10" fill="#ffd43b" opacity=".45"/>`);
+  for(const h of['d','s']){const l=q.n.filter(n=>n.h===h).sort((p,q)=>p.st-q.st);if(!l.length)continue;const b=h==='s'&&(jos||doua),mj=b?22:34,d=Math.min(...l.map(n=>n.d))*u,sus=(l[0].st+l[l.length-1].st)/2<mj,ys=l.map(n=>Y(n.st,b)),sx=x+(sus?1:-1)*g*.6,sy=sus?ys[ys.length-1]-g*3.2:ys[0]+g*3.2,z0=b?18:30;
+   l.forEach((n,k)=>{const y=ys[k];for(let t=z0-2;t>=n.st;t-=2)r.push(`<path d="M${x-g} ${Y(t,b)}h${2*g}" stroke="${c}" stroke-width="1.500"/>`);for(let t=z0+10;t<=n.st;t+=2)r.push(`<path d="M${x-g} ${Y(t,b)}h${2*g}" stroke="${c}" stroke-width="1.500"/>`);
+    r.push(`<ellipse cx="${x}" cy="${y}" rx="${g*.64}" ry="${g*.46}" transform="rotate(-18 ${x} ${y})" fill="${d<2?c:'#fffdf7'}" stroke="${c}" stroke-width="2"/>`);
+    if([3,1.5,.75].includes(d))r.push(`<circle cx="${x+g*1.1}" cy="${y-g*.25}" r="2.500" fill="${c}"/>`);
+    if(n.al)r.push(`<text x="${x-g*1.35}" y="${y+5}" fill="${c}">${n.al==='#'?'♯':'♭'}</text>`)});
+   if(d<4)r.push(`<path d="M${sx} ${sus?ys[0]:ys[ys.length-1]}V${sy}" stroke="${c}" stroke-width="2"/>`);
+   for(let f=0;f<(d<.5?2:d<1?1:0);f++)r.push(`<path d="M${sx} ${sy+(sus?1:-1)*f*g*.8}q${g*.2} ${(sus?1:-1)*g*.9} ${g*.9} ${(sus?1:-1)*g*1.4}" fill="none" stroke="${c}" stroke-width="2.500"/>`)}
+  if(mem.set.nume&&q.n.length===1)r.push(`<text x="${x}" y="${H-6}" fill="${c}">${nume(q.n[0].m)}</text>`)});
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=r.join('')}
+
+/* ---------- Pianul adevărat, prin microfon (auzul e în ureche.js) ---------- */
+let tacere=0,micOn=false,faraMic=false,flux=null,an=null,mb=null,ureche=null,liniste=0,tAud=0,atacV=0,incerc=0,reg=0;
+function aude(ts){if(!an||ts<liniste||ts-tAud<14)return;tAud=ts;an.getFloatTimeDomainData(mb);
+ if(ureche.t0!==aude.t0){aude.t0=ureche.t0;incerc=0}
+ const o=ureche.cadru(mb,ts);if(ureche.atac!==atacV){atacV=ureche.atac;incerc++}
+ for(const m of o.auzite){const e=K[m]&&K[m].el;nota(m);if(e){e.classList.add('jos');setTimeout(()=>e.classList.remove('jos'),200)}}
+ if(o.gresit)gresit(o.gresit);
+ /* la acorduri, după trei încercări în care s-a auzit cel puțin jumătate, profesorul e îngăduitor */
+ const s=P[idx];if(s&&s.n.length>1&&incerc>=3&&ts-ureche.atac>500&&facute.size*2>=s.n.length&&facute.size)totPasul()}
+async function pornesteMic(){sunet();
+ try{sessionStorage.setItem('pian-reia',JSON.stringify({id:S&&S.id,mod:mana,idx,f:fila,t:Date.now()}))}catch{}
+ try{if(!navigator.mediaDevices)throw Error('fara');flux=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
+ catch(e){blocat=true;$('umsg').hidden=false;$('uintro').hidden=true;$('uapp').hidden=!INAPP;$('usaf').hidden=INAPP;$('umic').textContent=INAPP?'Copiază linkul':'Reîncarcă';butonMic();return false}
+ finally{try{sessionStorage.removeItem('pian-reia')}catch{}}
+ try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch{}
+ an=ac.createAnalyser();an.fftSize=UN;an.smoothingTimeConstant=0;mb=new Float32Array(UN);ac.createMediaStreamSource(flux).connect(an);
+ ureche=new Ureche(ac.sampleRate);ureche.acord=mem.acord||0;micOn=true;faraMic=false;blocat=false;$('uintro').hidden=false;$('umic').textContent='Pornește microfonul';flux.getAudioTracks()[0].onended=pierdut;butonMic();if(S)$('titlu').textContent='Te ascult · '+S.t;return true}
+let blocat=false;
+/* în aplicația Claude pagina rulează într-un cadru fără Safari, unde microfonul nu e permis */
+const UA=navigator.userAgent,INAPP=/iPhone|iPad|Macintosh/.test(UA)&&/AppleWebKit/.test(UA)&&!/Safari\/|Chrome\//.test(UA)&&!navigator.standalone,WEB=/github\.io$|^localhost$/.test(location.hostname)&&self===top,LINK=WEB?location.origin+location.pathname:'https://claude.ai/artifact/PuJxW9yXZJ9GcehcuMsypN';
+function butonMic(){const b=$('micb');b.hidden=mem.set.unde!=='pian';b.classList.toggle('oprit',!micOn);b.setAttribute('aria-label',micOn?'Microfonul e pornit. Oprește-l':'Pornește microfonul')}
+/* iPhone-ul taie microfonul când aplicația se închide; la revenire se cere din nou */
+function pierdut(){if(!micOn)return;opresteMic();if(S&&mem.set.unde==='pian'&&!document.hidden)pregatire()}
+function opresteMic(){if(flux)flux.getTracks().forEach(t=>t.stop());flux=an=null;micOn=false;cancelAnimationFrame(reg);butonMic();try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}if(S)$('titlu').textContent=S.t}
+/* prima dată: microfon, apoi Do din mijloc, ca aplicația să știe cum e acordat pianul */
+async function pregatire(){$('umsg').hidden=!blocat;
+ if(micOn&&mem.acord===null)return regleaza();
+ if(mem.acord!==null&&navigator.userActivation?.isActive&&await pornesteMic())return acum();
+ $('u1').hidden=false;$('u2').hidden=true;$('ureche').open||$('ureche').showModal()}
+$('micb').onclick=()=>{if(micOn){opresteMic();$('ufara').onclick()}else{faraMic=false;pregatire()}};
+$('umic').onclick=async()=>{
+ if(blocat&&INAPP){let da=false;try{await navigator.clipboard.writeText(LINK);da=true}catch{}$('umic').textContent=da?'Link copiat. Acum deschide Safari':'Ține apăsat pe link ca să-l copiezi';$('ulink').textContent=LINK;$('ulink').hidden=false;return}
+ if(blocat){try{sessionStorage.setItem('pian-reia',JSON.stringify({id:S&&S.id,mod:mana,idx,f:fila,t:Date.now()}))}catch{}location.reload();return}
+ $('umic').disabled=true;const da=await pornesteMic();$('umic').disabled=false;if(da){if(mem.acord===null)regleaza();else{$('ureche').close();acum()}}};
+$('ufara').onclick=()=>{faraMic=true;$('ureche').close();$('indiciu').textContent=FARA;if(S){acum();$('indiciu').hidden=false}};
+$('ureche').addEventListener('cancel',e=>{e.preventDefault();if(micOn){mem.acord=mem.acord??0;gataReglaj()}else $('ufara').onclick()});
+function regleaza(){$('u1').hidden=true;$('u2').hidden=false;$('ureche').open||$('ureche').showModal();$('aud').textContent='Te ascult…';const v=[];let bun=0;cancelAnimationFrame(reg);
+ (function pas(){if(!an)return;reg=requestAnimationFrame(pas);an.getFloatTimeDomainData(mb);let s=0;for(let i=UN-1024;i<UN;i++)s+=mb[i]*mb[i];const rms=Math.sqrt(s/1024);$('nivel').firstChild.style.transform=`scaleX(${Math.min(1,Math.sqrt(rms)*2.2)})`;
+  if(bun||rms<.004){if(rms<.002)v.length=0;return}
+  const[t,c]=inaltime(mb.subarray(UN-2048),ac.sampleRate);if(c<.88){v.length=0;return}
+  if(v.length&&Math.abs(v[v.length-1]-t)>.3)v.length=0;v.push(t);if(v.length<10)return;
+  const m=[...v].sort((a,b)=>a-b)[v.length>>1],oc=Math.round((m-60)/12)*12;
+  if(Math.abs(m-60)<1.3){bun=1;mem.acord=Math.round((m-60)*100);tine();$('aud').textContent='Te aud bine!';setTimeout(gataReglaj,900)}
+  else if(Math.abs(m-60-oc)<.7)$('aud').textContent=`Acesta e alt Do. Do din mijloc e mai la ${oc>0?'stânga':'dreapta'}.`;
+  else $('aud').textContent=`Aud ${numeSigur(Math.round(m))}. Do e mai la ${m>60?'stânga':'dreapta'}.`;v.length=0})()}
+function gataReglaj(){cancelAnimationFrame(reg);if(mem.acord===null)mem.acord=0;ureche.acord=mem.acord;tine();$('ureche').open&&$('ureche').close();liniste=performance.now()+400;if(S)acum()}
+$('usar').onclick=()=>{mem.acord=mem.acord??0;gataReglaj()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(S&&ac&&ac.state!=='running')ac.resume().catch(()=>{});setTimeout(()=>{const t=flux&&flux.getAudioTracks()[0];if(micOn&&(!t||t.readyState!=='live'||t.muted))pierdut()},900)});
+
+/* ---------- Butoane și atingeri ---------- */
+const cl=$('clape');
+cl.addEventListener('pointerdown',e=>{const b=e.target.closest('.clapa');if(!b)return;e.preventDefault();sunet();try{b.releasePointerCapture(e.pointerId)}catch{}
+ const m=+b.dataset.m;ape.set(e.pointerId,{b,stop:canta(m)});b.classList.add('jos');apasa(m)});
+for(const ev of['pointerup','pointercancel'])addEventListener(ev,e=>{const a=ape.get(e.pointerId);if(a){a.stop();a.b.classList.remove('jos');ape.delete(e.pointerId)}});
+cl.addEventListener('click',e=>{const b=e.target.closest('.clapa');if(b&&e.detail===0){const m=+b.dataset.m;canta(m,.9,.5);apasa(m)}});
+cl.addEventListener('contextmenu',e=>e.preventDefault());
+for(const ev of['touchstart','touchmove'])cl.addEventListener(ev,e=>e.preventDefault(),{passive:false});
+$('inapoi').onclick=acasa;
+$('asc').onclick=()=>{sunet();if(modul==='asculta')asculta(false);else asculta(true)};
+$('parti').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(modul==='asculta')asculta(false);dela(parti[+b.dataset.i])};
+$('maini').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(modul==='asculta')asculta(false);schimbaMana(b.dataset.m)};
+$('banda').onclick=()=>{if(mem.set.unde==='pian'&&modul==='canta'&&P[idx]){if(!micOn||performance.now()-tPas>1500)totPasul()}};
+$('rotita').onclick=()=>{if(modul==='asculta')asculta(false);$('reglaj').hidden=mem.set.unde!=='pian';$('setari').showModal()};
+$('reglaj').onclick=()=>{$('setari').close();mem.acord=null;pregatire()};
+$('inchide').onclick=()=>$('setari').close();
+$('setari').addEventListener('click',e=>{if(e.target===$('setari'))$('setari').close()});
+document.querySelectorAll('.alege').forEach(f=>{f.querySelectorAll('input').forEach(i=>{i.checked=i.value===mem.set[f.dataset.k];i.onchange=()=>{mem.set[f.dataset.k]=i.value;schimbat()}})});
+$('fundal').onclick=()=>{sunet();fundal(!mem.set.acomp);if(modul==='canta')spune(mem.set.acomp?'Acompaniament pornit':'Acompaniament oprit')};
+for(const i of['un1','un2']){$(i).checked=$(i).value===mem.set.unde;$(i).onchange=()=>{mem.set.unde=$(i).value;faraMic=false;if(mem.set.unde==='ecran')opresteMic();tine()}}
+$('acomp').onchange=()=>fundal($('acomp').checked);fundal(mem.set.acomp);
+for(const k of['portativ','degete']){$(k).checked=mem.set[k];$(k).onchange=()=>{mem.set[k]=$(k).checked;schimbat()}}
+function redeseneaza(){if(!S)return;aseaza();umple();camT=0;camera();cam=camT;acum()}
+function schimbat(){tine();redeseneaza()}
+$('iar').onclick=()=>{$('gata').close();dela(0)};$('alta').onclick=()=>{$('gata').close();acasa()};$('urm').onclick=()=>{$('gata').close();const u=$('urm').dataset.m;if(u)schimbaMana(u);else acasa()};$('gata').addEventListener('cancel',e=>{e.preventDefault();$('gata').close();acasa()});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(redeseneaza,120)});
+
+/* ---------- Pornire ---------- */
+lista();
+const porneste=async d=>{if(d&&d.f)arata(d.f);if(d&&d.id&&!S)deschide(await gaseste(d.id),d.idx||0,d.mod)},cald=window.claude&&window.claude.hot;
+if(cald){cald.snapshot&&cald.snapshot(()=>S?{id:S.id,mod:mana,idx:idx<P.length?idx:0,f:fila}:{f:fila});cald.ready?cald.ready(porneste):porneste(cald.data)}
+/* pe adresa proprie: instalare pe ecran și funcționare fără internet */
+if(WEB){document.documentElement.classList.add('web');
+ if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+ const inst=navigator.standalone||matchMedia('(display-mode:standalone)').matches,and=/Android/.test(UA),ipad=/iPad/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),ios=/iPhone|iPod/.test(UA)||ipad,d=$('instal');let cere=null;
+ const cat=k=>{$('iios').hidden=k!=='ios';$('ialt').hidden=k!=='alt';$('iand').hidden=k!=='and';if(!d.open&&!S)d.showModal()};
+ if(ipad){$('t1').innerHTML='Apasă pătratul cu săgeată, sus în dreapta';$('t1s').textContent='Dacă nu îl vezi, apasă întâi cele trei puncte';$('i1a').innerHTML=$('i2').querySelector('svg').innerHTML;$('i2').hidden=true}
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();cere=e;if(!inst&&!mem.instal)cat('and')});
+ if(ios&&!inst&&(!mem.instal||INAPP))cat(INAPP||window.TelegramWebviewProxy||/FBA[NV]|Instagram|Line\//.test(UA)?'alt':'ios');
+ $('ibut').onclick=async()=>{if(cere){cere.prompt();await cere.userChoice.catch(()=>{});cere=null}d.close()};
+ $('nuinst').onclick=()=>{mem.instal=1;tine();d.close()};
+ $('icop').onclick=async()=>{let da=false;try{await navigator.clipboard.writeText(LINK);da=true}catch{}$('icop').textContent=da?'Link copiat. Acum deschide Safari':LINK}}
+/* permisiunea pentru microfon poate reîncărca pagina: se revine la aceeași piesă */
+try{const x=JSON.parse(sessionStorage.getItem('pian-reia'));sessionStorage.removeItem('pian-reia');if(x&&Date.now()-x.t<9e4)porneste(x)}catch{}
+}
+</script>
+</body>
+</html>
