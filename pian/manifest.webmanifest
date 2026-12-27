@@ -1,7 +1,7 @@
 {
- "name": "Pianul care așteaptă",
- "short_name": "Pian",
- "lang": "ro",
+ "name": "The Patient Piano",
+ "short_name": "Piano",
+ "lang": "en",
  "start_url": "./",
  "scope": "./",
  "id": "/meteo-santier/pian/",

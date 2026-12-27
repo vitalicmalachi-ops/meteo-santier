@@ -1,12 +1,12 @@
-# Pianul care așteaptă
+# The Patient Piano
 
-Profesor de pian pentru copii, pe iPhone, iPad sau Android: arată ce clape urmează, ascultă pianul prin microfon și merge mai departe doar când aude notele corecte. Sunetul e analizat pe telefon și nu se trimite nicăieri.
+A piano teacher for children on iPhone, iPad or Android: it shows which keys come next, listens to the piano through the microphone and moves on only when it hears the right notes. Sound is analysed on the device and never sent anywhere.
 
-Deschide: https://vitalicmalachi-ops.github.io/meteo-santier/pian/
+Open: https://vitalicmalachi-ops.github.io/meteo-santier/pian/
 
-- `melodii.js`: melodiile de început, scrise de mână (toate în domeniul public)
-- `piese/`: biblioteca, din partiturile [Mutopia Project](https://www.mutopiaproject.org/), împărțite pe mâini. Fiecare piesă păstrează licența ei (CC0, CC BY sau CC BY-SA, câmpul `l`) și autorul partiturii (câmpul `y`)
-- `piesa.js`: transformă un fișier MIDI într-o piesă
-- `ureche.js`: recunoaște notele și acordurile
+- `melodii.js`: the first songs, written by hand (all in the public domain)
+- `piese/`: the library, from [Mutopia Project](https://www.mutopiaproject.org/) scores, split between the hands. Each piece keeps its own licence (CC0, CC BY or CC BY-SA, field `l`) and the typesetter of the score (field `y`)
+- `piesa.js`: turns a MIDI file into a piece
+- `ureche.js`: recognises notes and chords
 - `sunet/`: Salamander Grand Piano, Alexander Holm, CC BY 3.0
 - `font/`: Nunito, SIL Open Font License 1.1
