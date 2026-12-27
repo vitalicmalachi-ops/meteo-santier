@@ -157,6 +157,7 @@ h2{font-size:25px;line-height:1.15}h2+p{color:var(--sters);font-size:16px;margin
 #indiciu{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:5;background:var(--fildes);color:var(--cerneala);border-radius:14px;padding:7px 14px;font-size:15px;line-height:1.25;text-align:center;width:max-content;max-width:calc(100% - 24px);pointer-events:none}
 #port{flex:none;height:124px;background:var(--fildes);display:block;width:100%}
 #port text{font:800 15px Nunito,sans-serif;text-anchor:middle}
+#banda,#clape,#harta,#port{margin-left:env(safe-area-inset-left,0px);margin-right:env(safe-area-inset-right,0px)}#harta,#port{width:calc(100% - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))!important}
 #banda{flex:1;position:relative;overflow:hidden}
 #banda .col{position:absolute;top:0;bottom:0;border-left:1px solid #fffdf714}
 #banda .col.n{border:0;background:#1b0d2266}
@@ -174,6 +175,7 @@ h2{font-size:25px;line-height:1.15}h2+p{color:var(--sters);font-size:16px;margin
 .nota.lat{flex-direction:row-reverse;align-items:center;justify-content:center;gap:5px;padding:0}.nota.lat em{margin:0}
 .leg{position:absolute;height:9px;border-radius:5px;background:var(--fildes);opacity:.5}.leg.acum{opacity:1}
 #clape{flex:none;position:relative;overflow:hidden;height:var(--kh);background:#160a1c;border-top:9px solid var(--pasla);touch-action:none;margin-bottom:env(safe-area-inset-bottom,0px)}
+@media(max-height:480px){dialog{width:min(620px,calc(100vw - 24px))!important;padding:16px 22px}#instal{padding:0}#ufara{margin-top:6px}}
 .clapa{position:absolute;top:0;bottom:4px;border-radius:0 0 11px 11px;background:var(--fildes);box-shadow:inset 0 -7px 0 #ddd2e1,inset 0 6px 0 #24142e22;touch-action:none;display:flex;align-items:flex-end;justify-content:center}
 .clapa span{margin-bottom:14px;padding:3px 0;width:calc(100% - 10px);max-width:58px;border-radius:9px;background:var(--c);color:var(--cerneala);font-weight:900;font-size:var(--fs);line-height:1.15;text-align:center}
 .clapa.n{bottom:auto;height:58%;border-radius:0 0 8px 8px;background:#160a1c;box-shadow:inset 0 -9px 0 #3b2347,inset 3px 0 0 #3b2347,inset -3px 0 0 #3b2347,0 3px 0 #0005;z-index:2}
@@ -240,6 +242,7 @@ fieldset{border:0;margin:0 0 14px;padding:0}legend{padding:0;margin-bottom:6px;f
  <button class="mare alt" id="reglaj" style="margin:4px 0 12px">Reglează după pianul meu</button>
  <p id="sursa" style="color:var(--sters);font-size:14px;border-top:2px solid #eee5f1;padding-top:10px" hidden></p>
  <button class="mare" id="inchide">Gata</button>
+ <p id="vers" style="text-align:center;color:var(--sters);font-size:13px;margin-top:12px"></p>
 </dialog>
 <style>
 #ureche p{margin-bottom:10px}#ureche .ce{display:block;width:100%;height:auto;margin:6px 0 12px;border-radius:14px}
@@ -251,7 +254,9 @@ fieldset{border:0;margin:0 0 14px;padding:0}legend{padding:0;margin-bottom:6px;f
 <dialog id="ureche" aria-labelledby="hu">
  <div id="u1"><h2 id="hu">Pregătim pianul</h2><div id="uintro"><p>Pune telefonul sau tableta pe pian, aproape de clape. Aplicația ascultă și merge mai departe când aude notele corecte.</p><p style="color:var(--sters);font-size:15px">Nu înregistrează și nu trimite nimic.</p></div><div id="umsg" role="alert" hidden>
  <div id="uapp"><b><span class="doarclaude">Ești în aplicația Claude, iar ea</span><span class="doarweb">Pianul s-a deschis în altă aplicație, iar ea</span> nu îl lasă să folosească microfonul.</b> Setările din Safari sunt bune, dar aici nu ajută. Deschide pianul în Safari:<ol><li>Apasă <b>Copiază linkul</b>.</li><li>Deschide <b>Safari</b>, ține apăsat pe bara de adresă și alege <b>Lipește și accesează</b> (Paste and Go).</li><li><span class="doarclaude">Intră în contul Claude, alege</span><span class="doarweb">Alege</span> melodia și apasă <b>Permite</b> când te întreabă.</li></ol><p id="ulink" hidden style="overflow-wrap:anywhere;user-select:text;-webkit-user-select:text"></p></div>
- <div id="usaf"><b>Microfonul e blocat. Așa îl pornești din nou:</b><ol><li>Apasă <b>Reîncarcă</b> și alege <b>Permite</b>.</li><li>Dacă nu te mai întreabă: pictograma de lângă adresă › <b>Setări site web › Microfon › Întreabă</b> (Website Settings › Microphone › Ask), apoi reîncarcă.</li><li>Dacă pianul e pus ca iconiță pe ecran, șterge iconița și adaug-o din nou.</li></ol></div></div><button class="mare" id="umic">Pornește microfonul</button><button id="ufara">Continuă fără microfon</button></div>
+ <div id="usaf"><b>Microfonul e blocat. Așa îl pornești din nou:</b><ol><li>Apasă <b>Reîncarcă</b> și alege <b>Permite</b>.</li><li>Dacă nu te mai întreabă: pictograma de lângă adresă › <b>Setări site web › Microfon › Întreabă</b> (Website Settings › Microphone › Ask), apoi reîncarcă.</li><li>Dacă pianul e pus ca iconiță pe ecran, șterge iconița și adaug-o din nou.</li></ol></div>
+ <div id="ualt"><b>Microfonul nu a pornit.</b> Închide alte aplicații care folosesc sunetul sau microfonul (apel, muzică, înregistrare) și încearcă din nou.</div>
+ <small id="udet" style="display:block;margin-top:8px;color:var(--sters);font-size:13px;overflow-wrap:anywhere"></small></div><button class="mare" id="umic">Pornește microfonul</button><button id="ufara">Continuă fără microfon</button></div>
  <div id="u2" hidden><h2>Cântă Do din mijloc</h2><p>E clapa Do cea mai apropiată de mijlocul pianului, imediat în stânga a două clape negre.</p>
  <svg class="ce" viewBox="0 0 420 120" role="img" aria-label="Do din mijloc, în stânga a două clape negre"><rect width="420" height="120" fill="#fffdf7"/><rect x="180" width="60" height="120" fill="#ff6b61"/><path d="M60 0v120M120 0v120M180 0v120M240 0v120M300 0v120M360 0v120" stroke="#cbbdd2" stroke-width="3"/><path d="M0 0h18v70H0zM42 0h36v70H42zM102 0h36v70h-36zM222 0h36v70h-36zM282 0h36v70h-36zM402 0h18v70h-18z" fill="#1b0d22"/><rect width="420" height="7" fill="#d8293f"/><text x="210" y="106" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="25" fill="#24142e">Do</text></svg>
  <div id="nivel"><i></i></div><p id="aud" aria-live="polite">Te ascult…</p><button class="mare alt" id="usar">Sari peste</button></div>
@@ -328,9 +333,12 @@ const $=i=>document.getElementById(i),nume=m=>zice(m,mem.set.nume),numeSigur=m=>
 /* ---------- Sunet ---------- */
 const BAZE=[24,30,36,42,48,54,57,60,63,66,69,72,75,78,81,87,93,99],brut={},buf={};let ac,iesire;
 for(const b of BAZE)brut[b]=fetch('sunet/'+b+'.mp3').then(r=>r.ok?r.arrayBuffer():null).catch(()=>null);
+/* Safari refuză microfonul cât timp pagina e în modul „playback”; de aceea modul se schimbă înainte de a-l cere */
+let micCere=false,acMic=null;const modAudio=t=>{try{if(navigator.audioSession&&navigator.audioSession.type!==t)navigator.audioSession.type=t}catch{}};
 function sunet(){
+ if(acMic&&acMic.state!=='running')acMic.resume().catch(()=>{});
  if(!ac){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
-  try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
+  if(!micCere)modAudio('playback');
   ac=new AC({latencyHint:'interactive'});const c=ac.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=4;iesire=ac.createGain();iesire.gain.value=1.5;iesire.connect(c);c.connect(ac.destination);
   for(const b of BAZE)brut[b].then(a=>a&&ac.decodeAudioData(a)).then(x=>{if(!x)return;const d=x.getChannelData(0);let i=0;while(i<d.length&&Math.abs(d[i])<.008)i++;buf[b]={x,o:Math.max(0,i/x.sampleRate-.002)}}).catch(()=>{})}
  if(ac.state!=='running')ac.resume().catch(()=>{})}
@@ -427,7 +435,7 @@ function schimbaMana(k){mana=k;pregatesteMana()}
 function acasa(){cancelAnimationFrame(raf);if(modul==='asculta')asculta(false);S=null;clearTimeout(tacere);tacere=setTimeout(()=>{if(!S)opresteMic()},12e4);P=[];try{treaz&&treaz.release()}catch{}treaz=null;$('play').hidden=true;$('home').hidden=false;arata(fila);document.scrollingElement.scrollTop=scroll}
 
 function aseaza(){ /* clapele, după mărimea ecranului și întinderea piesei */
- const pl=$('play'),W=pl.clientWidth,H=pl.clientHeight,scund=H<480,pian=mem.set.unde==='pian';
+ const pl=$('play'),W=$('banda').clientWidth,H=pl.clientHeight,scund=H<480,pian=mem.set.unde==='pian';
  const ms=P.flatMap(s=>s.n.map(n=>n.m));let a=Math.min(...ms),z=Math.max(...ms);if(negru(a))a--;if(negru(z))z++;
  const alb=m=>Math.floor(m/12)*7+LIT[m%12],albe=()=>alb(z)-alb(a)+1;
  const vreau=scund?8:Math.max(8,Math.min(15,Math.floor(W/(W<500?48:W<950?68:84))));
@@ -469,7 +477,7 @@ function umple(){ /* desenează doar notele din apropiere, ca să meargă fluid 
 function deget(n){if(!mem.set.degete||!S.deg)return'';const i=[0,2,4,5,7].indexOf(n.m-(n.h==='s'?S.deg-12:S.deg));return i<0?'':n.h==='s'?5-i:i+1}
 
 function camera(){ /* clapele alunecă numai când notele care urmează ies din ecran */
- const W=$('play').clientWidth;if(lat<=W+1){camT=0;return}
+ const W=$('banda').clientWidth;if(lat<=W+1){camT=0;return}
  let a=1e9,z=-1e9;const n0=P[idx];if(!n0)return;
  for(let i=idx;i<Math.min(idx+10,P.length);i++){let x=a,y=z;for(const n of P[i].n){x=Math.min(x,K[n.m].x-kw/2);y=Math.max(y,K[n.m].x+kw/2)}if(i>idx&&(y-x>W||P[i].t>n0.t+$('banda').clientHeight/ppb))break;a=x;z=y}
  if(a<camT-1||z>camT+W+1)camT=Math.min(lat-W,Math.max(0,z-W,Math.min(a,Math.round(((a+z)/2-W/2)/kw)*kw)))}
@@ -569,23 +577,32 @@ function aude(ts){if(!an||ts<liniste||ts-tAud<14)return;tAud=ts;an.getFloatTimeD
  if(o.gresit)gresit(o.gresit);
  /* la acorduri, după trei încercări în care s-a auzit cel puțin jumătate, profesorul e îngăduitor */
  const s=P[idx];if(s&&s.n.length>1&&incerc>=3&&ts-ureche.atac>500&&facute.size*2>=s.n.length&&facute.size)totPasul()}
-async function pornesteMic(){sunet();
+async function pornesteMic(){micCere=true;modAudio('play-and-record');sunet();
  try{sessionStorage.setItem('pian-reia',JSON.stringify({id:S&&S.id,mod:mana,idx,f:fila,t:Date.now()}))}catch{}
- try{if(!navigator.mediaDevices)throw Error('fara');flux=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
- catch(e){blocat=true;$('umsg').hidden=false;$('uintro').hidden=true;$('uapp').hidden=!INAPP;$('usaf').hidden=INAPP;$('umic').textContent=INAPP?'Copiază linkul':'Reîncarcă';butonMic();return false}
- finally{try{sessionStorage.removeItem('pian-reia')}catch{}}
- try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch{}
- an=ac.createAnalyser();an.fftSize=UN;an.smoothingTimeConstant=0;mb=new Float32Array(UN);ac.createMediaStreamSource(flux).connect(an);
- ureche=new Ureche(ac.sampleRate);ureche.acord=mem.acord||0;micOn=true;faraMic=false;blocat=false;$('uintro').hidden=false;$('umic').textContent='Pornește microfonul';flux.getAudioTracks()[0].onended=pierdut;butonMic();if(S)$('titlu').textContent='Te ascult · '+S.t;return true}
+ let er=null;flux=null;
+ /* întâi fără prelucrări (se aude pianul curat); dacă telefonul nu vrea, varianta simplă */
+ for(const[mod,audio]of[['play-and-record',{echoCancellation:false,noiseSuppression:false,autoGainControl:false}],['auto',true]]){
+  modAudio(mod);try{if(!navigator.mediaDevices)throw Error('fără mediaDevices');flux=await navigator.mediaDevices.getUserMedia({audio});break}catch(e){er=e;if(e&&(e.name==='NotAllowedError'||e.name==='NotFoundError'))break}}
+ try{sessionStorage.removeItem('pian-reia')}catch{}
+ try{if(!flux)throw er;
+  const AC=window.AudioContext||window.webkitAudioContext;acMic=new AC();if(acMic.state!=='running')acMic.resume().catch(()=>{});
+  an=acMic.createAnalyser();an.fftSize=UN;an.smoothingTimeConstant=0;mb=new Float32Array(UN);sursaMic=acMic.createMediaStreamSource(flux);const mut=acMic.createGain();mut.gain.value=0;sursaMic.connect(an);an.connect(mut);mut.connect(acMic.destination)}
+ catch(e){oprireMic();aratEroare(e);return false}
+ ureche=new Ureche(acMic.sampleRate);ureche.acord=mem.acord||0;micOn=true;micCere=false;faraMic=false;blocat=false;$('umsg').hidden=true;$('uintro').hidden=false;$('umic').textContent='Pornește microfonul';flux.getAudioTracks()[0].onended=pierdut;butonMic();if(S)$('titlu').textContent='Te ascult · '+S.t;return true}
+let sursaMic=null;
+function aratEroare(e){const n=(e&&e.name)||'Eroare',refuz=n==='NotAllowedError'||n==='SecurityError';blocat=refuz;$('umsg').hidden=false;$('uintro').hidden=true;
+ $('uapp').hidden=!INAPP;$('usaf').hidden=INAPP||!refuz;$('ualt').hidden=INAPP||refuz;$('udet').textContent='Detalii: '+n+(e&&e.message?', '+e.message:'')+' (versiunea '+VERS+')';
+ if(INAPP)blocat=true;$('umic').textContent=INAPP?'Copiază linkul':refuz?'Reîncarcă':'Încearcă din nou';butonMic()}
 let blocat=false;
 /* în aplicația Claude pagina rulează într-un cadru fără Safari, unde microfonul nu e permis */
-const UA=navigator.userAgent,INAPP=/iPhone|iPad|Macintosh/.test(UA)&&/AppleWebKit/.test(UA)&&!/Safari\/|Chrome\//.test(UA)&&!navigator.standalone,WEB=/github\.io$|^localhost$/.test(location.hostname)&&self===top,LINK=WEB?location.origin+location.pathname:'https://claude.ai/artifact/PuJxW9yXZJ9GcehcuMsypN';
+const VERS='27.12.2026, 21:55',UA=navigator.userAgent,INAPP=/iPhone|iPad|Macintosh/.test(UA)&&/AppleWebKit/.test(UA)&&!/Safari\/|Chrome\//.test(UA)&&!navigator.standalone,WEB=/github\.io$|^localhost$/.test(location.hostname)&&self===top,LINK=WEB?location.origin+location.pathname:'https://claude.ai/artifact/PuJxW9yXZJ9GcehcuMsypN';
 function butonMic(){const b=$('micb');b.hidden=mem.set.unde!=='pian';b.classList.toggle('oprit',!micOn);b.setAttribute('aria-label',micOn?'Microfonul e pornit. Oprește-l':'Pornește microfonul')}
 /* iPhone-ul taie microfonul când aplicația se închide; la revenire se cere din nou */
 function pierdut(){if(!micOn)return;opresteMic();if(S&&mem.set.unde==='pian'&&!document.hidden)pregatire()}
-function opresteMic(){if(flux)flux.getTracks().forEach(t=>t.stop());flux=an=null;micOn=false;cancelAnimationFrame(reg);butonMic();try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}if(S)$('titlu').textContent=S.t}
+function oprireMic(){if(flux)flux.getTracks().forEach(t=>{t.onended=null;t.stop()});if(acMic)acMic.close().catch(()=>{});flux=an=sursaMic=acMic=null;micOn=micCere=false;modAudio('playback')}
+function opresteMic(){oprireMic();cancelAnimationFrame(reg);butonMic();if(S)$('titlu').textContent=S.t}
 /* prima dată: microfon, apoi Do din mijloc, ca aplicația să știe cum e acordat pianul */
-async function pregatire(){$('umsg').hidden=!blocat;
+async function pregatire(){$('umsg').hidden=!blocat;$('uintro').hidden=blocat;
  if(micOn&&mem.acord===null)return regleaza();
  if(mem.acord!==null&&navigator.userActivation?.isActive&&await pornesteMic())return acum();
  $('u1').hidden=false;$('u2').hidden=true;$('ureche').open||$('ureche').showModal()}
@@ -599,7 +616,7 @@ $('ureche').addEventListener('cancel',e=>{e.preventDefault();if(micOn){mem.acord
 function regleaza(){$('u1').hidden=true;$('u2').hidden=false;$('ureche').open||$('ureche').showModal();$('aud').textContent='Te ascult…';const v=[];let bun=0;cancelAnimationFrame(reg);
  (function pas(){if(!an)return;reg=requestAnimationFrame(pas);an.getFloatTimeDomainData(mb);let s=0;for(let i=UN-1024;i<UN;i++)s+=mb[i]*mb[i];const rms=Math.sqrt(s/1024);$('nivel').firstChild.style.transform=`scaleX(${Math.min(1,Math.sqrt(rms)*2.2)})`;
   if(bun||rms<.004){if(rms<.002)v.length=0;return}
-  const[t,c]=inaltime(mb.subarray(UN-2048),ac.sampleRate);if(c<.88){v.length=0;return}
+  const[t,c]=inaltime(mb.subarray(UN-2048),acMic.sampleRate);if(c<.88){v.length=0;return}
   if(v.length&&Math.abs(v[v.length-1]-t)>.3)v.length=0;v.push(t);if(v.length<10)return;
   const m=[...v].sort((a,b)=>a-b)[v.length>>1],oc=Math.round((m-60)/12)*12;
   if(Math.abs(m-60)<1.3){bun=1;mem.acord=Math.round((m-60)*100);tine();$('aud').textContent='Te aud bine!';setTimeout(gataReglaj,900)}
@@ -624,7 +641,7 @@ $('maini').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(modul=
 $('banda').onclick=()=>{if(mem.set.unde==='pian'&&modul==='canta'&&P[idx]){if(!micOn||performance.now()-tPas>1500)totPasul()}};
 $('rotita').onclick=()=>{if(modul==='asculta')asculta(false);$('reglaj').hidden=mem.set.unde!=='pian';$('setari').showModal()};
 $('reglaj').onclick=()=>{$('setari').close();mem.acord=null;pregatire()};
-$('inchide').onclick=()=>$('setari').close();
+$('vers').textContent='Versiunea '+VERS;$('inchide').onclick=()=>$('setari').close();
 $('setari').addEventListener('click',e=>{if(e.target===$('setari'))$('setari').close()});
 document.querySelectorAll('.alege').forEach(f=>{f.querySelectorAll('input').forEach(i=>{i.checked=i.value===mem.set[f.dataset.k];i.onchange=()=>{mem.set[f.dataset.k]=i.value;schimbat()}})});
 $('fundal').onclick=()=>{sunet();fundal(!mem.set.acomp);if(modul==='canta')spune(mem.set.acomp?'Acompaniament pornit':'Acompaniament oprit')};
@@ -642,7 +659,7 @@ const porneste=async d=>{if(d&&d.f)arata(d.f);if(d&&d.id&&!S)deschide(await gase
 if(cald){cald.snapshot&&cald.snapshot(()=>S?{id:S.id,mod:mana,idx:idx<P.length?idx:0,f:fila}:{f:fila});cald.ready?cald.ready(porneste):porneste(cald.data)}
 /* pe adresa proprie: instalare pe ecran și funcționare fără internet */
 if(WEB){document.documentElement.classList.add('web');
- if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+ if('serviceWorker'in navigator){const avea=!!navigator.serviceWorker.controller;let o=0;navigator.serviceWorker.register('sw.js').then(g=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)g.update().catch(()=>{})})).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(avea&&!o&&!S&&!micOn){o=1;location.reload()}})}
  const inst=navigator.standalone||matchMedia('(display-mode:standalone)').matches,and=/Android/.test(UA),ipad=/iPad/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),ios=/iPhone|iPod/.test(UA)||ipad,d=$('instal');let cere=null;
  const cat=k=>{$('iios').hidden=k!=='ios';$('ialt').hidden=k!=='alt';$('iand').hidden=k!=='and';if(!d.open&&!S)d.showModal()};
  if(ipad){$('t1').innerHTML='Apasă pătratul cu săgeată, sus în dreapta';$('t1s').textContent='Dacă nu îl vezi, apasă întâi cele trei puncte';$('i1a').innerHTML=$('i2').querySelector('svg').innerHTML;$('i2').hidden=true}
