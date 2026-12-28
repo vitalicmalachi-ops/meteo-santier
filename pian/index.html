@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>The Patient Piano</title>
-<meta name="x-descriere" content="Piano teacher for children, in English. The phone or tablet sits on a real piano, listens through the microphone and shows which keys come next; the song waits until the right note or chord is heard. Learn the right hand, the left hand, then both. 63 first songs, over 2,100 pieces sorted by fame, MIDI import, on-screen keyboard, sheet music, five stars. Wait mode, falling notes.">
+<meta name="x-descriere" content="Piano teacher for children, in English, Romanian and Russian. The phone or tablet sits on a real piano, listens through the microphone and shows which keys come next; the song waits until the right note or chord is heard. Learn the right hand, the left hand, then both. 63 first songs, over 2,100 pieces sorted by fame, MIDI import, on-screen keyboard, sheet music, five stars. Wait mode, falling notes.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -61,7 +61,7 @@ h1{font-size:clamp(32px,7.5vw,50px);line-height:1.05;letter-spacing:-.01em}
 claude-share{--claude-color:#fffdf7;flex:none}
 </style>
 <header>
- <div class="in"><div><h1>The Patient Piano</h1><p>Put your phone on the piano. The song moves on only when it hears the right notes.</p></div><div id="cine"><button id="contb" aria-label="Who is playing"><svg><use href="#cip"/></svg><span></span></button><claude-share></claude-share></div></div>
+ <div class="in"><div><h1>The Patient Piano</h1><p>Put your phone on the piano. The song moves on only when it hears the right notes.</p></div><div id="cine"><button id="contb" aria-label="Who is playing"><svg><use href="#cip"/></svg><span></span></button><label class="limba"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><select class="alegelimba" aria-label="Language" data-netradus></select></label><claude-share></claude-share></div></div>
  <svg id="art" viewBox="0 0 900 330" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Coloured notes fall towards the piano keys, and Cip the bird stands on the key to press">
   <path d="M450 176 550 104 350 34 250-30" fill="none" stroke="#fffdf7" stroke-opacity=".45" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/>
   <g><rect x="406" y="96" width="88" height="82" rx="16" fill="#4cc9f0" stroke="#fffdf7" stroke-width="6"/><text x="450" y="160">Sol</text>
@@ -115,6 +115,7 @@ h2{font-size:25px;line-height:1.15}h2+p{color:var(--sters);font-size:16px;margin
 </style>
 <style>
 #unde{border:0;padding:0;margin:0 0 12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}html:has(#play:not([hidden])),html:has(#compune:not([hidden])),html:has(#acorduri:not([hidden])),html:has(#play:not([hidden])) body,html:has(#compune:not([hidden])) body,html:has(#acorduri:not([hidden])) body{background:#160a1c}#unelte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 20px}#unelte button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 2px #d9cfdd;font-weight:900;font-size:16px;line-height:1.15;padding:6px 10px}#unelte svg{width:26px;height:26px;flex:none}@media(max-width:560px){#unelte button{flex-direction:column;font-size:14px;gap:4px;padding:9px 4px}}
+.limba{display:flex;align-items:center;gap:6px;min-height:44px;border-radius:22px;background:var(--lac2);color:var(--fildes);padding:0 12px 0 11px;position:relative}.limba svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8}.limba select{appearance:none;-webkit-appearance:none;background:none;border:0;color:inherit;font:inherit;font-weight:900;font-size:16px;min-height:44px;cursor:pointer}.limba option{color:#24142e;background:#fff}.limba:focus-within{outline:3px solid var(--soare,#ffd43b);outline-offset:2px}.limba select:focus{outline:none}#instal .limba{width:max-content;margin:10px auto 0}
 #cine{display:flex;flex-direction:column;align-items:flex-end;gap:8px}#contb{display:flex;align-items:center;gap:8px;min-height:46px;border-radius:23px;background:var(--lac2);color:var(--fildes);font-weight:900;font-size:16px;padding:3px 16px 3px 5px;max-width:180px}#contb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#contb svg{width:38px;height:38px;flex:none}#unde legend{font-weight:900;font-size:19px;margin-bottom:8px;padding:0}
 #unde label{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 12px;background:#fff;border-radius:18px;padding:12px 14px;box-shadow:inset 0 0 0 2px #d9cfdd;cursor:pointer;line-height:1.2}
 #unde input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}#unde svg{width:44px;height:44px}
@@ -148,8 +149,9 @@ h2{font-size:25px;line-height:1.15}h2+p{color:var(--sters);font-size:16px;margin
 <div><dt>Tune to my piano</dt><dd>In All settings. Use it if the app stops hearing the right notes.</dd></div>
 <div><dt>Record, chords, MIDI files</dt><dd>Save your own songs and chords, or add a MIDI file in the Library. They appear under Mine.</dd></div>
 <div><dt>Players and progress</dt><dd>Each child has their own stars and history. Tap the bird at the top to change player.</dd></div>
+<div><dt>Language</dt><dd>Tap the globe at the top or open All settings: English, Romanian or Russian.</dd></div>
 <div><dt>Stars</dt><dd>Five stars for almost no mistakes. The best result is kept.</dd></div></dl></details>
-<footer>The library comes from the <a href="https://www.mutopiaproject.org/" style="color:inherit">Mutopia Project</a> and the <a href="https://github.com/OpenScore/Lieder" style="color:inherit">OpenScore Lieder Corpus</a>: free scores (CC0, CC BY, CC BY-SA), split here between the hands. The notes of these pieces stay under the same licences; the typesetter of each score is shown in Settings while the piece is open. Sound: Salamander Grand Piano, Alexander Holm, CC BY 3.0. If you hear nothing on an iPhone, turn silent mode off.</footer></div></div>
+<footer data-t="@footer">The library comes from the <a href="https://www.mutopiaproject.org/" style="color:inherit">Mutopia Project</a> and the <a href="https://github.com/OpenScore/Lieder" style="color:inherit">OpenScore Lieder Corpus</a>: free scores (CC0, CC BY, CC BY-SA), split here between the hands. The notes of these pieces stay under the same licences; the typesetter of each score is shown in Settings while the piece is open. Sound: Salamander Grand Piano, Alexander Holm, CC BY 3.0. If you hear nothing on an iPhone, turn silent mode off.</footer></div></div>
 </main>
 
 <div id="play" hidden>
@@ -161,7 +163,7 @@ h2{font-size:25px;line-height:1.15}h2+p{color:var(--sters);font-size:16px;margin
 #asc{padding:0 16px 0 12px}#asc[aria-pressed=true]{background:var(--soare);color:var(--cerneala)}
 #spune{flex:1 1 120px;min-width:0;line-height:1.15}
 #spune small{display:block;font-size:14px;color:#cdb9d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#zi{font-size:20px;font-weight:900;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#zi{font-size:20px;font-weight:900;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media(max-width:560px){#zi.lung{font-size:15px;line-height:1.1;white-space:normal}}
 #maini{order:7;flex:1 1 calc(100% - 64px);display:flex;gap:3px;background:var(--lac2);border-radius:22px;padding:3px;margin-top:6px}
 #sus:has(#maini[hidden]){justify-content:flex-end}#play:has(#midib:not([hidden])) #maini{flex-basis:calc(100% - 118px)}#maini button{flex:1 1 auto;min-height:38px;border-radius:19px;font-size:15px;font-weight:800;padding:0 8px;color:#e9dcef;white-space:nowrap}#maini button[aria-pressed=true]{background:var(--fildes);color:var(--cerneala)}
 #fundal{order:8;margin-top:6px}#fundal[aria-pressed=true]{background:var(--soare);color:var(--cerneala)}
@@ -196,7 +198,7 @@ h2{font-size:25px;line-height:1.15}h2+p{color:var(--sters);font-size:16px;margin
 #clape{flex:none;position:relative;overflow:hidden;height:var(--kh);background:#160a1c;border-top:9px solid var(--pasla);touch-action:none;margin-bottom:env(safe-area-inset-bottom,0px)}
 @media(max-height:480px){dialog{width:min(620px,calc(100vw - 24px))!important;padding:16px 22px}#instal{padding:0}#ufara{margin-top:6px}}
 .clapa{position:absolute;top:0;bottom:4px;border-radius:0 0 11px 11px;background:var(--fildes);box-shadow:inset 0 -7px 0 #ddd2e1,inset 0 6px 0 #24142e22;touch-action:none;display:flex;align-items:flex-end;justify-content:center}
-.clapa span{margin-bottom:14px;padding:3px 0;width:calc(100% - 10px);max-width:58px;border-radius:9px;background:var(--c);color:var(--cerneala);font-weight:900;font-size:var(--fs);line-height:1.15;text-align:center}
+.clapa span{margin-bottom:14px;padding:3px 0;width:calc(100% - 10px);max-width:58px;border-radius:9px;background:var(--c);color:var(--cerneala);font-weight:900;font-size:var(--fs);line-height:1.15;text-align:center}html[lang=ru] .clapa span{font-size:calc(var(--fs)*.76);letter-spacing:-.03em;line-height:1.5}
 .clapa.n{bottom:auto;height:58%;border-radius:0 0 8px 8px;background:#160a1c;box-shadow:inset 0 -9px 0 #3b2347,inset 3px 0 0 #3b2347,inset -3px 0 0 #3b2347,0 3px 0 #0005;z-index:2}
 .clapa.tinta{background:var(--c)}.clapa.tinta:not(.n){box-shadow:inset 0 -7px 0 #24142e33}.clapa.tinta span{background:var(--fildes)}
 .clapa.n.tinta{box-shadow:inset 0 -9px 0 #24142e55,0 0 0 3px var(--fildes)}
@@ -242,7 +244,7 @@ fieldset{border:0;margin:0 0 14px;padding:0}legend{padding:0;margin-bottom:6px;f
 .alege label{flex:1;position:relative;text-align:center}
 .alege input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
 .alege span{display:grid;place-items:center;min-height:44px;border-radius:11px;font-size:16px}
-.alege input:checked+span{background:var(--lac);color:var(--fildes)}.alege input:focus-visible+span{outline:4px solid #1c7ed6}
+@media(max-width:350px){.alege span{font-size:14px}}.alege input:checked+span{background:var(--lac);color:var(--fildes)}.alege input:focus-visible+span{outline:4px solid #1c7ed6}
 #setari small{color:var(--sters);font-size:14px}#greuinfo{display:block;margin-top:6px}.ton{display:grid;grid-template-columns:56px 1fr 56px;align-items:center;text-align:center;background:#eee5f1;border-radius:14px;padding:4px;font-size:19px}.ton b{font-weight:900}.ton button{min-height:44px;border-radius:11px;background:var(--lac);color:var(--fildes);font-size:24px;font-weight:900;line-height:1}.ton2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.ton2 button{min-height:44px;border-radius:14px;box-shadow:inset 0 0 0 2px #d9cfdd;font-weight:800;font-size:15px}.ton2 button:disabled{opacity:.45}#sterge{color:var(--pasla)}
 .com{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 12px;min-height:50px;border-top:2px solid #eee5f1;padding:6px 0;cursor:pointer}
 .com small{display:block;color:var(--sters);font-size:14px;line-height:1.3}
@@ -256,6 +258,7 @@ fieldset{border:0;margin:0 0 14px;padding:0}legend{padding:0;margin-bottom:6px;f
 @keyframes pop{from{transform:scale(0)}70%{transform:scale(1.2)}}
 </style>
 <dialog id="setari" aria-labelledby="hs"><h2 id="hs">Settings</h2>
+ <fieldset><legend>Language</legend><div class="alege" id="limbas" data-netradus></div></fieldset>
  <div id="piesa1"><fieldset id="fgreu"><legend>Level</legend><div class="alege" id="greual"></div><small id="greuinfo"></small></fieldset>
  <fieldset id="fton"><legend>Key <small>moves the whole song up or down</small></legend><div class="ton"><button id="tminus" aria-label="Lower">−</button><b id="tnume" aria-live="polite"></b><button id="tplus" aria-label="Higher">+</button></div><div class="ton2"><button id="torig">Original</button><button id="talb">Fewest black keys</button></div></fieldset></div>
  <fieldset><legend>Note names <small>on keys and blocks</small></legend><div class="alege" data-k="nume"><label><input type="radio" id="nu1" name="nume" value="do"><span>Do Re Mi</span></label><label><input type="radio" id="nu2" name="nume" value="c"><span>C D E</span></label><label><input type="radio" id="nu3" name="nume" value=""><span>None</span></label></div></fieldset>
@@ -304,7 +307,7 @@ fieldset{border:0;margin:0 0 14px;padding:0}legend{padding:0;margin-bottom:6px;f
 <li><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg><span>Scroll down, choose <b>Add to Home Screen</b>, then <b>Add</b></span></li></ol></div>
 <div id="ialt" hidden><p style="padding:12px 0">The link opened inside another app. Installing works only from <b>Safari</b>: copy the link, open Safari and paste it into the address bar.</p><button class="mare" id="icop">Copy link</button></div>
 <div id="iand" hidden><p style="padding:12px 0">Tap the button and confirm.</p><button class="mare" id="ibut">Install</button></div>
-<button id="nuinst">Use without installing</button></div></dialog>
+<button id="nuinst">Use without installing</button><label class="limba"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><select class="alegelimba" aria-label="Language" data-netradus></select></label></div></dialog>
 <dialog id="cablu" aria-labelledby="hc"><h2 id="hc">Connect a digital piano</h2>
 <div id="cda"><p id="cstare" style="font-weight:900;margin-bottom:10px"></p><ol><li>Turn the piano on. With a cable: plug its USB port into this device.</li><li>With Bluetooth: turn on Bluetooth MIDI on the piano, then connect it in the Bluetooth settings or in the browser’s MIDI menu.</li><li>Press any key on the piano. The button at the top turns green.</li></ol></div>
 <div id="cnu"><p><b>Safari on iPhone and iPad cannot connect to a piano over Bluetooth.</b> Apple does not allow it on web pages. There are two ways:</p><ol><li><b>Microphone.</b> Works with any piano, nothing to connect.</li><li><b>MIDIWeb Browser</b>, a free app. Install it, connect the piano in it, then open this piano’s link there.</li></ol><a class="mare" id="cmag" href="https://apps.apple.com/app/midiweb-browser/id6757226617" target="_blank" rel="noopener">Get MIDIWeb Browser</a><button class="mare alt" id="clink">Copy the piano’s link</button></div>
@@ -339,19 +342,21 @@ fieldset{border:0;margin:0 0 14px;padding:0}legend{padding:0;margin-bottom:6px;f
 <div id="ames"><div id="anume" aria-live="polite"></div><div class="sir" id="arad"></div><div class="sir" id="atip"></div><div id="abut"><button id="aas">Hear it</button><button id="asv">Save chord</button><button id="aex">Practise</button></div><button class="farab">No sound?</button><div class="sir" id="asalv"></div></div><div id="acl"></div></div>
 <dialog id="gata" aria-labelledby="hg"><h2 id="hg"></h2><div class="stele" id="gs"></div><p id="gt"></p><button class="mare" id="urm"></button><button class="mare alt" id="iar">Play again</button><button class="mare alt" id="alta">Another song</button></dialog>
 
+<script src="limbi.js"></script>
 <script src="melodii.js"></script>
 <script src="piesa.js"></script>
 <script src="ureche.js"></script>
 <script>
 {
-/* Melodiile de început sunt în melodii.js, biblioteca în piese/*.json, transformarea MIDI în piesa.js. */
+traducePagina();
+/* Textele în alte limbi sunt în limbi.js. Melodiile de început sunt în melodii.js, biblioteca în piese/*.json, transformarea MIDI în piesa.js. */
 const NIVELE=[
- ['Five keys','The hand stays in place, one finger on each key.'],
- ['The hand moves','Well-known songs with a few more keys.'],
- ['Concert pieces','More keys, and the first black keys.']];
-const GREU=[['Easy','#7bdc78'],['Medium','#ffdc45'],['Hard','#ffa24a'],['Very hard','#ff8a80']];
+ [tr('Five keys'),tr('The hand stays in place, one finger on each key.')],
+ [tr('The hand moves'),tr('Well-known songs with a few more keys.')],
+ [tr('Concert pieces'),tr('More keys, and the first black keys.')]];
+const GREU=[[tr('Easy'),'#7bdc78'],[tr('Medium'),'#ffdc45'],[tr('Hard'),'#ffa24a'],[tr('Very hard'),'#ff8a80']];
 const PC={c:0,d:2,e:4,f:5,g:7,a:9,b:11};
-const NUME={do:['Do','Re','Mi','Fa','Sol','La','Si'],c:['C','D','E','F','G','A','B'],'':Array(7).fill('')},LIT=[0,0,1,1,2,3,3,4,4,5,5,6];
+const NUME={do:LIMBA==='ru'?['До','Ре','Ми','Фа','Соль','Ля','Си']:['Do','Re','Mi','Fa','Sol','La','Si'],c:['C','D','E','F','G','A','B'],'':Array(7).fill('')},LIT=[0,0,1,1,2,3,3,4,4,5,5,6],NG=LIMBA==='ru'?.82:1; /* „Соль” are patru litere */
 /* cum se scrie nota: litera, diez sau bemol, poziția pe portativ */
 const scriere=(m,bem=[])=>{const c=m%12,n=negru(m),b=n&&bem.includes(c),l=LIT[c]+(b?1:0);return{l,al:n?(b?'b':'#'):'',st:(Math.floor(m/12)-1)*7+l}};
 const zice=(m,k)=>{const x=scriere(m,S?S.bem:[]),n=NUME[k][x.l];return n&&n+(x.al==='#'?'♯':x.al?'♭':'')};
@@ -384,7 +389,7 @@ function cheie(o){if(o.ton)return o.ton; /* Krumhansl: în ce gamă se potrivesc
  const me=h.reduce((a,b)=>a+b,0)/12;let b=[-9,0,0];for(const g of[0,1]){const mk=KS[g].reduce((a,b)=>a+b,0)/12;for(let t=0;t<12;t++){let s=0,x=0,y=0;for(let i=0;i<12;i++){const u=h[(i+t)%12]-me,v=KS[g][i]-mk;s+=u*v;x+=u*u;y+=v*v}const c=s/Math.sqrt(x*y||1);if(c>b[0])b=[c,t,g]}}
  return o.ton={t:b[1],min:b[2]}}
 const bemol=c=>({5:[10],10:[10,3],3:[10,3,8],8:[10,3,8,1],1:[10,3,8,1,6]}[c.min?(c.t+3)%12:c.t]||[]);
-const numeTon=c=>{const b=(c.min?[3,10]:[1,3,8,10]).includes(c.t),l=LIT[c.t]+(b?1:0);return NUME[mem.set.nume||'do'][l]+(negru(c.t)?b?'♭':'♯':'')+(c.min?' minor':' major')};
+const tonica=c=>{const b=(c.min?[3,10]:[1,3,8,10]).includes(c.t),l=LIT[c.t]+(b?1:0);return NUME[mem.set.nume||'do'][l]+(negru(c.t)?b?'♭':'♯':'')},numeTon=c=>tonica(c)+' '+tr(c.min?'minor':'major');
 /* varianta mai rară: câte o singură notă, pe timpii importanți */
 function rar(l,o,jos){const v=o.bpm/60,G=(o.sursa?[.25,.5,1,2,4]:o.m===6?[1,3]:[.5,1,2]).find(g=>g/v>=.4)||1,c=new Map(),cad=[];let j=0;
  for(const n of[...l].sort((a,b)=>a.t-b.t||(jos?a.m-b.m:b.m-a.m))){while(o.bare[j+1]<=n.t+.001)j++;const f=(n.t-o.bare[j])/G+.001,k=j*1000+Math.floor(f),p=(f%1<.05?100:0)+Math.min(9,n.d),u=c.get(k);if(!u||p>u.p+.001){if(u)cad.push(u.n);c.set(k,{n,p})}else cad.push(n)}
@@ -414,7 +419,7 @@ let mem={v:3,stele:{},acord:null,pasi:{},set:{unde:'pian',nume:'do',vit:'0.6',ac
 try{const x=JSON.parse(localStorage.getItem(CHEIE));if(x){if(!x.v&&x.set)delete x.set.acomp; /* înainte era pornit din start */mem.stele=x.stele||{};mem.pasi=x.pasi||{};if(!(x.v>=3)){ /* înainte erau trei stele */const c=k=>[0,1,3,5][k]||k;for(const k in mem.stele)mem.stele[k]=c(mem.stele[k]);for(const k in mem.pasi)for(const h in mem.pasi[k])mem.pasi[k][h]=c(mem.pasi[k][h])}mem.acord=x.acord??null;mem.instal=x.instal;mem.va=x.va||{};mem.ist=x.ist||[];mem.zile=x.zile||{};mem.ac=x.ac||[];if(!x.pasi&&x.set)delete x.set.degete;Object.assign(mem.set,x.set)}}catch{}
 const real=()=>mem.set.unde!=='ecran';
 const tine=()=>{try{localStorage.setItem(CHEIE,JSON.stringify(mem))}catch{}};
-const $=i=>document.getElementById(i),nume=m=>zice(m,mem.set.nume),numeSigur=m=>zice(m,mem.set.nume||'do'),cateNote=n=>n+(n===1?' note':' notes');
+const $=i=>document.getElementById(i),nume=m=>zice(m,mem.set.nume),numeSigur=m=>zice(m,mem.set.nume||'do'),cateNote=n=>cate(n,'note');
 
 /* ---------- Sunet ---------- */
 const BAZE=[24,30,36,42,48,54,57,60,63,66,69,72,75,78,81,87,93,99],brut={},buf={};let ac,iesire;
@@ -456,59 +461,59 @@ function canta(m,v=.9,dur){
  if(dur)stop(t+dur);return stop}
 
 /* ---------- Ecranul cu melodii ---------- */
-const MANA={m:'Melody',d:'Right',s:'Left',a:'Both'},facut=id=>{const p=mem.pasi[id];return p?' · learned: '+Object.keys(MANA).filter(k=>p[k]).map(k=>MANA[k].toLowerCase()).join(', '):''};
+const MANA={m:tr('Melody'),d:tr('Right'),s:tr('Left'),a:tr('Both')},facut=id=>{const p=mem.pasi[id];return p?tr(' · learned: ')+Object.keys(MANA).filter(k=>p[k]).map(k=>MANA[k].toLowerCase()).join(', '):''};
 const stele=n=>[1,2,3,4,5].map(i=>`<svg class="${i<=n?'da':''}"><use href="#stea"/></svg>`).join('');
 function rola(s){const N=s.note.slice(0,26),z0=N[N.length-1],T=z0.t+z0.d,ms=N.map(n=>n.m),a=Math.min(...ms),z=Math.max(...ms);
  return `<svg class="rola" viewBox="0 0 320 66" preserveAspectRatio="none" aria-hidden="true">${N.map(n=>`<rect x="${(12+n.t/T*296).toFixed(1)}" y="${(48-(n.m-a)/(z-a||1)*40).toFixed(1)}" width="${(n.d/T*296-2.5).toFixed(1)}" height="9" rx="3" fill="${NOTE_COL[n.m%12]}"/>`).join('')}</svg>`}
-const MEL=MELODII.map(s=>pregateste(citeste(s)));
+const MEL=MELODII.map(s=>pregateste(citeste({...s,t:TITLURI[LIMBA]?.[s.id]||s.t,by:s.by&&tr(s.by)})));
 function lista(){$('nivele').innerHTML=NIVELE.map(([h,p],i)=>`<section><h2>${h}</h2><p>${p}</p><div class="piese">${MEL.filter(s=>s.niv===i).map(s=>{const k=mem.stele[s.id]||0;
- return `<button class="piesa" data-id="${s.id}">${rola(s)}<b>${s.t}</b><small>${s.by?s.by+', ':''}${cateNote(s.note.length)}${facut(s.id)}</small><span class="stele" role="img" aria-label="${k} of 5 stars">${stele(k)}</span></button>`}).join('')}</div></section>`).join('')}
+ return `<button class="piesa" data-id="${s.id}">${rola(s)}<b>${s.t}</b><small>${s.by?s.by+', ':''}${cateNote(s.note.length)}${facut(s.id)}</small><span class="stele" role="img" aria-label="${tr('{n} of 5 stars',{n:k})}">${stele(k)}</span></button>`}).join('')}</div></section>`).join('')}
 $('nivele').onclick=e=>{const b=e.target.closest('.piesa');if(b){sunet();deschide(MEL.find(s=>s.id===b.dataset.id))}};
 
 /* ---------- Biblioteca ---------- */
 let BIB=null,filtru='pop',cat=40,ale=[];const raft=new Map(),CP=CHEIE+':piese';
 try{ale=JSON.parse(localStorage.getItem(CP))||[]}catch{}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),simplu=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-const FILTRE=[['pop','Most famous'],['0','Easy'],['1','Medium'],['2','Hard'],['3','Very hard'],['toate','All'],['mele','Mine']];
+const FILTRE=[['pop',tr('Most famous')],['0',tr('Easy')],['1',tr('Medium')],['2',tr('Hard')],['3',tr('Very hard')],['toate',tr('All')],['mele',tr('Mine')]];
 $('filtre').innerHTML=FILTRE.map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('');
-async function incarca(){if(BIB)return BIB;$('cate').textContent='Opening the library…';
- try{const x=await(await fetch('piese/index.json')).json();x.forEach(e=>e.s=simplu([e.t,e.c,e.o||'',e.u||''].join(' ')));BIB=x;
+async function incarca(){if(BIB)return BIB;$('cate').textContent=tr('Opening the library…');
+ try{const x=await(await fetch('piese/index.json')).json();x.forEach(e=>e.s=simplu([e.t,e.c,e.o||'',e.u||'',CAUTA_C[e.c.split(' ').pop()]||''].join(' ')));BIB=x;
   const c={};x.forEach(e=>c[e.c]=(c[e.c]||0)+1);$('comp').insertAdjacentHTML('beforeend',Object.keys(c).sort((a,b)=>c[b]-c[a]||a.localeCompare(b)).map(k=>`<option value="${esc(k)}">${esc(k)} (${c[k]})</option>`).join(''));return x}
- catch{$('cate').textContent='The library did not load. Check your internet connection and try again.';return null}}
+ catch{$('cate').textContent=tr('The library did not load. Check your internet connection and try again.');return null}}
 async function catalog(){if(!await incarca())return;
  const cuv=simplu($('q').value).split(/\s+/).filter(Boolean),co=$('comp').value,liber=cuv.length||co;
- const mele=ale.map(a=>({i:a.id,t:a.t,c:a.eu?'My song':'My file',g:a.g,n:a.n,s:simplu(a.t),m:1}));
+ const mele=ale.map(a=>({i:a.id,t:a.t,c:a.eu?tr('My song'):tr('My file'),g:a.g,n:a.n,s:simplu(a.t),m:1}));
  let L=filtru==='mele'?[...mele,...BIB.filter(e=>mem.stele['b'+e.i])]:[...(liber||filtru==='toate'?mele:[]),...BIB];
  if('0123'.includes(filtru))L=L.filter(e=>e.g===+filtru);else if(filtru==='pop'&&!liber)L=L.filter(e=>e.p);
  L=L.filter(e=>(!co||e.c===co)&&cuv.every(w=>e.s.includes(w)));
  $('filtre').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===filtru));
- $('cate').textContent=L.length?(L.length===1?'1 piece':L.length+' pieces')+(L.length>2&&filtru!=='mele'?', most famous first':''):filtru==='mele'&&!liber?'Pieces you have finished and files you have added appear here.':'Nothing found. Try another word or level.';
+ $('cate').textContent=L.length?cate(L.length,'piece')+(L.length>2&&filtru!=='mele'?tr(', most famous first'):''):filtru==='mele'&&!liber?tr('Pieces you have finished and files you have added appear here.'):tr('Nothing found. Try another word or level.');
  $('rez').innerHTML=L.slice(0,cat).map(e=>{const k=mem.stele[(e.m?'':'b')+e.i]||0,g=GREU[e.g];
-  return `<button class="rand" data-i="${e.i}"${e.m?' data-m="1"':''}><span><b>${esc(e.t)}</b><small>${esc(e.c)}${e.o?', '+esc(e.o):''}, ${cateNote(e.n)}${facut((e.m?'':'b')+e.i)}</small></span>${k?`<span class="stele" role="img" aria-label="${k} of 5 stars">${stele(k)}</span>`:`<span class="gr" style="--c:${g[1]}">${g[0]}</span>`}</button>`}).join('');
+  return `<button class="rand" data-i="${e.i}"${e.m?' data-m="1"':''}><span><b>${esc(e.t)}</b><small>${esc(e.c)}${e.o?', '+esc(e.o):''}, ${cateNote(e.n)}${facut((e.m?'':'b')+e.i)}</small></span>${k?`<span class="stele" role="img" aria-label="${tr('{n} of 5 stars',{n:k})}">${stele(k)}</span>`:`<span class="gr" style="--c:${g[1]}">${g[0]}</span>`}</button>`}).join('');
  $('mai').hidden=L.length<=cat}
 async function dinBiblioteca(id){const e=(await incarca()||[]).find(x=>x.i===id);if(!e)return null;
  if(!raft.has(e.k))raft.set(e.k,fetch('piese/'+e.k+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{raft.delete(e.k);return null}));
  const x=(await raft.get(e.k)||[]).find(x=>x.i===id);if(!x)return null;
- return pregateste({...despacheteaza(x),id:'b'+id,t:e.t,by:e.c,sursa:`Score: ${id[0]==='L'?'OpenScore Lieder Corpus':'Mutopia Project'+(e.y?', typeset by '+e.y:'')}, ${(e.l||'').replace('CC0-1.0','CC0 (public domain)').replace(/^PD$/,'public domain').replace(/^CC-(BY(?:-SA)?)-/,'CC $1 ')}. Simplified for this app.`})}
-const dinAle=id=>{const a=ale.find(x=>x.id===id);return a?pregateste({...despacheteaza(a.x),id,t:a.t,by:'',sursa:a.eu?'Your own song, recorded in this app.':'From a MIDI file you added.'}):null};
+ return pregateste({...despacheteaza(x),id:'b'+id,t:e.t,by:e.c,sursa:`${tr('Score: ')}${id[0]==='L'?'OpenScore Lieder Corpus':'Mutopia Project'+(e.y?tr(', typeset by ')+e.y:'')}, ${(e.l||'').replace('CC0-1.0','CC0 ('+tr('public domain')+')').replace(/^PD$/,tr('public domain')).replace(/^CC-(BY(?:-SA)?)-/,'CC $1 ')}${tr('. Simplified for this app.')}`})}
+const dinAle=id=>{const a=ale.find(x=>x.id===id);return a?pregateste({...despacheteaza(a.x),id,t:a.t,by:'',sursa:a.eu?tr('Your own song, recorded in this app.'):tr('From a MIDI file you added.')}):null};
 const gaseste=async id=>MEL.find(s=>s.id===id)||(id[0]==='b'&&await dinBiblioteca(id.slice(1)))||(id==='acorduri'?dinAcorduri():dinAle(id));
-$('rez').onclick=async e=>{const b=e.target.closest('.rand');if(!b)return;sunet();$('cate').textContent='Opening the piece…';const x=b.dataset.m?dinAle(b.dataset.i):await dinBiblioteca(b.dataset.i);if(x)deschide(x);else $('cate').textContent='The piece did not load. Check your internet connection and try again.'};
+$('rez').onclick=async e=>{const b=e.target.closest('.rand');if(!b)return;sunet();$('cate').textContent=tr('Opening the piece…');const x=b.dataset.m?dinAle(b.dataset.i):await dinBiblioteca(b.dataset.i);if(x)deschide(x);else $('cate').textContent=tr('The piece did not load. Check your internet connection and try again.')};
 $('filtre').onclick=e=>{const b=e.target.closest('button');if(b){filtru=b.dataset.k;cat=40;catalog()}};
 let ct;$('q').oninput=()=>{clearTimeout(ct);ct=setTimeout(()=>{cat=40;if(filtru==='pop'&&$('q').value)filtru='toate';catalog()},150)};$('comp').onchange=()=>{cat=40;if(filtru==='pop')filtru='toate';catalog()};$('mai').onclick=()=>{cat+=60;catalog()};
 let fila='f1';function arata(f){fila=f;$('f1').setAttribute('aria-selected',f==='f1');$('f2').setAttribute('aria-selected',f==='f2');$('nivele').hidden=f!=='f1';$('bib').hidden=f!=='f2';if(f==='f2')catalog();else lista()}
 $('f1').onclick=()=>arata('f1');$('f2').onclick=()=>arata('f2');
 $('fis').onchange=async()=>{const f=$('fis').files[0],m=$('midimsg');if(!f)return;sunet();m.hidden=true;
  try{const p=dinMidi(citesteMidi(await f.arrayBuffer()));if(p.note.length<4)throw 0;
-  const a={id:'m'+Date.now(),t:f.name.replace(/\.midi?$/i,'').replace(/[_-]+/g,' ').trim()||'My piece',x:impacheteaza(p),g:greutate(p).niv,n:p.note.length};ale.unshift(a);
-  try{localStorage.setItem(CP,JSON.stringify(ale))}catch{m.textContent='You can play the piece now, but there was no room to save it on this device.';m.hidden=false}
+  const a={id:'m'+Date.now(),t:f.name.replace(/\.midi?$/i,'').replace(/[_-]+/g,' ').trim()||tr('My piece'),x:impacheteaza(p),g:greutate(p).niv,n:p.note.length};ale.unshift(a);
+  try{localStorage.setItem(CP,JSON.stringify(ale))}catch{m.textContent=tr('You can play the piece now, but there was no room to save it on this device.');m.hidden=false}
   filtru='mele';deschide(dinAle(a.id))}
- catch{m.textContent='Could not read this file. It has to be a MIDI file (.mid) with piano notes.';m.hidden=false}
+ catch{m.textContent=tr('Could not read this file. It has to be a MIDI file (.mid) with piano notes.');m.hidden=false}
  $('fis').value=''};
 
 /* ---------- Jocul ----------
    P = pașii mâinii alese; un pas are una sau mai multe note care se apasă împreună. */
 let S=null,P=[],BG=[],parti=[],mana='d',idx=0,facute=new Set(),poz=0,prinde=0,modul='canta',iAc=0,gresite=0,greu={},totul=true,pastrat=null,ppb=80,kw=48,lat=0,cam=0,camT=0,t0=0,tz=0,zz=0,K={},T=new Map(),ultim=0,liber=0,raf=0,gresAcum=0,scroll=0,tPas=0,treaz=null;
-const FARA='The microphone is off: turn it on with the red button, or tap the screen after each note.',ape=new Map();
+const FARA=tr('The microphone is off: turn it on with the red button, or tap the screen after each note.'),ape=new Map();
 
 function pasii(o,m){ /* împarte piesa: ce cântă copilul (P) și ce rămâne pentru acompaniament (BG) */
  const c=[],bg=[...o.x],ia=(l,h)=>l.forEach(n=>c.push({t:n.t,d:n.d,m:n.m,h}));
@@ -523,32 +528,32 @@ function pasii(o,m){ /* împarte piesa: ce cântă copilul (P) și ce rămâne p
 const vaP=()=>mem.va[S0.id]||{};let S0=null;
 function deschide(o,la=0,m){if(!o)return;S0=o;S=varianta(o,vaP().g??implicit(o),vaP().k||0);o=S;scroll=document.scrollingElement.scrollTop;const st=mem.pasi[cheiaP()]||{};
  mana=o.moduri.includes(m)?m:o.moduri.find(k=>!st[k])||o.moduri[o.moduri.length-1];
- $('home').hidden=true;$('play').hidden=false;$('titlu').textContent=(micOn?'Listening · ':'')+S.t;clearTimeout(tacere);$('sursa').hidden=!S.sursa;$('sursa').textContent=S.sursa||'';
+ $('home').hidden=true;$('play').hidden=false;$('titlu').textContent=(micOn?tr('Listening')+' · ':'')+S.t;clearTimeout(tacere);$('sursa').hidden=!S.sursa;$('sursa').textContent=S.sursa||'';
  pregatesteMana(la);cancelAnimationFrame(raf);ultim=performance.now();raf=requestAnimationFrame(cadru);
  try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(w=>treaz=w).catch(()=>{})}catch{}
  if(mem.set.unde==='pian'&&!micOn&&!faraMic)pregatire();if(mem.set.unde==='midi')pornesteMidi()}
 const cheiaP=()=>S.id+(S.niv===implicit(S0)?'':'~'+S.niv);
 function schimbaVar(d){const v={...vaP(),...d};if(v.g===implicit(S0))delete v.g;if(!v.k)delete v.k;if(Object.keys(v).length)mem.va[S0.id]=v;else delete mem.va[S0.id];tine();inchideSes();
  const t=P[idx]&&idx?P[idx].t:-1;S=varianta(S0,v.g??implicit(S0),v.k||0);if(!S.moduri.includes(mana))mana='d';pregatesteMana();if(t>0){const i=P.findIndex(s=>s.t>=t-.01);if(i>0){dela(i);cam=camT}}optiuni()}
-function optiuni(){const T=trepte(S0),NM=S0.sursa?['Easy','Medium','Original']:['Easy','Original','With chords'],[lo,hi]=limite(S0);
+function optiuni(){const T=trepte(S0),NM=(S0.sursa?['Easy','Medium','Original']:['Easy','Original','With chords']).map(x=>tr(x)),[lo,hi]=limite(S0);
  $('fgreu').hidden=T.length<2;chipuri();$('greual').innerHTML=T.map(([g])=>`<label><input type="radio" name="greu" value="${g}"${g===S.niv?' checked':''}><span>${NM[g]}</span></label>`).join('');$('greual').querySelectorAll('input').forEach(i=>i.onchange=()=>schimbaVar({g:+i.value}));
  $('greuinfo').textContent=T.length<2?'':T.map(([g,n])=>`${NM[g]}: ${cateNote(n)}`).join(' · ');
- $('tnume').textContent=numeTon(S.ton);$('torig').disabled=!S.k;const u=albe();$('talb').disabled=u===S.k;$('tminus').disabled=S.k<=Math.max(-6,lo);$('tplus').disabled=S.k>=Math.min(6,hi);$('sterge').hidden=!ale.some(a=>a.id===S.id);$('sterge').textContent='Delete this song';delete $('sterge').dataset.x}
+ $('tnume').textContent=numeTon(S.ton);$('torig').disabled=!S.k;const u=albe();$('talb').disabled=u===S.k;$('tminus').disabled=S.k<=Math.max(-6,lo);$('tplus').disabled=S.k>=Math.min(6,hi);$('sterge').hidden=!ale.some(a=>a.id===S.id);$('sterge').textContent=tr('Delete this song');delete $('sterge').dataset.x}
 /* fiecare opțiune, scrisă cu numele ei și cu valoarea de acum; o atingere o schimbă */
-const VIT=[['0.6','Slow'],['0.8','Medium'],['1','Normal']];
-function chipuri(){if(!S0)return;const T=trepte(S0),NM=S0.sursa?['Easy','Medium','Original']:['Easy','Original','With chords'],o=(k,t,v,da)=>`<button data-o="${k}"${da?' class="da"':''}>${t}: <b>${v}</b></button>`,b=x=>x?'On':'Off';
- $('opt').innerHTML=o('vit','Speed',VIT.find(v=>v[0]===mem.set.vit)[1])+(T.length>1?o('greu','Level',NM[S.niv],S.niv!==implicit(S0)):'')+o('ton','Key',numeTon(S.ton),S.k)+o('tinut','Hold notes',b(mem.set.tinut))+o('nume','Names',{do:'Do Re Mi',c:'C D E','':'None'}[mem.set.nume])+o('portativ','Sheet music',b(mem.set.portativ),mem.set.portativ)+(mem.set.unde!=='pian'?o('acomp','Accompaniment',b(mem.set.acomp),mem.set.acomp):'')+(S0.deg?o('degete','Finger numbers',b(mem.set.degete)):'')+'<button data-o="tot">All settings</button>'}
+const VIT=[['0.6',tr('Slow')],['0.8',tr('Medium')],['1',tr('Normal')]];
+function chipuri(){if(!S0)return;const T=trepte(S0),NM=(S0.sursa?['Easy','Medium','Original']:['Easy','Original','With chords']).map(x=>tr(x)),o=(k,t,v,da)=>`<button data-o="${k}"${da?' class="da"':''}>${t}: <b>${v}</b></button>`,b=x=>tr(x?'On':'Off');
+ $('opt').innerHTML=o('vit',tr('Speed'),VIT.find(v=>v[0]===mem.set.vit)[1])+(T.length>1?o('greu',tr('Level'),NM[S.niv],S.niv!==implicit(S0)):'')+o('ton',tr('Key'),numeTon(S.ton),S.k)+o('tinut',tr('Hold notes'),b(mem.set.tinut))+o('nume',tr('Names'),{do:tr('Do Re Mi'),c:'C D E','':tr('None')}[mem.set.nume])+o('portativ',tr('Sheet music'),b(mem.set.portativ),mem.set.portativ)+(mem.set.unde!=='pian'?o('acomp',tr('Accompaniment'),b(mem.set.acomp),mem.set.acomp):'')+(S0.deg?o('degete',tr('Finger numbers'),b(mem.set.degete)):'')+'<button data-o="tot">'+tr('All settings')+'</button>'}
 $('opt').onclick=e=>{const q=e.target.closest('button');if(!q)return;if(modul==='asculta')asculta(false);const k=q.dataset.o,x=$('opt').scrollLeft,urm=(l,v)=>l[(l.indexOf(v)+1)%l.length];
  if(k==='ton'||k==='tot')return $('rotita').onclick();if(k==='vit')mem.set.vit=urm(VIT.map(v=>v[0]),mem.set.vit);else if(k==='nume')mem.set.nume=urm(['do','c',''],mem.set.nume);else if(k==='greu'){schimbaVar({g:urm(trepte(S0).map(t=>t[0]),S.niv)});$('opt').scrollLeft=x;return}else if(k==='acomp')fundal(!mem.set.acomp);else mem.set[k]=!mem.set[k];
  document.querySelectorAll('.alege[data-k] input').forEach(i=>i.checked=i.value===mem.set[i.closest('.alege').dataset.k]);for(const c of['portativ','degete','tinut'])$(c).checked=mem.set[c];schimbat();chipuri();$('opt').scrollLeft=x};
 function albe(){const l=[...S0.note,...S0.dr,...S0.st],[lo,hi]=limite(S0);let b=[1e9,0];for(const k of[0,-1,1,-2,2,-3,3,-4,4,-5,5,-6,6]){if(k<lo||k>hi)continue;const n=l.filter(q=>negru(q.m+k)).length;if(n<b[0])b=[n,k]}return b[1]}
 $('tminus').onclick=()=>schimbaVar({k:S.k-1});$('tplus').onclick=()=>schimbaVar({k:S.k+1});$('torig').onclick=()=>schimbaVar({k:0});$('talb').onclick=()=>schimbaVar({k:albe()});
-$('sterge').onclick=()=>{const b=$('sterge');if(!b.dataset.x){b.dataset.x=1;b.textContent='Tap again to delete it for good';return}const id=S.id;ale=ale.filter(a=>a.id!==id);try{localStorage.setItem(CP,JSON.stringify(ale))}catch{}for(const o of[mem.stele,mem.va])delete o[id];for(const k in mem.pasi)if(k===id||k.startsWith(id+'~'))delete mem.pasi[k];tine();$('setari').close();filtru='mele';acasa();arata('f2')};
+$('sterge').onclick=()=>{const b=$('sterge');if(!b.dataset.x){b.dataset.x=1;b.textContent=tr('Tap again to delete it for good');return}const id=S.id;ale=ale.filter(a=>a.id!==id);try{localStorage.setItem(CP,JSON.stringify(ale))}catch{}for(const o of[mem.stele,mem.va])delete o[id];for(const k in mem.pasi)if(k===id||k.startsWith(id+'~'))delete mem.pasi[k];tine();$('setari').close();filtru='mele';acasa();arata('f2')};
 function pregatesteMana(la=0){chipuri();[P,BG]=pasii(S,mana);
  parti=[];for(const t of S.pt){const i=P.findIndex(s=>s.t>=t-.001);if(i>=0&&i!==parti[parti.length-1])parti.push(i)}parti[0]=0;
  $('maini').innerHTML=S.moduri.map(k=>`<button data-m="${k}" aria-pressed="${k===mana}">${MANA[k]}</button>`).join('');$('maini').hidden=S.moduri.length<2;
  $('fundal').hidden=mem.set.unde==='pian';butonMic();butonMidi();
- $('parti').innerHTML=parti.map((_,i)=>`<button data-i="${i}" aria-label="Start from part ${i+1}"><i></i></button>`).join('');
+ $('parti').innerHTML=parti.map((_,i)=>`<button data-i="${i}" aria-label="${tr('Start from part {n}',{n:i+1})}"><i></i></button>`).join('');
  aseaza();dela(la<P.length?la:0);cam=camT}
 addEventListener('pagehide',()=>inchideSes());
 function schimbaMana(k){inchideSes();mana=k;pregatesteMana()}
@@ -571,7 +576,7 @@ function aseaza(){ /* clapele, după mărimea ecranului și întinderea piesei *
  $('harta').toggleAttribute('hidden',!pian);
  K={};let i=0,ch='',co='';const bw=kw*.62;
  for(let m=a;m<=z;m++){const n=negru(m),x=n?i*kw-bw/2:i*kw,w=n?bw:kw;if(!n)i++;K[m]={x:x+w/2,w,n};
-  ch+=`<button class="clapa${n?' n':''}" data-m="${m}" aria-label="${numeSigur(m)}, octave ${Math.floor(m/12)-4}" style="--c:${NOTE_COL[m%12]};left:${x+(n?0:1)}px;width:${w-(n?0:2)}px">${n||!mem.set.nume||kw<19?'':`<span${kw<34?' style="width:calc(100% - 3px);margin-bottom:9px"':''}>${nume(m)}</span>`}</button>`;
+  ch+=`<button class="clapa${n?' n':''}" data-m="${m}" aria-label="${numeSigur(m)}, ${tr('octave {n}',{n:Math.floor(m/12)-4})}" style="--c:${NOTE_COL[m%12]};left:${x+(n?0:1)}px;width:${w-(n?0:2)}px">${n||!mem.set.nume||kw<19?'':`<span${kw<34?' style="width:calc(100% - 3px);margin-bottom:9px"':''}>${nume(m)}</span>`}</button>`;
   co+=`<div class="col${n?' n':''}" style="left:${x}px;width:${w}px"></div>`}
  const cw=Math.min(66,Math.max(26,kw*.92),kh*.3),pas=id=>`<div id="${id}" style="width:${cw}px;height:${cw}px" hidden><svg><use href="#cip"/></svg></div>`;
  $('clape').innerHTML=`<div id="claviatura" style="width:${lat}px">${ch}${pas('lia')}${pas('pasare')}</div>`;$('coloane').innerHTML=co;
@@ -580,10 +585,10 @@ function aseaza(){ /* clapele, după mărimea ecranului și întinderea piesei *
  ppb=Math.min(Math.max(lh/(5*Math.max(1,S.sursa?S.bpm/110:1)),(scund?31:36)/mic),Math.max(lh/(scund?1.25:2),60)/(S.sursa&&mic<.2?.6:1));$('drum').style.width=lat+'px';
  if(pian){let h='',w=0;for(const b of[0,1])for(let m=21,k=0;m<=108;m++){const n=negru(m);if(!n)k++;if(n!==!!b)continue;h+=n?`<rect class="b" data-m="${m}" x="${k*10-3}" width="6" height="14"/>`:`<rect class="a" data-m="${m}" x="${(k-1)*10+.6}" width="8.800" height="24"/>`}
   $('harta').innerHTML=h+'<circle cx="235" cy="20" r="2.600" fill="#d8293f"/>'}
- const hint=$('indiciu');hint.textContent=W<H&&kw<20?'Turn the phone sideways to see all the keys clearly.':pian&&faraMic&&mem.set.unde==='pian'?FARA:pian?`Put your ${mana==='a'?'hands':'hand'} on the coloured keys. The red dot above is middle ${numeSigur(60)}.`:''}
+ const hint=$('indiciu');hint.textContent=W<H&&kw<20?tr('Turn the phone sideways to see all the keys clearly.'):pian&&faraMic&&mem.set.unde==='pian'?FARA:pian?tr(mana==='a'?'Put your hands on the coloured keys. The red dot above is middle {n}.':'Put your hand on the coloured keys. The red dot above is middle {n}.',{n:numeSigur(60)}):''}
 
 function umple(){ /* desenează doar notele din apropiere, ca să meargă fluid și la piesele lungi */
- const vis=$('banda').clientHeight/ppb,fs=Math.min(30,Math.max(15,kw*.42));t0=poz;tz=poz+2.3*vis;
+ const vis=$('banda').clientHeight/ppb,fs=Math.min(30,Math.max(15,kw*.42))*NG;t0=poz;tz=poz+2.3*vis;
  let a=idx;while(a>0&&idx-a<24&&P[a-1].t+P[a-1].d>poz-.1)a--;let z=a;while(z<P.length&&(P[z].t<tz||z<idx+2))z++;zz=z;
  const L=P.slice(a,z),Hs=(tz-t0)*ppb,y=t=>(t-t0)*ppb;let h='';
  const drum=(x,f)=>{const q=L.map(s=>{const l=s.n.filter(n=>n.h===x);return l.length?`${K[f(...l.map(n=>n.m))].x},${Hs-y(s.t)-14}`:''}).filter(Boolean);return q.length>1?`<polyline points="${q.join(' ')}" fill="none" stroke="#fffdf7" stroke-opacity=".5" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round"/>`:''};
@@ -614,12 +619,12 @@ function ridica(m,ts=performance.now(),la=ts-intarz()){const k=tin.get(m),s=P[id
  /* ridicată prea devreme: nota nu se ia în calcul */
  if(!scurte++)gresite++;greu[m]=(greu[m]||0)+1;const l=micOn?[...facute]:[m];for(const x of l){facute.delete(x);tin.delete(x);const e=K[x].el;e.classList.remove('tinut','facut');e.classList.add('tinta');for(const b of T.get(idx)||[])if(+b.dataset.m===x)b.classList.remove('tine','gata')}
  iAc=BG.findIndex(a=>a.t>=s.t-.001);if(iAc<0)iAc=BG.length;for(const id of['pasare','lia']){const p=$(id);if(!p||p.classList.contains('odihna'))continue;p.classList.remove('sus','nu');void p.offsetWidth;p.classList.add('nu')}
- spune('Hold '+numeSigur(m)+' longer');liber=0;tPas=performance.now();if(micOn)ureche.asteapta(s.n.map(n=>n.m),tcad||performance.now(),true,true)}
+ spune(tr('Hold {n} longer',{n:numeSigur(m)}));liber=0;tPas=performance.now();if(micOn)ureche.asteapta(s.n.map(n=>n.m),tcad||performance.now(),true,true)}
 
 function dela(i){tin=new Map();scurte=0;asezat=false;idx=i;facute=new Set();poz=P[i].t-(i?1:1.8);prinde=-9;totul=i===0;if(!i){gresite=0;greu={}}gresAcum=0;
  iAc=BG.findIndex(a=>a.t>=P[i].t-.001);if(iAc<0)iAc=BG.length;umple();acum()}
 
-function spune(t){if($('zi').textContent!==t)$('zi').textContent=t}
+function spune(t){const z=$('zi');if(z.textContent!==t){z.textContent=t;z.classList.toggle('lung',t.length>14)}}
 const lipsa=()=>P[idx].n.filter(n=>!facute.has(n.m)),insira=l=>[...l].sort((a,b)=>a.m-b.m).map(n=>numeSigur(n.m)).join(' + ');
 function acum(){ /* arată ce e de cântat */
  document.querySelectorAll('.tinta,.ajuta,.acum,.facut,.tinut').forEach(e=>e.classList.remove('tinta','ajuta','acum','facut','tinut'));liber=0;
@@ -632,13 +637,13 @@ function acum(){ /* arată ce e de cântat */
  for(const[id,h,f]of[['pasare','d',Math.max],['lia','s',Math.min]]){const l=s.n.filter(n=>n.h===h),p=$(id);if(!l.length){p.classList.add('odihna');continue}p.classList.remove('odihna');
   const m=f(...l.map(n=>n.m)),k=K[m],cw=parseFloat(p.style.width),kh=$('clape').clientHeight,fz=Math.min(24,Math.max(10,kw*.36)),jos=k.n?kh*.42+10:mem.set.nume&&kw>=19?fz*1.15+(kw<34?15:26):16;p.hidden=false;
   p.style.transform=`translate(${Math.min(Math.max(k.x-cw/2+(k.n?0:((K[m-1]?.n?1:0)-(K[m+1]?.n?1:0))*kw*.155),0),lat-cw)}px,${-jos}px)`;p.classList.remove('sus','nu');void p.offsetWidth;p.classList.add('sus')}
- if(modul==='canta'){spune(s.n.length>1?insira(s.n):(pian?'Play ':'Tap ')+numeSigur(s.n[0].m));if(micOn){ureche.asteapta(s.n.map(n=>n.m),tcad||performance.now(),asezat);ureche.urmeaza(P[idx+1]?P[idx+1].n.map(n=>n.m):[])}}
+ if(modul==='canta'){spune(s.n.length>1?insira(s.n):tr(pian?'Play {n}':'Tap {n}',{n:numeSigur(s.n[0].m)}));if(micOn){ureche.asteapta(s.n.map(n=>n.m),tcad||performance.now(),asezat);ureche.urmeaza(P[idx+1]?P[idx+1].n.map(n=>n.m):[])}}
  if(!$('port').hasAttribute('hidden'))portativ()}
 
 function nota(m,t0=performance.now()){ /* o notă bună din pasul de acum */
  const s=P[idx],n=s&&s.n.find(n=>n.m===m);if(!n||facute.has(m))return;facute.add(m);gresAcum=0;const need=nevoie(n);if(need)tin.set(m,{t0,need,ok:false});
  for(const e of T.get(idx)||[])if(+e.dataset.m===m)e.classList.add(need?'tine':'gata');K[m].el.classList.remove('tinta','ajuta');K[m].el.classList.add(need?'tinut':'facut');
- if(pasGata())gataPas();else spune(facute.size<s.n.length?'Now '+insira(lipsa()):'Hold '+insira(s.n.filter(n=>tin.has(n.m)&&!tin.get(n.m).ok)))}
+ if(pasGata())gataPas();else spune(facute.size<s.n.length?tr('Now {n}',{n:insira(lipsa())}):tr('Hold {n}',{n:insira(s.n.filter(n=>tin.has(n.m)&&!tin.get(n.m).ok))}))}
 let ses={n:0,s:0,l:0};const zi0=(d=new Date)=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 function inchideSes(k=0){if(ses.n>=4&&S){mem.ist.unshift({d:Date.now(),id:S.id,t:S.t,h:mana,k,g:gresite,n:ses.n,s:Math.round(ses.s)});if(mem.ist.length>300)mem.ist.length=300;const z=mem.zile[zi0()]||(mem.zile[zi0()]={s:0,n:0});z.s+=Math.round(ses.s);z.n+=ses.n;tine()}ses={n:0,s:0,l:0}}
 function gataPas(){{const a=performance.now();if(ses.l)ses.s+=Math.min(12,(a-ses.l)/1000);ses.l=a;ses.n+=P[idx].n.length}const s=P[idx];for(const e of T.get(idx)||[]){e.classList.remove('acum');if(e.classList.contains('leg'))e.hidden=true;else e.classList.add('gata')}
@@ -647,7 +652,7 @@ function totPasul(){tin=new Map();for(const n of P[idx].n)facute.add(n.m);gataPa
 function gresit(m){const s=P[idx];if(!s)return;gresAcum++;gresite++;const l=lipsa();for(const n of l)greu[n.m]=(greu[n.m]||0)+1;
  const k=K[m];if(k){k.el.classList.remove('gresit');void k.el.offsetWidth;k.el.classList.add('gresit');setTimeout(()=>k.el.classList.remove('gresit'),300)}
  for(const id of['pasare','lia']){const p=$(id);if(p.classList.contains('odihna'))continue;p.classList.remove('sus','nu');void p.offsetWidth;p.classList.add('nu')}
- const n=l[0];spune(l.length===1&&m>0?(n.m>m?`Find ${numeSigur(n.m)} →`:`← Find ${numeSigur(n.m)}`):'Find '+insira(l));if(gresAcum>1)for(const n of l)K[n.m].el.classList.add('ajuta')}
+ const n=l[0];spune(l.length===1&&m>0?(n.m>m?tr('Find {n}',{n:numeSigur(n.m)})+' →':'← '+tr('Find {n}',{n:numeSigur(n.m)})):tr('Find {n}',{n:insira(l)}));if(gresAcum>1)for(const n of l)K[n.m].el.classList.add('ajuta')}
 function apasa(m){const s=P[idx];if(modul!=='canta'||!s)return;if(s.n.some(n=>n.m===m))nota(m);
  else if(seTine()!==null&&P[idx+1]?.n.some(n=>n.m===m)){const l=[...tin].find(([,k])=>!k.ok);if(l)ridica(l[0])} /* a trecut prea repede la nota următoare */
  else gresit(m)}
@@ -667,7 +672,7 @@ function cadru(ts){raf=requestAnimationFrame(cadru);tcad=ts;const dt=Math.min(.0
   else if(poz<prinde)poz=Math.min(prinde,poz+Math.max(v,(prinde-poz)*14)*dt);
   else{poz=Math.min(tinta,poz+v*dt);if(poz>prinde)acomp(n?Math.min(poz,tinta-.01):poz)}
   if(n&&h===null&&poz>=tinta){liber+=dt;if(liber>6)for(const x of lipsa())K[x.m].el.classList.add('ajuta');
-   if(liber>9&&micOn&&!$('zi').dataset.a){$('zi').dataset.a=1;spune('Can’t hear you? Tap here')}}
+   if(liber>9&&micOn&&!$('zi').dataset.a){$('zi').dataset.a=1;spune(tr('Can’t hear you? Tap here'))}}
   if(!liber)delete $('zi').dataset.a;
   if(!n&&poz>=S.sf&&!$('gata').open)final();
   if(micOn&&n)aude(ts)}
@@ -676,17 +681,17 @@ function cadru(ts){raf=requestAnimationFrame(cadru);tcad=ts;const dt=Math.min(.0
  $('drum').style.transform=`translate3d(${-cam}px,${(poz-t0)*ppb}px,0)`;$('coloane').style.transform=$('claviatura').style.transform=`translate3d(${-cam}px,0,0)`}
 
 function asculta(da){ /* demonstrație; la oprire revine exact unde era copilul */
- if(da){pastrat={idx:idx<P.length?idx:0,gresite,greu,totul};modul='asculta';dela(parti.filter(p=>p<=pastrat.idx).pop());spune('Listen and watch')}
+ if(da){pastrat={idx:idx<P.length?idx:0,gresite,greu,totul};modul='asculta';dela(parti.filter(p=>p<=pastrat.idx).pop());spune(tr('Listen and watch'))}
  else{modul='canta';liniste=performance.now()+500;dela(pastrat.idx);({gresite,greu,totul}=pastrat)}
- $('asc').setAttribute('aria-pressed',da);$('asc').lastElementChild.textContent=da?'Stop':'Listen';$('asc').setAttribute('aria-label',da?'Stop':'Listen')}
-const PAS={d:'Now the right hand',s:'Now the left hand',a:'Now both hands',m:'Now the melody'};
+ $('asc').setAttribute('aria-pressed',da);$('asc').lastElementChild.textContent=tr(da?'Stop':'Listen');$('asc').setAttribute('aria-label',tr(da?'Stop':'Listen'))}
+const PAS={d:tr('Now the right hand'),s:tr('Now the left hand'),a:tr('Now both hands'),m:tr('Now the melody')};
 function final(){const N=P.length,r=gresite/N,k=r<=.05?5:r<=.12?4:r<=.25?3:r<=.4?2:1;
  if(totul){mem.stele[S.id]=Math.max(mem.stele[S.id]||0,k);const c=cheiaP(),p=mem.pasi[c]||(mem.pasi[c]={});p[mana]=Math.max(p[mana]||0,k);tine()}
  inchideSes(k);
  const g=Object.entries(greu).sort((a,b)=>b[1]-a[1]).slice(0,2).map(([m])=>numeSigur(+m)),nt=P.reduce((a,s)=>a+s.n.length,0);
- $('hg').textContent=k===5?'Wonderful!':k===4?'Very good!':'Well done, you finished!';$('gs').innerHTML=stele(k);$('gs').setAttribute('role','img');$('gs').setAttribute('aria-label',k+' of 5 stars');
- $('gt').textContent=`${MANA[mana]}: ${cateNote(nt)}, ${gresite?(gresite===1?'1 mistake':gresite+' mistakes')+`. Practise: ${g.join(' and ')}.`:'no mistakes.'}`;
- const u=S.moduri[S.moduri.indexOf(mana)+1];$('urm').textContent=u?PAS[u]:'Another song';$('urm').dataset.m=u||'';$('alta').hidden=!u;
+ $('hg').textContent=tr(k===5?'Wonderful!':k===4?'Very good!':'Well done, you finished!');$('gs').innerHTML=stele(k);$('gs').setAttribute('role','img');$('gs').setAttribute('aria-label',tr('{n} of 5 stars',{n:k}));
+ $('gt').textContent=`${MANA[mana]}: ${cateNote(nt)}, ${gresite?cate(gresite,'mistake')+'. '+tr('Practise: {n}.',{n:g.join(tr(' and '))}):tr('no mistakes.')}`;
+ const u=S.moduri[S.moduri.indexOf(mana)+1];$('urm').textContent=u?PAS[u]:tr('Another song');$('urm').dataset.m=u||'';$('alta').hidden=!u;
  $('gata').showModal()}
 
 /* ---------- Portativ ---------- */
@@ -731,15 +736,15 @@ async function pornesteMic(){micCere=true;modAudio('play-and-record');sunet();
   const AC=window.AudioContext||window.webkitAudioContext;acMic=new AC();if(acMic.state!=='running')acMic.resume().catch(()=>{});
   an=acMic.createAnalyser();an.fftSize=UN;an.smoothingTimeConstant=0;mb=new Float32Array(UN);sursaMic=acMic.createMediaStreamSource(flux);const mut=acMic.createGain();mut.gain.value=0;sursaMic.connect(an);an.connect(mut);mut.connect(acMic.destination)}
  catch(e){oprireMic();aratEroare(e);return false}
- ureche=new Ureche(acMic.sampleRate);ureche.acord=mem.acord||0;micOn=true;micCere=false;faraMic=false;blocat=false;$('umsg').hidden=true;$('uintro').hidden=false;$('umic').textContent='Turn on the microphone';flux.getAudioTracks()[0].onended=pierdut;butonMic();if(S)$('titlu').textContent='Listening · '+S.t;return true}
+ ureche=new Ureche(acMic.sampleRate);ureche.acord=mem.acord||0;micOn=true;micCere=false;faraMic=false;blocat=false;$('umsg').hidden=true;$('uintro').hidden=false;$('umic').textContent=tr('Turn on the microphone');flux.getAudioTracks()[0].onended=pierdut;butonMic();if(S)$('titlu').textContent=tr('Listening')+' · '+S.t;return true}
 let sursaMic=null;
 function aratEroare(e){const n=(e&&e.name)||'Error',refuz=n==='NotAllowedError'||n==='SecurityError';blocat=refuz;$('umsg').hidden=false;$('uintro').hidden=true;
- $('uapp').hidden=!INAPP;$('usaf').hidden=INAPP||!refuz;$('ualt').hidden=INAPP||refuz;$('udet').textContent='Details: '+n+(e&&e.message?', '+e.message:'')+' (version '+VERS+')';
- if(INAPP)blocat=true;$('umic').textContent=INAPP?'Copy link':refuz?'Reload':'Try again';butonMic()}
+ $('uapp').hidden=!INAPP;$('usaf').hidden=INAPP||!refuz;$('ualt').hidden=INAPP||refuz;$('udet').textContent=tr('Details: ')+n+(e&&e.message?', '+e.message:'')+' ('+tr('version')+' '+VERS+')';
+ if(INAPP)blocat=true;$('umic').textContent=tr(INAPP?'Copy link':refuz?'Reload':'Try again');butonMic()}
 let blocat=false;
 /* în aplicația Claude pagina rulează într-un cadru fără Safari, unde microfonul nu e permis */
-const VERS='27.12.2026, 23:32',UA=navigator.userAgent,INAPP=!navigator.requestMIDIAccess&&/iPhone|iPad|Macintosh/.test(UA)&&/AppleWebKit/.test(UA)&&!/Safari\/|Chrome\//.test(UA)&&!navigator.standalone,WEB=/github\.io$|^localhost$/.test(location.hostname)&&self===top,LINK=WEB?location.origin+location.pathname:'https://claude.ai/artifact/PuJxW9yXZJ9GcehcuMsypN';
-function butonMic(){const b=$('micb');b.hidden=mem.set.unde!=='pian';b.classList.toggle('oprit',!micOn);b.setAttribute('aria-label',micOn?'The microphone is on. Turn it off':'Turn on the microphone')}
+const VERS='28.12.2026, 06:57',UA=navigator.userAgent,INAPP=!navigator.requestMIDIAccess&&/iPhone|iPad|Macintosh/.test(UA)&&/AppleWebKit/.test(UA)&&!/Safari\/|Chrome\//.test(UA)&&!navigator.standalone,WEB=/github\.io$|^localhost$/.test(location.hostname)&&self===top,LINK=WEB?location.origin+location.pathname:'https://claude.ai/artifact/PuJxW9yXZJ9GcehcuMsypN';
+function butonMic(){const b=$('micb');b.hidden=mem.set.unde!=='pian';b.classList.toggle('oprit',!micOn);b.setAttribute('aria-label',tr(micOn?'The microphone is on. Turn it off':'Turn on the microphone'))}
 /* iPhone-ul taie microfonul când aplicația se închide; la revenire se cere din nou */
 function pierdut(){if(!micOn)return;opresteMic();if(S&&mem.set.unde==='pian'&&!document.hidden)pregatire()}
 function oprireMic(){if(flux)flux.getTracks().forEach(t=>{t.onended=null;t.stop()});if(acMic)acMic.close().catch(()=>{});flux=an=sursaMic=acMic=null;micOn=micCere=false;modAudio('playback');inchideSunet()}
@@ -751,40 +756,40 @@ async function pregatire(){$('umsg').hidden=!blocat;$('uintro').hidden=blocat;
  $('u1').hidden=false;$('u2').hidden=true;$('ureche').open||$('ureche').showModal()}
 $('micb').onclick=()=>{if(micOn){opresteMic();$('ufara').onclick()}else{faraMic=false;pregatire()}};
 $('umic').onclick=async()=>{
- if(blocat&&INAPP){let da=false;try{await navigator.clipboard.writeText(LINK);da=true}catch{}$('umic').textContent=da?'Link copied. Now open Safari':'Press and hold the link to copy it';$('ulink').textContent=LINK;$('ulink').hidden=false;return}
+ if(blocat&&INAPP){let da=false;try{await navigator.clipboard.writeText(LINK);da=true}catch{}$('umic').textContent=tr(da?'Link copied. Now open Safari':'Press and hold the link to copy it');$('ulink').textContent=LINK;$('ulink').hidden=false;return}
  if(blocat){try{sessionStorage.setItem('pian-reia',JSON.stringify({id:S&&S.id,mod:mana,idx,f:fila,t:Date.now()}))}catch{}location.reload();return}
  $('umic').disabled=true;const da=await pornesteMic();$('umic').disabled=false;if(da){if(mem.acord===null)regleaza();else{$('ureche').close();acum()}}};
 $('ufara').onclick=()=>{faraMic=true;$('ureche').close();$('indiciu').textContent=FARA;if(S){acum();$('indiciu').hidden=false}};
 $('ureche').addEventListener('cancel',e=>{e.preventDefault();if(micOn){mem.acord=mem.acord??0;gataReglaj()}else $('ufara').onclick()});
-function regleaza(){$('u1').hidden=true;$('u2').hidden=false;$('ureche').open||$('ureche').showModal();document.querySelectorAll('.do').forEach(e=>e.textContent=numeSigur(60));$('aud').textContent='Listening…';const v=[];let bun=0,fond=0,t0=performance.now(),tv=0,auzit=0,max=-99;cancelAnimationFrame(reg);
+function regleaza(){$('u1').hidden=true;$('u2').hidden=false;$('ureche').open||$('ureche').showModal();document.querySelectorAll('.do').forEach(e=>e.textContent=numeSigur(60));$('aud').textContent=tr('Listening…');const v=[];let bun=0,fond=0,t0=performance.now(),tv=0,auzit=0,max=-99;cancelAnimationFrame(reg);
  (function pas(){if(!an)return;reg=requestAnimationFrame(pas);an.getFloatTimeDomainData(mb);let s=0;for(let i=UN-1024;i<UN;i++)s+=mb[i]*mb[i];const rms=Math.sqrt(s/1024);const ts=performance.now(),db=20*Math.log10(rms+1e-6);
   /* fără praguri fixe de volum: iPad-ul aude pianul de vreo 30 de ori mai încet decât un telefon. Contează cât de clară e nota */
   $('nivel').firstChild.style.transform=`scaleX(${Math.max(0,Math.min(1,(db+82)/62))})`;if(bun)return;fond=fond?Math.min(rms,fond*1.0005):rms;max=Math.max(max,db);
   const[t,c]=rms>2e-5?inaltime(mb.subarray(UN-2048),acMic.sampleRate):[0,0];
-  if(ts-tv>300){tv=ts;$('aud2').textContent=`Volume ${Math.round(db)} dB, peak ${Math.round(max)}${c>.8?', note '+numeSigur(Math.round(t)):''}`}
-  if(!auzit&&ts-t0>9000){auzit=1;$('aud').textContent=max<-75?'I can’t hear the piano. Turn it up or bring the screen closer.':`Press ${numeSigur(60)} and hold it for a second.`}
+  if(ts-tv>300){tv=ts;$('aud2').textContent=tr('Volume {a} dB, peak {b}',{a:Math.round(db),b:Math.round(max)})+(c>.8?tr(', note ')+numeSigur(Math.round(t)):'')}
+  if(!auzit&&ts-t0>9000){auzit=1;$('aud').textContent=max<-75?tr('I can’t hear the piano. Turn it up or bring the screen closer.'):tr('Press {n} and hold it for a second.',{n:numeSigur(60)})}
   if(c<.88||(Math.abs(t-60)>1.3&&rms<3*fond)){v.length=0;return}
   if(v.length&&Math.abs(v[v.length-1]-t)>.3)v.length=0;v.push(t);if(v.length<9)return;auzit=1;
   const m=[...v].sort((a,b)=>a-b)[v.length>>1],oc=Math.round((m-60)/12)*12;
-  if(Math.abs(m-60)<1.3){bun=1;mem.acord=Math.round((m-60)*100);tine();$('aud').textContent='I can hear you!';setTimeout(gataReglaj,900)}
-  else if(Math.abs(m-60-oc)<.7)$('aud').textContent=`That is a different ${numeSigur(60)}. Middle ${numeSigur(60)} is further ${oc>0?'left':'right'}.`;
-  else $('aud').textContent=`I hear ${numeSigur(Math.round(m))}. Middle ${numeSigur(60)} is further ${m>60?'left':'right'}.`;v.length=0})()}
+  if(Math.abs(m-60)<1.3){bun=1;mem.acord=Math.round((m-60)*100);tine();$('aud').textContent=tr('I can hear you!');setTimeout(gataReglaj,900)}
+  else if(Math.abs(m-60-oc)<.7)$('aud').textContent=tr(oc>0?'That is a different {n}. Middle {n} is further left.':'That is a different {n}. Middle {n} is further right.',{n:numeSigur(60)});
+  else $('aud').textContent=tr(m>60?'I hear {x}. Middle {n} is further left.':'I hear {x}. Middle {n} is further right.',{x:numeSigur(Math.round(m)),n:numeSigur(60)});v.length=0})()}
 function gataReglaj(){cancelAnimationFrame(reg);if(mem.acord===null)mem.acord=0;ureche.acord=mem.acord;tine();$('ureche').open&&$('ureche').close();liniste=performance.now()+400;if(S)acum()}
 $('usar').onclick=()=>{mem.acord=mem.acord??0;gataReglaj()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(S&&ac&&ac.state!=='running')ac.resume().catch(()=>{});setTimeout(()=>{const t=flux&&flux.getAudioTracks()[0];if(micOn&&(!t||t.readyState!=='live'||t.muted))pierdut()},900)});
 
 /* ---------- Pian digital prin Bluetooth sau cablu (MIDI) ---------- */
 let midi=null;const intrari=()=>{const l=[];if(midi)midi.inputs.forEach(i=>{if(i.state!=='disconnected'&&!/through/i.test(i.name||''))l.push(i)});return l};
-function butonMidi(){const b=$('midib'),l=intrari();b.hidden=mem.set.unde!=='midi';b.classList.toggle('oprit',!l.length);b.setAttribute('aria-label',l.length?'Connected: '+(l[0].name||'piano'):'No piano connected');$('cstare').textContent=l.length?'Connected: '+l.map(i=>i.name||'piano').join(', '):'No piano found yet.';
- if(S&&mem.set.unde==='midi'&&idx===0){const h=$('indiciu');if(!l.length)h.textContent='No piano connected yet: tap the red button. You can also tap the screen after each note.';else if(/^No piano/.test(h.textContent))h.textContent='';h.hidden=!h.textContent}}
+function butonMidi(){const b=$('midib'),l=intrari();b.hidden=mem.set.unde!=='midi';b.classList.toggle('oprit',!l.length);b.setAttribute('aria-label',l.length?tr('Connected: ')+(l[0].name||'piano'):tr('No piano connected'));$('cstare').textContent=l.length?tr('Connected: ')+l.map(i=>i.name||'piano').join(', '):tr('No piano found yet.');
+ if(S&&mem.set.unde==='midi'&&idx===0){const h=$('indiciu');const lip=tr('No piano connected yet: tap the red button. You can also tap the screen after each note.');if(!l.length)h.textContent=lip;else if(h.textContent===lip)h.textContent='';h.hidden=!h.textContent}}
 function legaMidi(){for(const i of intrari())i.onmidimessage=mesajMidi;butonMidi()}
 function cablu(){const da=!!navigator.requestMIDIAccess;$('cda').hidden=!da;$('cnu').hidden=da;legaMidi();$('cablu').open||$('cablu').showModal()}
 async function pornesteMidi(arata){if(!navigator.requestMIDIAccess){butonMidi();if(arata||S)cablu();return}
- try{if(!midi){midi=await navigator.requestMIDIAccess();midi.onstatechange=legaMidi}legaMidi();if(arata&&!intrari().length)cablu()}catch{midi=null;butonMidi();cablu();$('cstare').textContent='The browser did not allow the connection. Allow MIDI for this page and try again.'}}
+ try{if(!midi){midi=await navigator.requestMIDIAccess();midi.onstatechange=legaMidi}legaMidi();if(arata&&!intrari().length)cablu()}catch{midi=null;butonMidi();cablu();$('cstare').textContent=tr('The browser did not allow the connection. Allow MIDI for this page and try again.')}}
 function mesajMidi(e){const[a,m,v]=e.data,c=a>>4;if(c===9&&v)clapaMidi(m,true);else if(c===8||c===9)clapaMidi(m,false)}
 function clapaMidi(m,jos){if(!$('compune').hidden){jos?recJos(m):recSus(m);return}if(!S||modul!=='canta'||document.querySelector('dialog[open]'))return;const k=K[m];if(k)k.el.classList.toggle('jos',jos);jos?apasa(m):ridica(m)}
 $('midib').onclick=()=>pornesteMidi().then(cablu);$('cinch').onclick=()=>$('cablu').close();$('cmic').onclick=()=>{$('cablu').close();mem.set.unde='pian';$('un1').checked=true;faraMic=false;tine();if(S){pregatesteMana(idx<P.length?idx:0);if(!micOn)pregatire()}};
-$('clink').onclick=async()=>{let da=false;try{await navigator.clipboard.writeText(LINK);da=true}catch{}$('clink').textContent=da?'Link copied':LINK};
+$('clink').onclick=async()=>{let da=false;try{await navigator.clipboard.writeText(LINK);da=true}catch{}$('clink').textContent=da?tr('Link copied'):LINK};
 
 /* ---------- Cântecul propriu ---------- */
 let R={on:false,note:[],act:new Map(),t0:0},redau=false,rraf=0,rp=null,ro=60,rtimp=[];const RPX=90;
@@ -794,7 +799,7 @@ function recClape(){const e=$('cclape'),W=e.clientWidth||innerWidth,n=W<500?8:W<
  for(let m=ro;i<n||negru(m);m++){const b=negru(m);if(!b&&i>=n)break;const w=b?kw*.62:kw,x=b?i*kw-w/2:i*kw;if(!b)i++;h+=`<button class="clapa${b?' n':''}" data-m="${m}" aria-label="${numeSigur(m)}" style="--c:${NOTE_COL[m%12]};left:${x}px;width:${w-(b?0:2)}px">${b||!mem.set.nume?'':`<span>${nume(m)}</span>`}</button>`}
  e.innerHTML=h;$('coz').textContent=numeSigur(ro)+' '+(ro/12-1)}
 const recCl=m=>$('cclape').querySelector(`[data-m="${m}"]`);
-function recJos(m,ts=performance.now()){recCl(m)?.classList.add('jos');if(!R.on||R.act.has(m))return;if(!R.note.length){R.t0=ts;recSpune('Recording… press Stop when you are done')}const n={t:Math.max(0,(ts-R.t0)/1000),d:.1,m},e=document.createElement('i');e.style.cssText=`--c:${NOTE_COL[m%12]};left:${n.t*RPX}px;top:${Math.min(94,Math.max(2,(88-m)/46*94))}%;width:9px`;$('cnote').append(e);n.e=e;R.note.push(n);R.act.set(m,n)}
+function recJos(m,ts=performance.now()){recCl(m)?.classList.add('jos');if(!R.on||R.act.has(m))return;if(!R.note.length){R.t0=ts;recSpune(tr('Recording… press Stop when you are done'))}const n={t:Math.max(0,(ts-R.t0)/1000),d:.1,m},e=document.createElement('i');e.style.cssText=`--c:${NOTE_COL[m%12]};left:${n.t*RPX}px;top:${Math.min(94,Math.max(2,(88-m)/46*94))}%;width:9px`;$('cnote').append(e);n.e=e;R.note.push(n);R.act.set(m,n)}
 function recSus(m,ts=performance.now()){recCl(m)?.classList.remove('jos');const n=R.act.get(m);if(!n)return;n.d=Math.max(.08,(ts-R.t0)/1000-n.t);n.e.style.width=n.d*RPX+'px';R.act.delete(m)}
 function recCadru(ts){if($('compune').hidden)return;rraf=requestAnimationFrame(recCadru);
  if(R.on&&micOn&&an){an.getFloatTimeDomainData(mb);for(const[c,m,t]of ureche.dicteaza(mb,ts))c==='da'?recJos(m,t):recSus(m,t)}
@@ -805,18 +810,18 @@ function dinJoc(l){l=[...l].sort((a,b)=>a.t-b.t);const at=[];for(const n of l)if
  const T=b[1],clar=b[0]<.17&&io.length>2,Q=clar?.5:1/12,ti=[0];for(let i=1;i<at.length;i++)ti.push(ti[i-1]+Math.max(clar?.5:.17,Math.round((at[i]-at[i-1])/T/Q)*Q));
  const nt=l.map(n=>{let i=at.findIndex(t=>Math.abs(t-n.t)<=.0701);if(i<0)i=at.length-1;const g=i+1<at.length?ti[i+1]-ti[i]:1e9;let d=Math.max(Q,Math.round(n.d/T/Q)*Q);if(d>=g*.55&&d<=g*1.3)d=g;return{t:ti[i],d:Math.max(.25,d),m:n.m,tr:0,ch:0}});
  const h={note:nt,dr:[],st:[],x:[]},c=cheie(h),q=[0,-5,2,-3,4,-1,6,1,-4,3,-2,5][c.min?(c.t+3)%12:c.t];return dinMidi({note:nt,tempo:[[0,60/T]],masuri:[[0,4]],tonuri:[[0,q,c.min]]})}
-async function recStart(){sunet();redaStop();if(mem.set.unde==='pian'&&!micOn){recSpune('Turning on the microphone…');if(!await pornesteMic()){$('u1').hidden=false;$('u2').hidden=true;$('ureche').open||$('ureche').showModal();recSpune('The microphone is off. You can tap the keys below.');return}}if(mem.set.unde==='midi')await pornesteMidi();
- R={on:true,note:[],act:new Map(),t0:performance.now()};if(micOn)ureche=new Ureche(acMic.sampleRate),ureche.acord=mem.acord||0;$('cnote').innerHTML='';$('cnote').style.transform='';$('crol').style.setProperty('--ln',1);rp=null;$('casc').hidden=$('csalv').hidden=$('cfs').hidden=true;$('crec').textContent='Stop';$('crec').classList.add('on');recSpune(micOn?'Play your song, one note at a time':mem.set.unde==='midi'&&intrari().length?'Play your song on the piano':'Play your song on the keys')}
-function recStop(){for(const m of[...R.act.keys()])recSus(m);R.on=false;$('crol').style.setProperty('--ln',0);$('crec').classList.remove('on');$('crec').textContent=R.note.length?'Record again':'Record';
- if(R.note.length<3){recSpune(R.note.length?'Too short. Play at least 3 notes.':'I heard no notes. Try again.');return}
- try{rp=dinJoc(R.note);if(rp.note.length<3)throw 0}catch{rp=null;recSpune('That did not work. Try again.');return}
- const L=$('crol').clientWidth,u=R.note[R.note.length-1];$('cnote').style.transform=`translateX(${Math.min(12,L-24-(u.t+u.d)*RPX)}px)`;$('casc').hidden=$('csalv').hidden=$('cfs').hidden=false;$('cnume').value='My song '+(ale.filter(a=>a.eu).length+1);recSpune(`${cateNote(rp.note.length+rp.dr.length+rp.st.length)}. Listen to it, then save it`)}
-function redaStop(){redau=false;rtimp.forEach(clearTimeout);rtimp=[];$('casc').textContent='Listen';$('cclape').querySelectorAll('.jos').forEach(e=>e.classList.remove('jos'))}
-$('casc').onclick=()=>{if(redau)return redaStop();if(!rp)return;sunet();redau=true;$('casc').textContent='Stop';const u=60/rp.bpm,l=[...rp.note,...rp.dr,...rp.st,...rp.x],z=Math.max(...l.map(n=>n.t+n.d));for(const n of l)rtimp.push(setTimeout(()=>{canta(n.m,.85,n.d*u*.95);const e=recCl(n.m);if(e){e.classList.add('jos');rtimp.push(setTimeout(()=>e.classList.remove('jos'),n.d*u*850))}},n.t*u*1000+60));rtimp.push(setTimeout(redaStop,z*u*1000+400))};
+async function recStart(){sunet();redaStop();if(mem.set.unde==='pian'&&!micOn){recSpune(tr('Turning on the microphone…'));if(!await pornesteMic()){$('u1').hidden=false;$('u2').hidden=true;$('ureche').open||$('ureche').showModal();recSpune(tr('The microphone is off. You can tap the keys below.'));return}}if(mem.set.unde==='midi')await pornesteMidi();
+ R={on:true,note:[],act:new Map(),t0:performance.now()};if(micOn)ureche=new Ureche(acMic.sampleRate),ureche.acord=mem.acord||0;$('cnote').innerHTML='';$('cnote').style.transform='';$('crol').style.setProperty('--ln',1);rp=null;$('casc').hidden=$('csalv').hidden=$('cfs').hidden=true;$('crec').textContent=tr('Stop');$('crec').classList.add('on');recSpune(tr(micOn?'Play your song, one note at a time':mem.set.unde==='midi'&&intrari().length?'Play your song on the piano':'Play your song on the keys'))}
+function recStop(){for(const m of[...R.act.keys()])recSus(m);R.on=false;$('crol').style.setProperty('--ln',0);$('crec').classList.remove('on');$('crec').textContent=tr(R.note.length?'Record again':'Record');
+ if(R.note.length<3){recSpune(tr(R.note.length?'Too short. Play at least 3 notes.':'I heard no notes. Try again.'));return}
+ try{rp=dinJoc(R.note);if(rp.note.length<3)throw 0}catch{rp=null;recSpune(tr('That did not work. Try again.'));return}
+ const L=$('crol').clientWidth,u=R.note[R.note.length-1];$('cnote').style.transform=`translateX(${Math.min(12,L-24-(u.t+u.d)*RPX)}px)`;$('casc').hidden=$('csalv').hidden=$('cfs').hidden=false;$('cnume').value=tr('My song')+' '+(ale.filter(a=>a.eu).length+1);recSpune(`${cateNote(rp.note.length+rp.dr.length+rp.st.length)}. ${tr('Listen to it, then save it')}`)}
+function redaStop(){redau=false;rtimp.forEach(clearTimeout);rtimp=[];$('casc').textContent=tr('Listen');$('cclape').querySelectorAll('.jos').forEach(e=>e.classList.remove('jos'))}
+$('casc').onclick=()=>{if(redau)return redaStop();if(!rp)return;sunet();redau=true;$('casc').textContent=tr('Stop');const u=60/rp.bpm,l=[...rp.note,...rp.dr,...rp.st,...rp.x],z=Math.max(...l.map(n=>n.t+n.d));for(const n of l)rtimp.push(setTimeout(()=>{canta(n.m,.85,n.d*u*.95);const e=recCl(n.m);if(e){e.classList.add('jos');rtimp.push(setTimeout(()=>e.classList.remove('jos'),n.d*u*850))}},n.t*u*1000+60));rtimp.push(setTimeout(redaStop,z*u*1000+400))};
 $('crec').onclick=()=>R.on?recStop():recStart();
-$('csalv').onsubmit=e=>{e.preventDefault();if(!rp)return;const a={id:'m'+Date.now(),t:$('cnume').value.trim()||'My song',x:impacheteaza(rp),g:greutate(rp).niv,n:rp.note.length+rp.dr.length+rp.st.length,eu:1};ale.unshift(a);try{localStorage.setItem(CP,JSON.stringify(ale))}catch{ale.shift();recSpune('There is no room to save it on this device.');return}$('cnume').blur();filtru='mele';cat=40;recInchide();arata('f2')};
+$('csalv').onsubmit=e=>{e.preventDefault();if(!rp)return;const a={id:'m'+Date.now(),t:$('cnume').value.trim()||tr('My song'),x:impacheteaza(rp),g:greutate(rp).niv,n:rp.note.length+rp.dr.length+rp.st.length,eu:1};ale.unshift(a);try{localStorage.setItem(CP,JSON.stringify(ale))}catch{ale.shift();recSpune(tr('There is no room to save it on this device.'));return}$('cnume').blur();filtru='mele';cat=40;recInchide();arata('f2')};
 function recInchide(){redaStop();R.on=false;R.act=new Map();cancelAnimationFrame(rraf);$('compune').hidden=true;$('home').hidden=false;clearTimeout(tacere);tacere=setTimeout(()=>{if(!S)opresteMic()},12e4);document.scrollingElement.scrollTop=scroll}
-$('nou').onclick=()=>{sunet();scroll=document.scrollingElement.scrollTop;clearTimeout(tacere);$('home').hidden=true;$('compune').hidden=false;R={on:false,note:[],act:new Map(),t0:0};rp=null;$('cnote').innerHTML='';$('casc').hidden=$('csalv').hidden=$('cfs').hidden=true;$('crec').classList.remove('on');$('crec').textContent='Record';ro=innerWidth<500?60:48;recClape();recSpune('Press Record and play');cancelAnimationFrame(rraf);rraf=requestAnimationFrame(recCadru);if(mem.set.unde==='midi')pornesteMidi()};
+$('nou').onclick=()=>{sunet();scroll=document.scrollingElement.scrollTop;clearTimeout(tacere);$('home').hidden=true;$('compune').hidden=false;R={on:false,note:[],act:new Map(),t0:0};rp=null;$('cnote').innerHTML='';$('casc').hidden=$('csalv').hidden=$('cfs').hidden=true;$('crec').classList.remove('on');$('crec').textContent=tr('Record');ro=innerWidth<500?60:48;recClape();recSpune(tr('Press Record and play'));cancelAnimationFrame(rraf);rraf=requestAnimationFrame(recCadru);if(mem.set.unde==='midi')pornesteMidi()};
 $('cinapoi').onclick=recInchide;$('cm').onclick=()=>{ro-=12;recClape()};$('cp').onclick=()=>{ro+=12;recClape()};
 {const e=$('cclape'),ap=new Map();e.addEventListener('pointerdown',v=>{const b=v.target.closest('.clapa');if(!b)return;v.preventDefault();sunet();try{b.releasePointerCapture(v.pointerId)}catch{}const m=+b.dataset.m;if(redau)redaStop();redau=true;ap.set(v.pointerId,{m,stop:canta(m)});redau=false;if(!micOn)recJos(m);else b.classList.add('jos')});
  for(const t of['pointerup','pointercancel'])addEventListener(t,v=>{const a=ap.get(v.pointerId);if(a){a.stop();ap.delete(v.pointerId);recSus(a.m)}});for(const t of['touchstart','touchmove'])e.addEventListener(t,v=>v.preventDefault(),{passive:false});e.addEventListener('contextmenu',v=>v.preventDefault());addEventListener('resize',()=>{if(!$('compune').hidden)recClape()})}
@@ -836,10 +841,10 @@ $('maini').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(modul=
 $('banda').onclick=()=>{if(real()&&modul==='canta'&&P[idx]&&seTine()===null){if(mem.set.unde==='midi'?!intrari().length:!micOn||performance.now()-tPas>1500)totPasul()}};
 $('rotita').onclick=()=>{if(modul==='asculta')asculta(false);$('reglaj').hidden=mem.set.unde!=='pian';optiuni();$('setari').showModal()};
 $('reglaj').onclick=()=>{$('setari').close();mem.acord=null;pregatire()};
-$('vers').textContent='Version '+VERS;$('inchide').onclick=()=>$('setari').close();
+$('vers').textContent=tr('Version')+' '+VERS;$('inchide').onclick=()=>$('setari').close();
 $('setari').addEventListener('click',e=>{if(e.target===$('setari'))$('setari').close()});
 document.querySelectorAll('.alege[data-k]').forEach(f=>{f.querySelectorAll('input').forEach(i=>{i.checked=i.value===mem.set[f.dataset.k];i.onchange=()=>{mem.set[f.dataset.k]=i.value;schimbat();optiuni()}})});
-$('fundal').onclick=()=>{sunet();fundal(!mem.set.acomp);if(modul==='canta')spune(mem.set.acomp?'Acompaniament pornit':'Acompaniament oprit')};
+$('fundal').onclick=()=>{sunet();fundal(!mem.set.acomp);if(modul==='canta')spune(tr(mem.set.acomp?'Accompaniment on':'Accompaniment off'))};
 for(const i of['un1','un2','un3']){$(i).checked=$(i).value===mem.set.unde;$(i).onchange=()=>{mem.set.unde=$(i).value;faraMic=false;if(mem.set.unde!=='pian')opresteMic();tine();if(mem.set.unde==='midi')pornesteMidi(true)}}
 $('acomp').onchange=()=>fundal($('acomp').checked);fundal(mem.set.acomp);
 for(const k of['portativ','degete','tinut']){$(k).checked=mem.set[k];$(k).onchange=()=>{mem.set[k]=$(k).checked;schimbat();chipuri()}}
@@ -852,8 +857,8 @@ let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(redeseneaza
 const PEN=[['#5b3a78','#7b4fa0','#ff7f50'],['#0b5d5a','#14877f','#ffd43b'],['#8a2b4b','#c2476f','#ffd9e2'],['#1c4e9c','#3b7dd8','#ffa24a'],['#7a4a12','#c17d2a','#fff1c9'],['#2b6a2f','#4fa055','#ffe066']];
 const pasare=c=>{const p=PEN[(c||0)%PEN.length];return`<svg style="--p1:${p[0]};--p2:${p[1]};--p3:${p[2]}"><use href="#cip"/></svg>`};
 const tineC=()=>{try{localStorage.setItem(CCT,JSON.stringify(CT))}catch{}},cheiaC=id=>BAZA+(id==='0'?'':'@'+id),totStele=m=>Object.values(m.stele||{}).reduce((a,b)=>a+b,0);
-function aratCont(){const c=cont();$('contb').innerHTML=pasare(c?c.c:0)+`<span>${esc(c?c.n:'Player')}</span>`}
-function listaC(){const l=CT.l.length?CT.l:[{id:'0',n:'Player',c:0}];$('cl').innerHTML=l.map(c=>{let m={};try{m=c.id===CT.act?mem:JSON.parse(localStorage.getItem(cheiaC(c.id)))||{}}catch{}return`<button class="lin${c.id===CT.act?' act':''}" data-id="${c.id}">${pasare(c.c)}<span>${esc(c.n)}<small>${totStele(m)} stars · ${Object.keys(m.stele||{}).length} songs finished</small></span></button>`}).join('');$('cren').value=cont()?.n||'';$('cdel').textContent='Delete this player';delete $('cdel').dataset.x}
+function aratCont(){const c=cont();$('contb').innerHTML=pasare(c?c.c:0)+`<span>${esc(c?c.n:tr('Player'))}</span>`}
+function listaC(){const l=CT.l.length?CT.l:[{id:'0',n:tr('Player'),c:0}];$('cl').innerHTML=l.map(c=>{let m={};try{m=c.id===CT.act?mem:JSON.parse(localStorage.getItem(cheiaC(c.id)))||{}}catch{}return`<button class="lin${c.id===CT.act?' act':''}" data-id="${c.id}">${pasare(c.c)}<span>${esc(c.n)}<small>${cate(totStele(m),'star')} · ${cate(Object.keys(m.stele||{}).length,'song')}</small></span></button>`}).join('');$('cren').value=cont()?.n||'';$('cdel').textContent=tr('Delete this player');delete $('cdel').dataset.x}
 $('contb').onclick=()=>{listaC();$('cmsg').textContent='';$('conturi').showModal()};$('cgata').onclick=()=>$('conturi').close();
 const treci=id=>{tine();CT.act=id;tineC();location.reload()};
 $('cl').onclick=e=>{const b=e.target.closest('.lin');if(!b)return;if(b.dataset.id===CT.act)$('conturi').close();else treci(b.dataset.id)};
@@ -861,52 +866,57 @@ $('cnou').onsubmit=e=>{e.preventDefault();const n=$('cnn').value.trim();if(!n)re
  if(!CT.l.length){CT.l=[{id:'0',n,c:0}];CT.act='0';tineC();aratCont();listaC();return} /* primul nume rămâne la datele de până acum */
  const id='c'+Date.now(),c=CT.l.length;CT.l.push({id,n,c});try{localStorage.setItem(cheiaC(id),JSON.stringify({v:3,stele:{},pasi:{},acord:mem.acord,instal:1,set:mem.set}))}catch{}treci(id)};
 $('crenb').onclick=()=>{const n=$('cren').value.trim();if(!n)return;const c=cont();if(c)c.n=n;else CT.l=[{id:'0',n,c:0}];tineC();aratCont();listaC()};
-$('cdel').onclick=()=>{const b=$('cdel');if(!b.dataset.x){b.dataset.x=1;b.textContent='Tap again: stars, history and songs will be lost';return}const id=CT.act;for(const k of[cheiaC(id),cheiaC(id)+':piese'])try{localStorage.removeItem(k)}catch{}CT.l=CT.l.filter(c=>c.id!==id);CT.act=CT.l[0]?.id||'0';tineC();mem.sters=1;location.reload()};
+$('cdel').onclick=()=>{const b=$('cdel');if(!b.dataset.x){b.dataset.x=1;b.textContent=tr('Tap again: stars, history and songs will be lost');return}const id=CT.act;for(const k of[cheiaC(id),cheiaC(id)+':piese'])try{localStorage.removeItem(k)}catch{}CT.l=CT.l.filter(c=>c.id!==id);CT.act=CT.l[0]?.id||'0';tineC();mem.sters=1;location.reload()};
 const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')},db64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),trec=async(u,S)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(S)).arrayBuffer());
-$('cexp').onclick=async()=>{const u=new TextEncoder().encode(JSON.stringify({n:cont()?.n||'Player',c:cont()?.c||0,m:{...mem,acord:null},p:ale}));let t;try{t='PIANO1.'+b64(await trec(u,new CompressionStream('deflate-raw')))}catch{t='PIANO0.'+b64(u)}
- try{await navigator.clipboard.writeText(t);$('cmsg').textContent='Copied. Now paste it on the other device.'}catch{$('cimt').value=t;$('cimt').select();$('cmsg').textContent='Copy the code from the box.'}};
+$('cexp').onclick=async()=>{const u=new TextEncoder().encode(JSON.stringify({n:cont()?.n||tr('Player'),c:cont()?.c||0,m:{...mem,acord:null},p:ale}));let t;try{t='PIANO1.'+b64(await trec(u,new CompressionStream('deflate-raw')))}catch{t='PIANO0.'+b64(u)}
+ try{await navigator.clipboard.writeText(t);$('cmsg').textContent=tr('Copied. Now paste it on the other device.')}catch{$('cimt').value=t;$('cimt').select();$('cmsg').textContent=tr('Copy the code from the box.')}};
 $('cimb').onclick=async()=>{try{const t=$('cimt').value.trim().replace(/\s+/g,''),q=/^PIANO([01])\.([\w-]+)$/.exec(t);if(!q)throw 0;let u=db64(q[2]);if(q[1]==='1')u=await trec(u,new DecompressionStream('deflate-raw'));const x=JSON.parse(new TextDecoder().decode(u));if(!x.m||typeof x.m.stele!=='object')throw 0;
-  if(!CT.l.length)CT.l=[{id:'0',n:'Player',c:0}];const id='c'+Date.now();CT.l.push({id,n:String(x.n||'Player').slice(0,20),c:+x.c||0});localStorage.setItem(cheiaC(id),JSON.stringify({...x.m,instal:1}));localStorage.setItem(cheiaC(id)+':piese',JSON.stringify(x.p||[]));treci(id)}catch{$('cmsg').textContent='This code does not work. Copy all of it and try again.'}};
+  if(!CT.l.length)CT.l=[{id:'0',n:tr('Player'),c:0}];const id='c'+Date.now();CT.l.push({id,n:String(x.n||tr('Player')).slice(0,20),c:+x.c||0});localStorage.setItem(cheiaC(id),JSON.stringify({...x.m,instal:1}));localStorage.setItem(cheiaC(id)+':piese',JSON.stringify(x.p||[]));treci(id)}catch{$('cmsg').textContent=tr('This code does not work. Copy all of it and try again.')}};
 aratCont();
 
 /* ---------- Istoric ---------- */
-$('prb').onclick=()=>{const azi=new Date,zl=[];for(let i=6;i>=0;i--){const d=new Date(azi.getFullYear(),azi.getMonth(),azi.getDate()-i);zl.push([d.toLocaleDateString('en',{weekday:'short'}),Math.round((mem.zile[zi0(d)]?.s||0)/60*10)/10])}
+$('prb').onclick=()=>{const azi=new Date,zl=[];for(let i=6;i>=0;i--){const d=new Date(azi.getFullYear(),azi.getMonth(),azi.getDate()-i);zl.push([d.toLocaleDateString(LIMBA,{weekday:'short'}),Math.round((mem.zile[zi0(d)]?.s||0)/60*10)/10])}
  let sir=0;for(let i=0;;i++){const d=new Date(azi.getFullYear(),azi.getMonth(),azi.getDate()-i);if(mem.zile[zi0(d)]?.n)sir++;else if(i)break}
- const mx=Math.max(5,...zl.map(z=>z[1])),min=Math.ceil(zl.reduce((a,z)=>a+z[1],0));$('hz').textContent=cont()?cont().n+'’s progress':'My progress';
- $('cifre').innerHTML=[[totStele(mem),'stars'],[Object.keys(mem.stele).length,'songs finished'],[sir,sir===1?'day in a row':'days in a row'],[min,'minutes this week']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
+ const mx=Math.max(5,...zl.map(z=>z[1])),min=Math.ceil(zl.reduce((a,z)=>a+z[1],0));$('hz').textContent=cont()?tr('{n}’s progress',{n:cont().n}):tr('My progress');
+ $('cifre').innerHTML=[[totStele(mem),'star'],[Object.keys(mem.stele).length,'song'],[sir,'day'],[min,'minute']].map(([a,b])=>`<div><b>${a}</b>${forma(a,b).replace(/^de /,'')}</div>`).join('');
  $('sapt').innerHTML=zl.map(([n,v])=>`<div>${v?Math.max(1,Math.round(v)):''}<i class="${v?'':'z'}" style="height:${v?Math.max(8,v/mx*72):4}px"></i>${n}</div>`).join('');
- $('isl').innerHTML=mem.ist.slice(0,60).map(h=>`<div><span>${esc(h.t)}<small>${new Date(h.d).toLocaleDateString('en',{day:'numeric',month:'short'})}, ${new Date(h.d).toLocaleTimeString('en',{hour:'2-digit',minute:'2-digit',hour12:false})} · ${MANA[h.h]||''} · ${cateNote(h.n)}${h.g?', '+(h.g===1?'1 mistake':h.g+' mistakes'):''}</small></span>${h.k?`<span class="stele" role="img" aria-label="${h.k} of 5 stars">${stele(h.k)}</span>`:'<small>practice</small>'}</div>`).join('')||'<p style="color:var(--sters)">Play a song and it will appear here.</p>';$('istoric').showModal()};
+ $('isl').innerHTML=mem.ist.slice(0,60).map(h=>`<div><span>${esc(MEL.find(s=>s.id===h.id)?.t||h.t)}<small>${new Date(h.d).toLocaleDateString(LIMBA,{day:'numeric',month:'short'})}, ${new Date(h.d).toLocaleTimeString(LIMBA,{hour:'2-digit',minute:'2-digit',hour12:false})} · ${MANA[h.h]||''} · ${cateNote(h.n)}${h.g?', '+cate(h.g,'mistake'):''}</small></span>${h.k?`<span class="stele" role="img" aria-label="${tr('{n} of 5 stars',{n:h.k})}">${stele(h.k)}</span>`:`<small>${tr('practice')}</small>`}</div>`).join('')||`<p style="color:var(--sters)">${tr('Play a song and it will appear here.')}</p>`;$('istoric').showModal()};
 $('igata').onclick=()=>$('istoric').close();
 
 /* ---------- Nu se aude? Se încearcă pe rând: cale nouă, apoi elementele audio ---------- */
-let fpas=0;const FS=['I am playing three notes in a new way.','Now I am playing them in a different way.','Still nothing? Check these:'];
+let fpas=0;const FS=['I am playing three notes in a new way.','Now I am playing them in a different way.','Still nothing? Check these:'].map(x=>tr(x));
 function probaSunet(){if(fpas>=1){mem.set.cale='el';elem=null}else delete mem.set.cale;if(micOn)opresteMic();inchideSunet();faSunet(true);if(ac)ac.resume().catch(()=>{});if(mem.set.cale==='el')pregatesteEl();
  const canta3=()=>[60,64,67].forEach((m,i)=>setTimeout(()=>{redau=true;canta(m,1,1);redau=false},i*380));setTimeout(canta3,120);if(fpas>1)setTimeout(canta3,2200);
- $('fs1').textContent=FS[Math.min(2,fpas)];$('fs2').hidden=fpas<2;$('fnu').textContent=fpas<2?'No, try another way':'Try again';const t0=ac?ac.currentTime:0;$('fs3').textContent='';
- setTimeout(()=>{let v='';try{v=navigator.audioSession?navigator.audioSession.type+'/'+(navigator.audioSession.state||'?'):'none'}catch{}$('fs3').textContent=`Details: way ${mem.set.cale==='el'?2:1}, ${ac?ac.state:'no audio'}, clock ${ac?(ac.currentTime-t0).toFixed(1):'-'} s, ${ac?ac.sampleRate:'-'} Hz, session ${v}, sounds ${Object.keys(buf).length}/${BAZE.length}, version ${VERS}`},1300)}
+ $('fs1').textContent=FS[Math.min(2,fpas)];$('fs2').hidden=fpas<2;$('fnu').textContent=tr(fpas<2?'No, try another way':'Try again');const t0=ac?ac.currentTime:0;$('fs3').textContent='';
+ setTimeout(()=>{let v='';try{v=navigator.audioSession?navigator.audioSession.type+'/'+(navigator.audioSession.state||'?'):'none'}catch{}$('fs3').textContent=`${tr('Details: ')}way ${mem.set.cale==='el'?2:1}, ${ac?ac.state:'no audio'}, clock ${ac?(ac.currentTime-t0).toFixed(1):'-'} s, ${ac?ac.sampleRate:'-'} Hz, session ${v}, sounds ${Object.keys(buf).length}/${BAZE.length}, version ${VERS}`},1300)}
 document.querySelectorAll('.farab').forEach(b=>b.onclick=()=>{$('setari').open&&$('setari').close();if(modul==='asculta')asculta(false);fpas=0;$('faras').showModal();probaSunet()});
 $('fnu').onclick=()=>{fpas++;probaSunet()};$('fda').onclick=()=>{tine();$('faras').close()};$('faras').addEventListener('cancel',()=>{if(fpas>=2)delete mem.set.cale;tine()});
 
 /* ---------- Acorduri ---------- */
 const TIP=[['Major',[0,4,7],''],['Minor',[0,3,7],' minor'],['7',[0,4,7,10],'7'],['Major 7',[0,4,7,11],' major 7'],['Minor 7',[0,3,7,10],' minor 7'],['Sus 4',[0,5,7],' sus 4'],['Sus 2',[0,2,7],' sus 2'],['6',[0,4,7,9],' 6'],['Diminished',[0,3,6],' diminished'],['Augmented',[0,4,8],' augmented'],['Diminished 7',[0,3,6,9],' diminished 7'],['Minor 6',[0,3,7,9],' minor 6']];
 let AC=new Set([60,64,67]);
-function numeAc(l){if(!l.length)return['No keys yet','Tap the keys below'];const n=l.map(numeSigur);if(l.length===1)return[n[0],'one note'];const pc=[...new Set(l.map(m=>m%12))],b=l[0]%12;
- if(pc.length===1)return[n[0],'octave'];if(pc.length===2){const d=(l[1]-l[0])%12;return[n.join(' + '),{1:'semitone',2:'second',3:'minor third',4:'major third',5:'fourth',6:'tritone',7:'fifth',8:'minor sixth',9:'sixth',10:'minor seventh',11:'major seventh'}[d]||'']}
- for(const r of[b,...pc.filter(x=>x!==b)])for(const[t,iv,sx]of TIP)if(iv.length===pc.length&&iv.every(i=>pc.includes((r+i)%12))){const maj=numeTon({t:r,min:/^ minor/.test(sx)?1:0}).replace(/ (major|minor)$/,'');const rl=LIT[r]+((/^ minor/.test(sx)?[3,10]:[1,3,8,10]).includes(r)?1:0),nn=m=>{const i=(m-r+120)%12,L=(rl+({0:0,2:1,3:2,4:2,5:3,6:4,7:4,8:4,9:/minished 7/.test(sx)?6:5,10:6,11:6}[i]??0))%7,d=((m%12-[0,2,4,5,7,9,11][L]+18)%12)-6;return Math.abs(d)>1?numeSigur(m):NUME[mem.set.nume||'do'][L]+(d>0?'♯':d<0?'♭':'')};return[maj+(sx||' major'),l.map(nn).join(' + ')+(r===b?'':', '+nn(l[0])+' at the bottom')]}
- return[n.join(' + '),'a chord of your own']}
+function numeAc(l){if(!l.length)return[tr('No keys yet'),tr('Tap the keys below')];const n=l.map(numeSigur);if(l.length===1)return[n[0],tr('one note')];const pc=[...new Set(l.map(m=>m%12))],b=l[0]%12;
+ if(pc.length===1)return[n[0],tr('octave')];if(pc.length===2){const d=(l[1]-l[0])%12;return[n.join(' + '),tr({1:'semitone',2:'second',3:'minor third',4:'major third',5:'fourth',6:'tritone',7:'fifth',8:'minor sixth',9:'sixth',10:'minor seventh',11:'major seventh'}[d]||'second')]}
+ for(const r of[b,...pc.filter(x=>x!==b)])for(const[,iv,sx]of TIP)if(iv.length===pc.length&&iv.every(i=>pc.includes((r+i)%12))){const maj=tonica({t:r,min:/^ minor/.test(sx)?1:0});const rl=LIT[r]+((/^ minor/.test(sx)?[3,10]:[1,3,8,10]).includes(r)?1:0),nn=m=>{const i=(m-r+120)%12,L=(rl+({0:0,2:1,3:2,4:2,5:3,6:4,7:4,8:4,9:/minished 7/.test(sx)?6:5,10:6,11:6}[i]??0))%7,d=((m%12-[0,2,4,5,7,9,11][L]+18)%12)-6;return Math.abs(d)>1?numeSigur(m):NUME[mem.set.nume||'do'][L]+(d>0?'♯':d<0?'♭':'')};return[maj+(/^( 6|7)$/.test(sx)?sx:' '+tr((sx||' major').slice(1))),l.map(nn).join(' + ')+(r===b?'':tr(', {n} at the bottom',{n:nn(l[0])}))]}
+ return[n.join(' + '),tr('a chord of your own')]}
 function aratAc(){const l=[...AC].sort((a,b)=>a-b),[a,b]=numeAc(l),pc=l.map(m=>m%12);$('anume').innerHTML=`${esc(a)}<small>${esc(b)}</small>`;
  const r=l.length?l[0]%12:-1,ti=TIP.findIndex(t=>t[1].length===l.length&&t[1].every((i,j)=>l[j]-l[0]===i));$('arad').querySelectorAll('button').forEach((x,i)=>x.classList.toggle('da',ti>=0&&i===r));$('atip').querySelectorAll('button').forEach((x,i)=>x.classList.toggle('da',i===ti));
- $('acl').querySelectorAll('.clapa').forEach(e=>e.classList.toggle('da',AC.has(+e.dataset.m)));$('asalv').innerHTML=mem.ac.map((x,i)=>`<button data-i="${i}">${esc(numeAc(x)[0])}</button>`).join('')+(mem.ac.length?'<button data-x="1">Remove last</button>':'');$('aex').textContent=mem.ac.length?`Practise my ${mem.ac.length===1?'chord':mem.ac.length+' chords'}`:'Practise';$('asv').disabled=l.length<2}
+ $('acl').querySelectorAll('.clapa').forEach(e=>e.classList.toggle('da',AC.has(+e.dataset.m)));$('asalv').innerHTML=mem.ac.map((x,i)=>`<button data-i="${i}">${esc(numeAc(x)[0])}</button>`).join('')+(mem.ac.length?`<button data-x="1">${tr('Remove last')}</button>`:'');$('aex').textContent=mem.ac.length===1?tr('Practise my chord'):mem.ac.length?tr('Practise my {n} chords',{n:mem.ac.length}):tr('Practise');$('asv').disabled=l.length<2}
 function clapeAc(){const e=$('acl'),W=e.clientWidth||innerWidth,n=W<500?10:W<950?15:22,kw=W/n,ro=n>15?48:60;let i=0,h='';$('acorduri').style.setProperty('--fs',Math.min(22,kw*.36)+'px');for(let m=ro;;m++){const b=negru(m);if(!b&&i>=n)break;const w=b?kw*.62:kw,x=b?i*kw-w/2:i*kw;if(!b)i++;h+=`<button class="clapa${b?' n':''}" data-m="${m}" aria-label="${numeSigur(m)}" style="--c:${NOTE_COL[m%12]};left:${x}px;width:${w-(b?0:2)}px">${b||!mem.set.nume?'':`<span>${nume(m)}</span>`}</button>`}e.innerHTML=h}
 function sunaAc(l=[...AC]){redau=true;[...l].sort((a,b)=>a-b).forEach((m,i)=>setTimeout(()=>{redau=true;canta(m,.7,1.6);redau=false},i*45));redau=false}
-$('acb').onclick=()=>{sunet();S=null;scroll=document.scrollingElement.scrollTop;$('home').hidden=true;$('acorduri').hidden=false;$('arad').innerHTML=Array.from({length:12},(_,i)=>`<button data-r="${i}">${numeTon({t:i,min:0}).replace(' major','')}</button>`).join('');$('atip').innerHTML=TIP.map((t,i)=>`<button data-t="${i}">${t[0]}</button>`).join('');clapeAc();aratAc()};
+$('acb').onclick=()=>{sunet();S=null;scroll=document.scrollingElement.scrollTop;$('home').hidden=true;$('acorduri').hidden=false;$('arad').innerHTML=Array.from({length:12},(_,i)=>`<button data-r="${i}">${tonica({t:i,min:0})}</button>`).join('');$('atip').innerHTML=TIP.map((t,i)=>`<button data-t="${i}">${/^\d$/.test(t[0])?t[0]:tr(t[0])}</button>`).join('');clapeAc();aratAc()};
 const inchideAc=()=>{$('acorduri').hidden=true;$('home').hidden=false;document.scrollingElement.scrollTop=scroll};$('ainapoi').onclick=inchideAc;addEventListener('resize',()=>{if(!$('acorduri').hidden){clapeAc();aratAc()}});
 $('acl').onclick=e=>{const b=e.target.closest('.clapa');if(!b)return;sunet();const m=+b.dataset.m;if(AC.has(m))AC.delete(m);else if(AC.size<8){AC.add(m);redau=true;canta(m,.85,.9);redau=false}aratAc()};
 $('arad').onclick=$('atip').onclick=e=>{const b=e.target.closest('button');if(!b)return;sunet();const l=[...AC].sort((a,b)=>a-b),t0=TIP.findIndex(t=>t[1].length===l.length&&t[1].every((i,j)=>l[j]-l[0]===i)),r=b.dataset.r!==undefined?+b.dataset.r:l.length?l[0]%12:0,t=b.dataset.t!==undefined?+b.dataset.t:Math.max(0,t0);AC=new Set(TIP[t][1].map(i=>60+r+i));aratAc();sunaAc()};
 $('aas').onclick=()=>{sunet();sunaAc()};$('asv').onclick=()=>{const l=[...AC].sort((a,b)=>a-b);if(l.length<2)return;if(!mem.ac.some(x=>x.join()===l.join())){mem.ac.push(l);if(mem.ac.length>24)mem.ac.shift();tine()}aratAc();$('asalv').scrollLeft=1e5};
 $('asalv').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x){mem.ac.pop();tine();aratAc();return}sunet();AC=new Set(mem.ac[+b.dataset.i]);aratAc();sunaAc()};
-function dinAcorduri(){const l=mem.ac.length?mem.ac:[[...AC].sort((a,b)=>a-b)],o={note:[],dr:[],st:[],x:[],bare:[],bpm:80,bem:[],id:'acorduri',t:'My chords',by:'',sursa:'Your own chords.'};let t=0;for(let k=0;k<(l.length<3?4:2);k++)for(const a of l){o.bare.push(t);a.forEach((m,i)=>(i===a.length-1?o.note:o.dr).push({t,d:3,m}));t+=4}o.sf=t;return pregateste(o)}
+function dinAcorduri(){const l=mem.ac.length?mem.ac:[[...AC].sort((a,b)=>a-b)],o={note:[],dr:[],st:[],x:[],bare:[],bpm:80,bem:[],id:'acorduri',t:tr('My chords'),by:'',sursa:tr('Your own chords.')};let t=0;for(let k=0;k<(l.length<3?4:2);k++)for(const a of l){o.bare.push(t);a.forEach((m,i)=>(i===a.length-1?o.note:o.dr).push({t,d:3,m}));t+=4}o.sf=t;return pregateste(o)}
 $('aex').onclick=()=>{if(!mem.ac.length&&AC.size<2)return;sunet();$('acorduri').hidden=true;deschide(dinAcorduri())};
+
+/* ---------- Limba ---------- : se reîncarcă pagina și se revine unde era copilul */
+function limbaNoua(l){if(l===LIMBA)return;tine();try{sessionStorage.setItem('pian-reia',JSON.stringify({...(S?{id:S.id,mod:mana,idx:idx<P.length?idx:0}:{}),f:fila,l:1,t:Date.now()}))}catch{}schimbaLimba(l)}
+document.querySelectorAll('.alegelimba').forEach(e=>{e.innerHTML=LIMBI.map(([k,n])=>`<option value="${k}" lang="${k}"${k===LIMBA?' selected':''}>${n}</option>`).join('');e.value=LIMBA;e.onchange=()=>limbaNoua(e.value)});
+$('limbas').innerHTML=LIMBI.map(([k,n])=>`<label><input type="radio" name="limba" value="${k}"${k===LIMBA?' checked':''}><span lang="${k}">${n}</span></label>`).join('');$('limbas').onchange=e=>limbaNoua(e.target.value);
 
 /* ---------- Pornire ---------- */
 lista();
@@ -917,12 +927,12 @@ if(WEB){document.documentElement.classList.add('web');
  if('serviceWorker'in navigator){const avea=!!navigator.serviceWorker.controller;let o=0;navigator.serviceWorker.register('sw.js').then(g=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)g.update().catch(()=>{})})).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(avea&&!o&&!S&&!micOn){o=1;location.reload()}})}
  const inst=navigator.standalone||matchMedia('(display-mode:standalone)').matches,and=/Android/.test(UA),ipad=/iPad/.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1),ios=/iPhone|iPod/.test(UA)||ipad,d=$('instal');let cere=null;
  const cat=k=>{$('iios').hidden=k!=='ios';$('ialt').hidden=k!=='alt';$('iand').hidden=k!=='and';if(!d.open&&!S)d.showModal()};
- if(ipad){$('t1').innerHTML='Tap the square with an arrow, at the top right';$('t1s').textContent='If you don’t see it, tap the three dots first';$('i1a').innerHTML=$('i2').querySelector('svg').innerHTML;$('i2').hidden=true}
+ if(ipad){$('t1').innerHTML=tr('Tap the square with an arrow, at the top right');$('t1s').textContent=tr('If you don’t see it, tap the three dots first');$('i1a').innerHTML=$('i2').querySelector('svg').innerHTML;$('i2').hidden=true}
  addEventListener('beforeinstallprompt',e=>{e.preventDefault();cere=e;if(!inst&&!mem.instal)cat('and')});
  if(ios&&!inst&&(!mem.instal||INAPP))cat(INAPP||window.TelegramWebviewProxy||/FBA[NV]|Instagram|Line\//.test(UA)?'alt':'ios');
  $('ibut').onclick=async()=>{if(cere){cere.prompt();await cere.userChoice.catch(()=>{});cere=null}d.close()};
  $('nuinst').onclick=()=>{mem.instal=1;tine();d.close()};
- $('icop').onclick=async()=>{let da=false;try{await navigator.clipboard.writeText(LINK);da=true}catch{}$('icop').textContent=da?'Link copied. Now open Safari':LINK}}
+ $('icop').onclick=async()=>{let da=false;try{await navigator.clipboard.writeText(LINK);da=true}catch{}$('icop').textContent=da?tr('Link copied. Now open Safari'):LINK}}
 /* permisiunea pentru microfon poate reîncărca pagina: se revine la aceeași piesă */
 try{const x=JSON.parse(sessionStorage.getItem('pian-reia'));sessionStorage.removeItem('pian-reia');if(x&&Date.now()-x.t<9e4)porneste(x)}catch{}
 }
