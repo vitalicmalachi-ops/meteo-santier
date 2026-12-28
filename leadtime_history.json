@@ -1,0 +1,70 @@
+[
+ {
+  "to": "2026-12-27",
+  "from": "2026-09-29",
+  "leads": {
+   "day1": {
+    "rain_pod": 0.754,
+    "rain_far": 0.193,
+    "tmin_mae": 1.09,
+    "tmin_bias": -0.14
+   },
+   "day2": {
+    "rain_pod": 0.747,
+    "rain_far": 0.276,
+    "tmin_mae": 1.2,
+    "tmin_bias": -0.25
+   },
+   "day3": {
+    "rain_pod": 0.703,
+    "rain_far": 0.294,
+    "tmin_mae": 1.37,
+    "tmin_bias": -0.36
+   },
+   "day4": {
+    "rain_pod": 0.664,
+    "rain_far": 0.365,
+    "tmin_mae": 1.55,
+    "tmin_bias": -0.43
+   },
+   "day5": {
+    "rain_pod": 0.556,
+    "rain_far": 0.404,
+    "tmin_mae": 1.79,
+    "tmin_bias": -0.61
+   },
+   "day6": {
+    "rain_pod": 0.506,
+    "rain_far": 0.434,
+    "tmin_mae": 2.22,
+    "tmin_bias": -0.99
+   },
+   "day7": {
+    "rain_pod": 0.494,
+    "rain_far": 0.506,
+    "tmin_mae": 2.74,
+    "tmin_bias": -1.54
+   }
+  },
+  "regions": {
+   "md": {
+    "day1": 0.723,
+    "day2": 0.69,
+    "day3": 0.62,
+    "day4": 0.566,
+    "day5": 0.46,
+    "day6": 0.442,
+    "day7": 0.412
+   },
+   "eu": {
+    "day1": 0.777,
+    "day2": 0.791,
+    "day3": 0.766,
+    "day4": 0.738,
+    "day5": 0.63,
+    "day6": 0.554,
+    "day7": 0.557
+   }
+  }
+ }
+]
