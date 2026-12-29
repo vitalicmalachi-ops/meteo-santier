@@ -116,6 +116,7 @@ h2{font-size:25px;line-height:1.15}h2+p{color:var(--sters);font-size:16px;margin
 <style>
 #unde{border:0;padding:0;margin:0 0 12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}html:has(#play:not([hidden])),html:has(#compune:not([hidden])),html:has(#acorduri:not([hidden])),html:has(#play:not([hidden])) body,html:has(#compune:not([hidden])) body,html:has(#acorduri:not([hidden])) body{background:#160a1c}#unelte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 20px}#unelte button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:54px;border-radius:18px;background:#fff;box-shadow:inset 0 0 0 2px #d9cfdd;font-weight:900;font-size:16px;line-height:1.15;padding:6px 10px}#unelte svg{width:26px;height:26px;flex:none}@media(max-width:560px){#unelte button{flex-direction:column;font-size:14px;gap:4px;padding:9px 4px}}
 .limba{display:flex;align-items:center;gap:6px;min-height:44px;border-radius:22px;background:var(--lac2);color:var(--fildes);padding:0 12px 0 11px;position:relative}.limba svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8}.limba select{appearance:none;-webkit-appearance:none;background:none;border:0;color:inherit;font:inherit;font-weight:900;font-size:16px;min-height:44px;cursor:pointer}.limba option{color:#24142e;background:#fff}.limba:focus-within{outline:3px solid var(--soare,#ffd43b);outline-offset:2px}.limba select:focus{outline:none}#instal .limba{width:max-content;margin:10px auto 0}
+#slab{margin-top:12px;border-top:2px solid #eee5f1;padding-top:10px}#slab summary{font-weight:900;padding:10px 0;cursor:pointer}#slab ul{margin:0;padding-inline-start:20px;line-height:1.4;font-size:16px}#slab li{margin:0 0 8px}
 #cine{display:flex;flex-direction:column;align-items:flex-end;gap:8px}#contb{display:flex;align-items:center;gap:8px;min-height:46px;border-radius:23px;background:var(--lac2);color:var(--fildes);font-weight:900;font-size:16px;padding:3px 16px 3px 5px;max-width:180px}#contb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#contb svg{width:38px;height:38px;flex:none}#unde legend{font-weight:900;font-size:19px;margin-bottom:8px;padding:0}
 #unde label{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 12px;background:#fff;border-radius:18px;padding:12px 14px;box-shadow:inset 0 0 0 2px #d9cfdd;cursor:pointer;line-height:1.2}
 #unde input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}#unde svg{width:44px;height:44px}
@@ -149,6 +150,7 @@ h2{font-size:25px;line-height:1.15}h2+p{color:var(--sters);font-size:16px;margin
 <div><dt>Tune to my piano</dt><dd>In All settings. Use it if the app stops hearing the right notes.</dd></div>
 <div><dt>Record, chords, MIDI files</dt><dd>Save your own songs and chords, or add a MIDI file in the Library. They appear under Mine.</dd></div>
 <div><dt>Players and progress</dt><dd>Each child has their own stars and history. Tap the bird at the top to change player.</dd></div>
+<div><dt>Screen stays on</dt><dd>The screen does not switch off while you play. After 10 minutes with no notes and no taps it can.</dd></div>
 <div><dt>Language</dt><dd>Tap the globe at the top or open All settings: English, Romanian or Russian.</dd></div>
 <div><dt>Stars</dt><dd>Five stars for almost no mistakes. The best result is kept.</dd></div></dl></details>
 <footer data-t="@footer">The library comes from the <a href="https://www.mutopiaproject.org/" style="color:inherit">Mutopia Project</a> and the <a href="https://github.com/OpenScore/Lieder" style="color:inherit">OpenScore Lieder Corpus</a>: free scores (CC0, CC BY, CC BY-SA), split here between the hands. The notes of these pieces stay under the same licences; the typesetter of each score is shown in Settings while the piece is open. Sound: Salamander Grand Piano, Alexander Holm, CC BY 3.0. If you hear nothing on an iPhone, turn silent mode off.</footer></div></div>
@@ -268,11 +270,11 @@ fieldset{border:0;margin:0 0 14px;padding:0}legend{padding:0;margin-bottom:6px;f
  <label class="com"><span>Sheet music<small>Shows the same notes on the staff</small></span><input type="checkbox" id="portativ"></label>
  <label class="com"><span>Finger numbers<small>Only for five-key songs</small></span><input type="checkbox" id="degete"></label>
  <button class="mare alt farab" style="margin:4px 0 12px">No sound? Test it</button>
- <button class="mare alt" id="reglaj" style="margin:4px 0 12px">Tune to my piano</button>
+ <button class="mare alt" id="reglaj" style="margin:4px 0 12px">Tune to my piano</button><p id="reglajs" style="color:var(--sters);font-size:14px;margin:-4px 4px 14px">Use it also when the microphone hears too quietly.</p>
  <button class="mare alt" id="sterge" style="margin:4px 0 12px" hidden>Delete this song</button>
  <p id="sursa" style="color:var(--sters);font-size:14px;border-top:2px solid #eee5f1;padding-top:10px" hidden></p>
  <button class="mare" id="inchide">Done</button>
- <p id="vers" style="text-align:center;color:var(--sters);font-size:13px;margin-top:12px"></p>
+ <p id="micdate" hidden style="text-align:center;color:var(--sters);font-size:13px;margin-top:12px;overflow-wrap:anywhere"></p><p id="vers" style="text-align:center;color:var(--sters);font-size:13px;margin-top:12px"></p>
 </dialog>
 <style>
 #ureche p{margin-bottom:10px}#ureche .ce{display:block;width:100%;height:auto;margin:6px 0 12px;border-radius:14px}
@@ -289,7 +291,7 @@ fieldset{border:0;margin:0 0 14px;padding:0}legend{padding:0;margin-bottom:6px;f
  <small id="udet" style="display:block;margin-top:8px;color:var(--sters);font-size:13px;overflow-wrap:anywhere"></small></div><button class="mare" id="umic">Turn on the microphone</button><button id="ufara">Continue without the microphone</button></div>
  <div id="u2" hidden><h2>Play middle <span class="do">C</span></h2><p>It is the <span class="do">C</span> closest to the middle of the piano, just to the left of two black keys.</p>
  <svg class="ce" viewBox="0 0 420 120" role="img" aria-label="Middle C, just to the left of two black keys"><rect width="420" height="120" fill="#fffdf7"/><rect x="180" width="60" height="120" fill="#ff6b61"/><path d="M60 0v120M120 0v120M180 0v120M240 0v120M300 0v120M360 0v120" stroke="#cbbdd2" stroke-width="3"/><path d="M0 0h18v70H0zM42 0h36v70H42zM102 0h36v70h-36zM222 0h36v70h-36zM282 0h36v70h-36zM402 0h18v70h-18z" fill="#1b0d22"/><rect width="420" height="7" fill="#d8293f"/><text x="210" y="106" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="25" fill="#24142e" class="do">C</text></svg>
- <div id="nivel"><i></i></div><p id="aud" aria-live="polite">Listening…</p><button class="mare alt" id="usar">Skip</button><small id="aud2" style="display:block;text-align:center;margin-top:10px;color:var(--sters);font-size:13px">&nbsp;</small></div>
+ <div id="nivel"><i></i></div><p id="aud" aria-live="polite">Listening…</p><small id="aud2" style="display:block;text-align:center;margin:-4px 0 12px;color:var(--sters);font-size:13px">&nbsp;</small><button class="mare alt" id="usar">Skip</button><details id="slab"><summary>Does it hear too quietly?</summary><ul><li>Bring the bottom edge of the phone close to the piano’s speakers. That is where the microphone is. A thick case can cover it.</li><li>Turn up the piano. If headphones are plugged into it, unplug them.</li><li>Turn off Bluetooth headphones and speakers. The phone would listen through them.</li><li>iPhone or iPad: while this window is open, swipe down from the top right corner. If you see the app’s name or <b>Mic Mode</b> at the top, tap it and choose <b>Wide Spectrum</b>. Voice Isolation removes the piano.</li></ul></details></div>
 </dialog>
 <style>
 .doarweb{display:none}.web .doarweb{display:inline}.web .doarclaude{display:none}
@@ -435,17 +437,18 @@ function faSunet(trezire){const AC=window.AudioContext||window.webkitAudioContex
  ac=new AC({latencyHint:'interactive'});const c=ac.createDynamicsCompressor();c.threshold.value=-14;c.ratio.value=4;iesire=ac.createGain();iesire.gain.value=1.5;iesire.connect(c);c.connect(ac.destination);ceas=[performance.now(),ac.currentTime];
  try{const n=ac.createBufferSource();n.buffer=ac.createBuffer(1,1,22050);n.connect(ac.destination);n.start()}catch{}
  const A=ac;for(const b of BAZE)if(!buf[b])brut[b].then(a=>a&&a.byteLength&&A.decodeAudioData(a.slice(0))).then(x=>{if(!x||buf[b])return;const d=x.getChannelData(0);let i=0;while(i<d.length&&Math.abs(d[i])<.008)i++;buf[b]={x,o:Math.max(0,i/x.sampleRate-.002)}}).catch(()=>{})}
+let statU=-1,statN=0; /* ceasul sunetului a stat pe loc: atingerea următoare face un sunet nou, nu așteaptă verificarea */
 function sunet(){
  if(acMic&&acMic.state!=='running')acMic.resume().catch(()=>{});
  if(mem.set.cale==='el')pregatesteEl();
  const t=performance.now();
- if(ac&&(ac.state==='closed'||(ac.state==='running'&&t-ceas[0]>700&&ac.currentTime-ceas[1]<(t-ceas[0])/1000*.2)))inchideSunet();
+ if(ac&&(ac.state==='closed'||(ac.state==='running'&&statN>0&&ac.currentTime===statU)||(ac.state==='running'&&t-ceas[0]>700&&ac.currentTime-ceas[1]<(t-ceas[0])/1000*.2)))inchideSunet();
  if(!ac)faSunet();if(!ac)return;
  if(ac.state!=='running')ac.resume().catch(()=>{});
  if(t-ceas[0]>700||ac.currentTime<ceas[1])ceas=[t,ac.currentTime];
  clearTimeout(verif);const A=ac;verif=setTimeout(()=>{if(ac===A&&!document.hidden&&A.state!=='running')inchideSunet()},1500)}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(modul==='asculta')asculta(false);if(redau)redaStop();inchideSunet()}});
-{let u=-1,n=0;setInterval(()=>{if(!ac||document.hidden||ac.state!=='running'){n=0;return}if(ac.currentTime===u){if(++n>=2){n=0;inchideSunet()}}else{u=ac.currentTime;n=0}},400)}
+setInterval(()=>{if(!ac||document.hidden||ac.state!=='running'){statN=0;return}if(ac.currentTime===statU){if(++statN>=2){statN=0;inchideSunet()}}else{statU=ac.currentTime;statN=0}},400);
 /* a doua cale: elementele audio obișnuite, care pe iPhone merg separat de Web Audio */
 let elem=null,elUrl={},elI=0;
 function pregatesteEl(){if(elem)return;elem=Array.from({length:10},()=>{const e=new Audio();e.preload='auto';e.playsInline=true;e.preservesPitch=e.webkitPreservesPitch=false;e.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';e.play().catch(()=>{});return e});for(const b of BAZE)fetch('sunet/'+b+'.mp3').then(q=>q.blob()).then(x=>elUrl[b]=URL.createObjectURL(x)).catch(()=>{})}
@@ -474,7 +477,7 @@ $('nivele').onclick=e=>{const b=e.target.closest('.piesa');if(b){sunet();deschid
 let BIB=null,filtru='pop',cat=40,ale=[];const raft=new Map(),CP=CHEIE+':piese';
 try{ale=JSON.parse(localStorage.getItem(CP))||[]}catch{}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),simplu=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-const FILTRE=[['pop',tr('Most famous')],['0',tr('Easy')],['1',tr('Medium')],['2',tr('Hard')],['3',tr('Very hard')],['toate',tr('All')],['mele',tr('Mine')]];
+const FILTRE=[['pop',tr('Most famous')],['mele',tr('Mine')],['0',tr('Easy')],['1',tr('Medium')],['2',tr('Hard')],['3',tr('Very hard')],['toate',tr('All')]];
 $('filtre').innerHTML=FILTRE.map(([k,t])=>`<button data-k="${k}">${t}</button>`).join('');
 async function incarca(){if(BIB)return BIB;$('cate').textContent=tr('Opening the library…');
  try{const x=await(await fetch('piese/index.json')).json();x.forEach(e=>e.s=simplu([e.t,e.c,e.o||'',e.u||'',CAUTA_C[e.c.split(' ').pop()]||''].join(' ')));BIB=x;
@@ -512,7 +515,7 @@ $('fis').onchange=async()=>{const f=$('fis').files[0],m=$('midimsg');if(!f)retur
 
 /* ---------- Jocul ----------
    P = pașii mâinii alese; un pas are una sau mai multe note care se apasă împreună. */
-let S=null,P=[],BG=[],parti=[],mana='d',idx=0,facute=new Set(),poz=0,prinde=0,modul='canta',iAc=0,gresite=0,greu={},totul=true,pastrat=null,ppb=80,kw=48,lat=0,cam=0,camT=0,t0=0,tz=0,zz=0,K={},T=new Map(),ultim=0,liber=0,raf=0,gresAcum=0,scroll=0,tPas=0,treaz=null;
+let activ=performance.now(),S=null,P=[],BG=[],parti=[],mana='d',idx=0,facute=new Set(),poz=0,prinde=0,modul='canta',iAc=0,gresite=0,greu={},totul=true,pastrat=null,ppb=80,kw=48,lat=0,cam=0,camT=0,t0=0,tz=0,zz=0,K={},T=new Map(),ultim=0,liber=0,raf=0,gresAcum=0,scroll=0,tPas=0;
 const FARA=tr('The microphone is off: turn it on with the red button, or tap the screen after each note.'),ape=new Map();
 
 function pasii(o,m){ /* împarte piesa: ce cântă copilul (P) și ce rămâne pentru acompaniament (BG) */
@@ -530,7 +533,6 @@ function deschide(o,la=0,m){if(!o)return;S0=o;S=varianta(o,vaP().g??implicit(o),
  mana=o.moduri.includes(m)?m:o.moduri.find(k=>!st[k])||o.moduri[o.moduri.length-1];
  $('home').hidden=true;$('play').hidden=false;$('titlu').textContent=(micOn?tr('Listening')+' · ':'')+S.t;clearTimeout(tacere);$('sursa').hidden=!S.sursa;$('sursa').textContent=S.sursa||'';
  pregatesteMana(la);cancelAnimationFrame(raf);ultim=performance.now();raf=requestAnimationFrame(cadru);
- try{navigator.wakeLock&&navigator.wakeLock.request('screen').then(w=>treaz=w).catch(()=>{})}catch{}
  if(mem.set.unde==='pian'&&!micOn&&!faraMic)pregatire();if(mem.set.unde==='midi')pornesteMidi()}
 const cheiaP=()=>S.id+(S.niv===implicit(S0)?'':'~'+S.niv);
 function schimbaVar(d){const v={...vaP(),...d};if(v.g===implicit(S0))delete v.g;if(!v.k)delete v.k;if(Object.keys(v).length)mem.va[S0.id]=v;else delete mem.va[S0.id];tine();inchideSes();
@@ -557,7 +559,7 @@ function pregatesteMana(la=0){chipuri();[P,BG]=pasii(S,mana);
  aseaza();dela(la<P.length?la:0);cam=camT}
 addEventListener('pagehide',()=>inchideSes());
 function schimbaMana(k){inchideSes();mana=k;pregatesteMana()}
-function acasa(){inchideSes();cancelAnimationFrame(raf);if(modul==='asculta')asculta(false);S=null;clearTimeout(tacere);tacere=setTimeout(()=>{if(!S)opresteMic()},12e4);P=[];try{treaz&&treaz.release()}catch{}treaz=null;$('play').hidden=true;$('home').hidden=false;arata(fila);document.scrollingElement.scrollTop=scroll}
+function acasa(){inchideSes();cancelAnimationFrame(raf);if(modul==='asculta')asculta(false);S=null;clearTimeout(tacere);tacere=setTimeout(()=>{if(!S)opresteMic()},12e4);P=[];$('play').hidden=true;$('home').hidden=false;arata(fila);document.scrollingElement.scrollTop=scroll}
 
 function aseaza(){ /* clapele, după mărimea ecranului și întinderea piesei */
  const pl=$('play'),W=$('banda').clientWidth,H=pl.clientHeight,scund=H<480,pian=real();
@@ -640,7 +642,7 @@ function acum(){ /* arată ce e de cântat */
  if(modul==='canta'){spune(s.n.length>1?insira(s.n):tr(pian?'Play {n}':'Tap {n}',{n:numeSigur(s.n[0].m)}));if(micOn){ureche.asteapta(s.n.map(n=>n.m),tcad||performance.now(),asezat);ureche.urmeaza(P[idx+1]?P[idx+1].n.map(n=>n.m):[])}}
  if(!$('port').hasAttribute('hidden'))portativ()}
 
-function nota(m,t0=performance.now()){ /* o notă bună din pasul de acum */
+function nota(m,t0=performance.now()){activ=performance.now(); /* o notă bună din pasul de acum */
  const s=P[idx],n=s&&s.n.find(n=>n.m===m);if(!n||facute.has(m))return;facute.add(m);gresAcum=0;const need=nevoie(n);if(need)tin.set(m,{t0,need,ok:false});
  for(const e of T.get(idx)||[])if(+e.dataset.m===m)e.classList.add(need?'tine':'gata');K[m].el.classList.remove('tinta','ajuta');K[m].el.classList.add(need?'tinut':'facut');
  if(pasGata())gataPas();else spune(facute.size<s.n.length?tr('Now {n}',{n:insira(lipsa())}):tr('Hold {n}',{n:insira(s.n.filter(n=>tin.has(n.m)&&!tin.get(n.m).ok))}))}
@@ -649,7 +651,7 @@ function inchideSes(k=0){if(ses.n>=4&&S){mem.ist.unshift({d:Date.now(),id:S.id,t
 function gataPas(){{const a=performance.now();if(ses.l)ses.s+=Math.min(12,(a-ses.l)/1000);ses.l=a;ses.n+=P[idx].n.length}const s=P[idx];for(const e of T.get(idx)||[]){e.classList.remove('acum');if(e.classList.contains('leg'))e.hidden=true;else e.classList.add('gata')}
  prinde=s.t;idx++;facute=new Set();asezat=tin.size>0;tin=new Map();scurte=0;gresAcum=0;while(iAc<BG.length&&BG[iAc].t<s.t-.01)iAc++;acomp(s.t);acum()}
 function totPasul(){tin=new Map();for(const n of P[idx].n)facute.add(n.m);gataPas()}
-function gresit(m){const s=P[idx];if(!s)return;gresAcum++;gresite++;const l=lipsa();for(const n of l)greu[n.m]=(greu[n.m]||0)+1;
+function gresit(m){activ=performance.now();const s=P[idx];if(!s)return;gresAcum++;gresite++;const l=lipsa();for(const n of l)greu[n.m]=(greu[n.m]||0)+1;
  const k=K[m];if(k){k.el.classList.remove('gresit');void k.el.offsetWidth;k.el.classList.add('gresit');setTimeout(()=>k.el.classList.remove('gresit'),300)}
  for(const id of['pasare','lia']){const p=$(id);if(p.classList.contains('odihna'))continue;p.classList.remove('sus','nu');void p.offsetWidth;p.classList.add('nu')}
  const n=l[0];spune(l.length===1&&m>0?(n.m>m?tr('Find {n}',{n:numeSigur(n.m)})+' →':'← '+tr('Find {n}',{n:numeSigur(n.m)})):tr('Find {n}',{n:insira(l)}));if(gresAcum>1)for(const n of l)K[n.m].el.classList.add('ajuta')}
@@ -717,14 +719,23 @@ function portativ(){ /* un portativ sau două, după mâna aleasă */
 
 /* ---------- Pianul adevărat, prin microfon (auzul e în ureche.js) ---------- */
 let tacere=0,micOn=false,faraMic=false,flux=null,an=null,mb=null,ureche=null,liniste=0,tAud=0,atacV=0,incerc=0,reg=0;
+/* cum aude microfonul acesta: liniștea camerei, cât de tare e pianul și cât scade o notă ținută după 0,4 s (dacă scade mult, telefonul filtrează muzica) */
+let MS={};const msura=(v,ts)=>{if(!MS.t)MS={t:ts,min:0,max:-140,s:[],a:0};if(ts-MS.t<800)return;const d=20*Math.log10(v+1e-7);MS.min=Math.min(MS.min,d);MS.max=Math.max(MS.max,d);
+ if(ureche.atac!==MS.a){MS.a=ureche.atac;MS.v=d;MS.f=0}else if(ts-MS.a<250)MS.v=Math.max(MS.v,d);else if(!MS.f&&ts-MS.a>400){MS.f=1;MS.s.push(d-MS.v);if(MS.s.length>60)MS.s.shift()}};
+const dateMic=()=>{if(!MS.t||MS.max<-130)return'';const m=[...MS.s].sort((a,b)=>a-b);return`${MS.d||descrieMic()} · ${tr('room')} ${Math.round(MS.min)} dB · ${tr('piano')} ${Math.round(MS.max)} dB${m.length?' · 0.4 s: '+Math.round(m[m.length>>1])+' dB':''}`};
 function aude(ts){if(!an||ts<liniste||ts-tAud<14)return;tAud=ts;an.getFloatTimeDomainData(mb);
  if(idx!==aude.i){aude.i=idx;incerc=0}
- const o=ureche.cadru(mb,ts);if(ureche.atac!==atacV){atacV=ureche.atac;incerc++}
+ const o=ureche.cadru(mb,ts);msura(o.nivel,ts);if(ureche.atac!==atacV){atacV=ureche.atac;incerc++}
  for(const m of o.auzite){const e=K[m]&&K[m].el;nota(m,ts-ureche.atac<600?ureche.atac:ts-90);if(tin.has(m))ureche.tine(m,ts);if(e){e.classList.add('jos');setTimeout(()=>e.classList.remove('jos'),200)}}
  for(const m of o.lasate)ridica(m,ts,o.cand[m]);
  if(o.gresit)gresit(o.gresit);
  /* la acorduri, după trei încercări în care s-a auzit cel puțin jumătate, profesorul e îngăduitor */
  const s=P[idx];if(s&&s.n.length>1&&facute.size<s.n.length&&incerc>=3&&ts-ureche.atac>500&&facute.size*2>=s.n.length&&facute.size)totPasul()}
+/* cu căști sau boxă Bluetooth, telefonul ascultă prin ele; pianul se aude bine doar prin microfonul lui */
+const AL_LUI=/iphone|ipad|built-?in|intern|integrat|встроен/i;
+async function micPropriu(){try{const t=flux.getAudioTracks()[0];if(!/iPhone|iPad|Macintosh/.test(navigator.userAgent)||!t.label||AL_LUI.test(t.label))return;const d=(await navigator.mediaDevices.enumerateDevices()).find(x=>x.kind==='audioinput'&&AL_LUI.test(x.label));if(!d)return;
+  const f=await navigator.mediaDevices.getUserMedia({audio:{deviceId:{exact:d.deviceId},echoCancellation:false,noiseSuppression:false,autoGainControl:false}});flux.getTracks().forEach(t=>t.stop());flux=f}catch{}}
+const descrieMic=()=>{try{const t=flux.getAudioTracks()[0],s=t.getSettings?t.getSettings():{};return`${t.label||'mic'} · ${s.echoCancellation?'filtered':'raw'} · ${Math.round(acMic.sampleRate/1000)} kHz`}catch{return''}};
 async function pornesteMic(){micCere=true;modAudio('play-and-record');sunet();
  try{sessionStorage.setItem('pian-reia',JSON.stringify({id:S&&S.id,mod:mana,idx,f:fila,t:Date.now()}))}catch{}
  let er=null;flux=null;
@@ -732,22 +743,23 @@ async function pornesteMic(){micCere=true;modAudio('play-and-record');sunet();
  for(const[mod,audio]of[['play-and-record',{echoCancellation:false,noiseSuppression:false,autoGainControl:false}],['auto',true]]){
   modAudio(mod);try{if(!navigator.mediaDevices)throw Error('no mediaDevices');flux=await navigator.mediaDevices.getUserMedia({audio});break}catch(e){er=e;if(e&&(e.name==='NotAllowedError'||e.name==='NotFoundError'))break}}
  try{sessionStorage.removeItem('pian-reia')}catch{}
+ if(flux)await micPropriu();
  try{if(!flux)throw er;
   const AC=window.AudioContext||window.webkitAudioContext;acMic=new AC();if(acMic.state!=='running')acMic.resume().catch(()=>{});
-  an=acMic.createAnalyser();an.fftSize=UN;an.smoothingTimeConstant=0;mb=new Float32Array(UN);sursaMic=acMic.createMediaStreamSource(flux);const mut=acMic.createGain();mut.gain.value=0;sursaMic.connect(an);an.connect(mut);mut.connect(acMic.destination)}
+  an=acMic.createAnalyser();an.fftSize=UN;an.smoothingTimeConstant=0;mb=new Float32Array(UN);sursaMic=acMic.createMediaStreamSource(flux);const mut=acMic.createGain();mut.gain.value=0;/* iPhone-ul pune sunetul doar pe canalul stâng, iar analizorul face media canalelor: le adunăm, ca să nu se piardă jumătate */const sp=acMic.createChannelSplitter(2);sursaMic.connect(sp);sp.connect(an,0);sp.connect(an,1);an.connect(mut);mut.connect(acMic.destination)}
  catch(e){oprireMic();aratEroare(e);return false}
- ureche=new Ureche(acMic.sampleRate);ureche.acord=mem.acord||0;micOn=true;micCere=false;faraMic=false;blocat=false;$('umsg').hidden=true;$('uintro').hidden=false;$('umic').textContent=tr('Turn on the microphone');flux.getAudioTracks()[0].onended=pierdut;butonMic();if(S)$('titlu').textContent=tr('Listening')+' · '+S.t;return true}
+ ureche=new Ureche(acMic.sampleRate);ureche.acord=mem.acord||0;MS={};MS.d='';micOn=true;micCere=false;faraMic=false;blocat=false;$('umsg').hidden=true;$('uintro').hidden=false;$('umic').textContent=tr('Turn on the microphone');flux.getAudioTracks()[0].onended=pierdut;butonMic();if(S)$('titlu').textContent=tr('Listening')+' · '+S.t;return true}
 let sursaMic=null;
 function aratEroare(e){const n=(e&&e.name)||'Error',refuz=n==='NotAllowedError'||n==='SecurityError';blocat=refuz;$('umsg').hidden=false;$('uintro').hidden=true;
  $('uapp').hidden=!INAPP;$('usaf').hidden=INAPP||!refuz;$('ualt').hidden=INAPP||refuz;$('udet').textContent=tr('Details: ')+n+(e&&e.message?', '+e.message:'')+' ('+tr('version')+' '+VERS+')';
  if(INAPP)blocat=true;$('umic').textContent=tr(INAPP?'Copy link':refuz?'Reload':'Try again');butonMic()}
 let blocat=false;
 /* în aplicația Claude pagina rulează într-un cadru fără Safari, unde microfonul nu e permis */
-const VERS='29.12.2026, 22:27',UA=navigator.userAgent,INAPP=!navigator.requestMIDIAccess&&/iPhone|iPad|Macintosh/.test(UA)&&/AppleWebKit/.test(UA)&&!/Safari\/|Chrome\//.test(UA)&&!navigator.standalone,WEB=/github\.io$|^localhost$/.test(location.hostname)&&self===top,LINK=WEB?location.origin+location.pathname:'https://claude.ai/artifact/PuJxW9yXZJ9GcehcuMsypN';
+const VERS='29.12.2026, 23:05',UA=navigator.userAgent,INAPP=!navigator.requestMIDIAccess&&/iPhone|iPad|Macintosh/.test(UA)&&/AppleWebKit/.test(UA)&&!/Safari\/|Chrome\//.test(UA)&&!navigator.standalone,WEB=/github\.io$|^localhost$/.test(location.hostname)&&self===top,LINK=WEB?location.origin+location.pathname:'https://claude.ai/artifact/PuJxW9yXZJ9GcehcuMsypN';
 function butonMic(){const b=$('micb');b.hidden=mem.set.unde!=='pian';b.classList.toggle('oprit',!micOn);b.setAttribute('aria-label',tr(micOn?'The microphone is on. Turn it off':'Turn on the microphone'))}
 /* iPhone-ul taie microfonul când aplicația se închide; la revenire se cere din nou */
 function pierdut(){if(!micOn)return;opresteMic();if(S&&mem.set.unde==='pian'&&!document.hidden)pregatire()}
-function oprireMic(){if(flux)flux.getTracks().forEach(t=>{t.onended=null;t.stop()});if(acMic)acMic.close().catch(()=>{});flux=an=sursaMic=acMic=null;micOn=micCere=false;modAudio('playback');inchideSunet()}
+function oprireMic(){if(flux&&MS.t)MS.d=descrieMic();if(flux)flux.getTracks().forEach(t=>{t.onended=null;t.stop()});if(acMic)acMic.close().catch(()=>{});flux=an=sursaMic=acMic=null;micOn=micCere=false;modAudio('playback');inchideSunet()}
 function opresteMic(){oprireMic();cancelAnimationFrame(reg);butonMic();if(S)$('titlu').textContent=S.t}
 /* prima dată: microfon, apoi Do din mijloc, ca aplicația să știe cum e acordat pianul */
 async function pregatire(){$('umsg').hidden=!blocat;$('uintro').hidden=blocat;
@@ -766,8 +778,8 @@ function regleaza(){$('u1').hidden=true;$('u2').hidden=false;$('ureche').open||$
   /* fără praguri fixe de volum: iPad-ul aude pianul de vreo 30 de ori mai încet decât un telefon. Contează cât de clară e nota */
   $('nivel').firstChild.style.transform=`scaleX(${Math.max(0,Math.min(1,(db+82)/62))})`;if(bun)return;fond=fond?Math.min(rms,fond*1.0005):rms;max=Math.max(max,db);
   const[t,c]=rms>2e-5?inaltime(mb.subarray(UN-2048),acMic.sampleRate):[0,0];
-  if(ts-tv>300){tv=ts;$('aud2').textContent=tr('Volume {a} dB, peak {b}',{a:Math.round(db),b:Math.round(max)})+(c>.8?tr(', note ')+numeSigur(Math.round(t)):'')}
-  if(!auzit&&ts-t0>9000){auzit=1;$('aud').textContent=max<-75?tr('I can’t hear the piano. Turn it up or bring the screen closer.'):tr('Press {n} and hold it for a second.',{n:numeSigur(60)})}
+  if(ts-tv>300){tv=ts;$('aud2').textContent=tr('Volume {a} dB, peak {b}',{a:Math.round(db),b:Math.round(max)})+(c>.8?tr(', note ')+numeSigur(Math.round(t)):'')+' · '+descrieMic()}
+  if(!auzit&&ts-t0>9000){auzit=1;$('slab').open=true;$('aud').textContent=max<-84?tr('I can’t hear the piano. Turn it up or bring the screen closer.'):tr('Press {n} and hold it for a second.',{n:numeSigur(60)})}
   if(c<.88||(Math.abs(t-60)>1.3&&rms<3*fond)){v.length=0;return}
   if(v.length&&Math.abs(v[v.length-1]-t)>.3)v.length=0;v.push(t);if(v.length<9)return;auzit=1;
   const m=[...v].sort((a,b)=>a-b)[v.length>>1],oc=Math.round((m-60)/12)*12;
@@ -799,7 +811,7 @@ function recClape(){const e=$('cclape'),W=e.clientWidth||innerWidth,n=W<500?8:W<
  for(let m=ro;i<n||negru(m);m++){const b=negru(m);if(!b&&i>=n)break;const w=b?kw*.62:kw,x=b?i*kw-w/2:i*kw;if(!b)i++;h+=`<button class="clapa${b?' n':''}" data-m="${m}" aria-label="${numeSigur(m)}" style="--c:${NOTE_COL[m%12]};left:${x}px;width:${w-(b?0:2)}px">${b||!mem.set.nume?'':`<span>${nume(m)}</span>`}</button>`}
  e.innerHTML=h;$('coz').textContent=numeSigur(ro)+' '+(ro/12-1)}
 const recCl=m=>$('cclape').querySelector(`[data-m="${m}"]`);
-function recJos(m,ts=performance.now()){recCl(m)?.classList.add('jos');if(!R.on||R.act.has(m))return;if(!R.note.length){R.t0=ts;recSpune(tr('Recording… press Stop when you are done'))}const n={t:Math.max(0,(ts-R.t0)/1000),d:.1,m},e=document.createElement('i');e.style.cssText=`--c:${NOTE_COL[m%12]};left:${n.t*RPX}px;top:${Math.min(94,Math.max(2,(88-m)/46*94))}%;width:9px`;$('cnote').append(e);n.e=e;R.note.push(n);R.act.set(m,n)}
+function recJos(m,ts=performance.now()){activ=performance.now();recCl(m)?.classList.add('jos');if(!R.on||R.act.has(m))return;if(!R.note.length){R.t0=ts;recSpune(tr('Recording… press Stop when you are done'))}const n={t:Math.max(0,(ts-R.t0)/1000),d:.1,m},e=document.createElement('i');e.style.cssText=`--c:${NOTE_COL[m%12]};left:${n.t*RPX}px;top:${Math.min(94,Math.max(2,(88-m)/46*94))}%;width:9px`;$('cnote').append(e);n.e=e;R.note.push(n);R.act.set(m,n)}
 function recSus(m,ts=performance.now()){recCl(m)?.classList.remove('jos');const n=R.act.get(m);if(!n)return;n.d=Math.max(.08,(ts-R.t0)/1000-n.t);n.e.style.width=n.d*RPX+'px';R.act.delete(m)}
 function recCadru(ts){if($('compune').hidden)return;rraf=requestAnimationFrame(recCadru);
  if(R.on&&micOn&&an){an.getFloatTimeDomainData(mb);for(const[c,m,t]of ureche.dicteaza(mb,ts))c==='da'?recJos(m,t):recSus(m,t)}
@@ -839,7 +851,8 @@ $('asc').onclick=()=>{sunet();if(modul==='asculta')asculta(false);else asculta(t
 $('parti').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(modul==='asculta')asculta(false);dela(parti[+b.dataset.i])};
 $('maini').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(modul==='asculta')asculta(false);schimbaMana(b.dataset.m)};
 $('banda').onclick=()=>{if(real()&&modul==='canta'&&P[idx]&&seTine()===null){if(mem.set.unde==='midi'?!intrari().length:!micOn||performance.now()-tPas>1500)totPasul()}};
-$('rotita').onclick=()=>{if(modul==='asculta')asculta(false);$('reglaj').hidden=mem.set.unde!=='pian';optiuni();$('setari').showModal()};
+$('spune').onclick=()=>{if($('zi').dataset.a&&micOn&&modul==='canta')regleaza()}; /* „Nu te aud? Atinge aici” */
+$('rotita').onclick=()=>{if(modul==='asculta')asculta(false);$('reglaj').hidden=$('reglajs').hidden=mem.set.unde!=='pian';optiuni();{const d=micOn||MS.t?dateMic():'';$('micdate').textContent=d?tr('Microphone')+': '+d:'';$('micdate').hidden=!d}$('setari').showModal()};
 $('reglaj').onclick=()=>{$('setari').close();mem.acord=null;pregatire()};
 $('vers').textContent=tr('Version')+' '+VERS;$('inchide').onclick=()=>$('setari').close();
 $('setari').addEventListener('click',e=>{if(e.target===$('setari'))$('setari').close()});
@@ -912,6 +925,13 @@ $('aas').onclick=()=>{sunet();sunaAc()};$('asv').onclick=()=>{const l=[...AC].so
 $('asalv').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x){mem.ac.pop();tine();aratAc();return}sunet();AC=new Set(mem.ac[+b.dataset.i]);aratAc();sunaAc()};
 function dinAcorduri(){const l=mem.ac.length?mem.ac:[[...AC].sort((a,b)=>a-b)],o={note:[],dr:[],st:[],x:[],bare:[],bpm:80,bem:[],id:'acorduri',t:tr('My chords'),by:'',sursa:tr('Your own chords.')};let t=0;for(let k=0;k<(l.length<3?4:2);k++)for(const a of l){o.bare.push(t);a.forEach((m,i)=>(i===a.length-1?o.note:o.dr).push({t,d:3,m}));t+=4}o.sf=t;return pregateste(o)}
 $('aex').onclick=()=>{if(!mem.ac.length&&AC.size<2)return;sunet();$('acorduri').hidden=true;deschide(dinAcorduri())};
+
+/* ---------- Ecranul rămâne aprins ----------
+   Telefonul anulează cererea de fiecare dată când ieși din aplicație; se cere din nou la revenire și la fiecare atingere. După 10 minute fără nicio notă și nicio atingere, ecranul se poate stinge. */
+let veghe=null,cerV=false;
+async function vegheaza(){const da=!document.hidden&&performance.now()-activ<6e5;if(!da){const w=veghe;veghe=null;if(w)w.release().catch(()=>{});return}
+ if(cerV||veghe&&!veghe.released||!navigator.wakeLock)return;cerV=true;try{veghe=await navigator.wakeLock.request('screen')}catch{}cerV=false}
+setInterval(vegheaza,4000);document.addEventListener('visibilitychange',vegheaza);for(const t of['pointerdown','click'])addEventListener(t,()=>{activ=performance.now();vegheaza()},true);vegheaza();
 
 /* ---------- Limba ---------- : se reîncarcă pagina și se revine unde era copilul */
 function limbaNoua(l){if(l===LIMBA)return;tine();try{sessionStorage.setItem('pian-reia',JSON.stringify({...(S?{id:S.id,mod:mana,idx:idx<P.length?idx:0}:{}),f:fila,l:1,t:Date.now()}))}catch{}schimbaLimba(l)}
