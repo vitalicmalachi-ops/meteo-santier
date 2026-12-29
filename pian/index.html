@@ -137,7 +137,7 @@ h2{font-size:25px;line-height:1.15}h2+p{color:var(--sters);font-size:16px;margin
 </div>
 <details id="ghid"><summary>Everything the app can do</summary><dl>
 <div><dt>Waits for you</dt><dd>The song moves on only after the right note. If several notes light up, press them together.</dd></div>
-<div><dt>Hold notes</dt><dd>A note counts only if the key is held for at least 90% of its block. Turn it off if it is too hard.</dd></div>
+<div><dt>Hold notes</dt><dd>A note counts only if the key is held for at least 80% of its block. Turn it off if it is too hard.</dd></div>
 <div><dt>Speed</dt><dd>Slow, Medium or Normal: how fast the blocks come down.</dd></div>
 <div><dt>Level</dt><dd>Easy has fewer notes. Original is the full song. With chords gives the left hand whole chords.</dd></div>
 <div><dt>Key</dt><dd>Moves the song up or down. “Fewest black keys” finds the easiest place to play it.</dd></div>
@@ -264,7 +264,7 @@ fieldset{border:0;margin:0 0 14px;padding:0}legend{padding:0;margin-bottom:6px;f
  <fieldset><legend>Note names <small>on keys and blocks</small></legend><div class="alege" data-k="nume"><label><input type="radio" id="nu1" name="nume" value="do"><span>Do Re Mi</span></label><label><input type="radio" id="nu2" name="nume" value="c"><span>C D E</span></label><label><input type="radio" id="nu3" name="nume" value=""><span>None</span></label></div></fieldset>
  <fieldset><legend>Speed <small>how fast the blocks come down</small></legend><div class="alege" data-k="vit"><label><input type="radio" id="vi1" name="vit" value="0.6"><span>Slow</span></label><label><input type="radio" id="vi2" name="vit" value="0.8"><span>Medium</span></label><label><input type="radio" id="vi3" name="vit" value="1"><span>Normal</span></label></div></fieldset>
  <label class="com"><span>Accompaniment<small>On the screen: off plays only the keys you tap, on also plays the rest of the piece softly. On a real piano it stays off</small></span><input type="checkbox" id="acomp"></label>
- <label class="com"><span>Hold the notes<small>A note counts only if the key is held for at least 90% of its block</small></span><input type="checkbox" id="tinut"></label>
+ <label class="com"><span>Hold the notes<small>A note counts only if the key is held for at least 80% of its block</small></span><input type="checkbox" id="tinut"></label>
  <label class="com"><span>Sheet music<small>Shows the same notes on the staff</small></span><input type="checkbox" id="portativ"></label>
  <label class="com"><span>Finger numbers<small>Only for five-key songs</small></span><input type="checkbox" id="degete"></label>
  <button class="mare alt farab" style="margin:4px 0 12px">No sound? Test it</button>
@@ -609,7 +609,7 @@ function camera(){ /* clapele alunecă numai când notele care urmează ies din 
 
 /* ---------- Clapa trebuie ținută cât arată blocul ---------- */
 let tin=new Map(),scurte=0,asezat=false;const intarz=()=>micOn?100:0,viteza=()=>S.bpm/60*+mem.set.vit;
-const TINE=.9; /* nota se ia în calcul dacă e ținută cel puțin 90% din bloc */
+const TINE=.8; /* nota se ia în calcul dacă e ținută cel puțin 80% din bloc */
 const golul=n=>{const u=P[idx+1];return u?Math.min(n.d,u.t-P[idx].t):n.d};
 function nevoie(n){if(!mem.set.tinut)return 0;const g=golul(n)/viteza()*1000;const x=g*TINE-(micOn?40:0);return x<120?0:x} /* prin microfon, 40 ms e eroarea de măsurare */
 const pasGata=()=>P[idx].n.every(n=>facute.has(n.m)&&(tin.get(n.m)?.ok??true)),seTine=()=>{const s=P[idx];if(!s||!tin.size||facute.size<s.n.length)return null;const l=[...tin.values()].filter(k=>!k.ok);return l.length?Math.max(...l.map(k=>k.t0)):null};
@@ -743,7 +743,7 @@ function aratEroare(e){const n=(e&&e.name)||'Error',refuz=n==='NotAllowedError'|
  if(INAPP)blocat=true;$('umic').textContent=tr(INAPP?'Copy link':refuz?'Reload':'Try again');butonMic()}
 let blocat=false;
 /* în aplicația Claude pagina rulează într-un cadru fără Safari, unde microfonul nu e permis */
-const VERS='28.12.2026, 06:57',UA=navigator.userAgent,INAPP=!navigator.requestMIDIAccess&&/iPhone|iPad|Macintosh/.test(UA)&&/AppleWebKit/.test(UA)&&!/Safari\/|Chrome\//.test(UA)&&!navigator.standalone,WEB=/github\.io$|^localhost$/.test(location.hostname)&&self===top,LINK=WEB?location.origin+location.pathname:'https://claude.ai/artifact/PuJxW9yXZJ9GcehcuMsypN';
+const VERS='29.12.2026, 22:27',UA=navigator.userAgent,INAPP=!navigator.requestMIDIAccess&&/iPhone|iPad|Macintosh/.test(UA)&&/AppleWebKit/.test(UA)&&!/Safari\/|Chrome\//.test(UA)&&!navigator.standalone,WEB=/github\.io$|^localhost$/.test(location.hostname)&&self===top,LINK=WEB?location.origin+location.pathname:'https://claude.ai/artifact/PuJxW9yXZJ9GcehcuMsypN';
 function butonMic(){const b=$('micb');b.hidden=mem.set.unde!=='pian';b.classList.toggle('oprit',!micOn);b.setAttribute('aria-label',tr(micOn?'The microphone is on. Turn it off':'Turn on the microphone'))}
 /* iPhone-ul taie microfonul când aplicația se închide; la revenire se cere din nou */
 function pierdut(){if(!micOn)return;opresteMic();if(S&&mem.set.unde==='pian'&&!document.hidden)pregatire()}
